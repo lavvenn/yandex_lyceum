@@ -2,7 +2,7 @@ image: python:3.11
 
 
 stages :
- -lint
+ - lint
 
 flake8:
   stage: lint
