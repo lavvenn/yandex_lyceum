@@ -5,8 +5,8 @@
 Склонируйте репозиторий проекта на локальный компьютер:
 
 ```bash
-git clone https://github.com/your-username/your-django-project.git
-cd your-django-project
+git clone https://gitlab.crja72.ru/django/2025/autumn/course/students/351654-Konstantin.zmievskij-course-1474.git
+cd 351654-Konstantin.zmievskij-course-1474.git
 ```
 
 ## 2. Создание виртуального окружения
@@ -31,7 +31,7 @@ pip install -r requirements/dev.txt|prod.txt|test.txt
 
 ## 4. Настройка окружения
 
-проект использует переменные окружения, создайте файл `.env` или настройте их другим способом.
+проект использует переменные окружения, создайте файл `.env`
 
 Пример `.env` файла в `template.env`
 
