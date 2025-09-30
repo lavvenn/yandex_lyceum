@@ -16,5 +16,4 @@ black:
   stage: lint
   image: registry.gitlab.com/pipeline-components/black:latest
   script:
-    - pip install black
-    - black --check --skip-string-normalization .
+    - black --check --skip-string-normalization --diff .
