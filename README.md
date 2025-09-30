@@ -20,10 +20,10 @@ venv\Scripts\activate  # Windows
 
 ## 3. Установка зависимостей
 
-Установите необходимые пакеты, перечисленные в файле `requirements.txt`:
+Установите необходимые пакеты, перечисленные в файлах (выберите в зависимости от нужд) `requirements/dev.txt|prod.txt|test.txt`:
 
 ```bash
-pip install -r requirements.txt
+pip install -r requirements/dev.txt|prod.txt|test.txt
 ```
 
 
