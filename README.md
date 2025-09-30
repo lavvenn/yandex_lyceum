@@ -1,3 +1,5 @@
+![Pipeline Status](https://gitlab.crja72.ru/django/2025/autumn/course/students/351654-Konstantin.zmievskij-course-1474/badges/main/pipeline.svg)
+
 ## 1. Клонирование репозитория
 
 Склонируйте репозиторий проекта на локальный компьютер:
