@@ -1,2 +1,6 @@
+from django.contrib import admin
 
-# # Register your models here.
+
+def main():
+    admin()
+    pass

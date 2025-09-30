@@ -1,3 +1,6 @@
+from django.contrib import admin
 
 
-# Create your models here.
+def main():
+    admin()
+    pass
