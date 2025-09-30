@@ -52,7 +52,7 @@ INSTALLED_APPS = [
     # user apps
     'catalog.apps.CatalogConfig',
     'homepage.apps.HomepageConfig',
-    'about.apps.AboutConfig'
+    'about.apps.AboutConfig',
 ]
 
 MIDDLEWARE = [
@@ -101,33 +101,24 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME':
-
-        'django.contrib.auth.'
+        'NAME': 'django.contrib.auth.'
         'password_validation.'
         'UserAttributeSimilarityValidator'
     },
     {
-        'NAME':
-
-        'django.contrib.'
+        'NAME': 'django.contrib.'
         'auth.'
         'password_validation'
         '.MinimumLengthValidator',
-
     },
     {
-        'NAME':
-
-        'django.'
+        'NAME': 'django.'
         'contrib.'
         'auth.password_validation.'
         'CommonPasswordValidator',
     },
     {
-        'NAME':
-
-        'django.'
+        'NAME': 'django.'
         'contrib.auth.'
         'password_validation.'
         'NumericPasswordValidator',

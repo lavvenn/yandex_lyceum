@@ -1,8 +1,7 @@
 image: python:3.11
 
-
-stages :
- - lint
+stages:
+  - lint
 
 flake8:
   stage: lint
@@ -10,3 +9,11 @@ flake8:
   script:
     - pip install pep8-naming
     - flake8 --verbose
+
+black:
+  stage: lint
+  image: python:3.11
+  before_script:
+    - pip install black
+  script:
+    - black --check --skip-string-normalization .
