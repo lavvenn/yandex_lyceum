@@ -8,12 +8,11 @@ load_dotenv()
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-SECRET_KEY = os.getenv('SECRET_KEY', 'fake-key')
+DJANGO_SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'fake-key')
 
+DJANGO_DEBUG = os.getenv('DEBUG', 'false').lower() in ('true', '1', 'yes')
 
-DEBUG = os.getenv('DEBUG', 'false').lower() in ('true', '1', 'yes')
-
-ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '').split(',')
+DJANGO_ALLOWED_HOSTS = os.getenv('ALLOWED_HOSTS', '').split(',')
 
 
 INSTALLED_APPS = [
