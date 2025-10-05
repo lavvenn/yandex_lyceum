@@ -34,17 +34,17 @@ Windows activation
 
 for production runing
 ```bash
-pip3 install -r requirements/prod.txt
+pip install -r requirements/prod.txt
 ```
 
 for developmen
 ```bash
-pip3 install -r requirements/dev.txt
+pip install -r requirements/dev.txt
 ```
 
 for testing
 ```bash
-pip3 install -r requirements/test.txt
+pip install -r requirements/test.txt
 ```
 
 
@@ -61,7 +61,7 @@ cp template.env lyceum/.env
 
 
 ```bash
-python3 manage.py runserver
+python manage.py runserver
 ```
 
 open this url in browser [http://127.0.0.1:8000](http://127.0.0.1:8000)
