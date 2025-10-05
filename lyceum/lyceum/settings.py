@@ -117,7 +117,7 @@ if DEBUG:
 
 TESTING = 'test' in sys.argv or 'PYTEST_VERSION' in os.environ
 
-if not TESTING:
+if TESTING:
     INSTALLED_APPS = [
         *INSTALLED_APPS,
         'debug_toolbar',
