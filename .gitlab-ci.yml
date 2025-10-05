@@ -21,5 +21,6 @@ django:
   stage: test
   script:
     - pip install -r requirements/prod.txt
+    - pip install -r requirements/dev.txt
     - cd lyceum
     - python3 manage.py test
