@@ -15,7 +15,7 @@ black:
   stage: lint
   image: registry.gitlab.com/pipeline-components/black:latest
   script:
-    - - black --check --skip-string-normalization --diff - black --check --skip-string-normalization --diff  .
+    - black --check --skip-string-normalization --diff.
 
 django:
   stage: test
