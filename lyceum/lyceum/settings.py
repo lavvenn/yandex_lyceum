@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+import sys
 
 from dotenv import load_dotenv
 
@@ -105,8 +106,23 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-INSTALLED_APPS.append('debug_toolbar')
-MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
-INTERNAL_IPS = [
-    '127.0.0.1',
-]
+if DEBUG:
+
+    INSTALLED_APPS.append('debug_toolbar')
+    MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
+
+    INTERNAL_IPS = [
+        '127.0.0.1',
+    ]
+
+TESTING = 'test' in sys.argv or 'PYTEST_VERSION' in os.environ
+
+if not TESTING:
+    INSTALLED_APPS = [
+        *INSTALLED_APPS,
+        'debug_toolbar',
+    ]
+    MIDDLEWARE = [
+        'debug_toolbar.middleware.DebugToolbarMiddleware',
+        *MIDDLEWARE,
+    ]
