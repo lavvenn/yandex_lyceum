@@ -2,6 +2,7 @@ image: python:3.11
 
 stages:
   - lint
+  - test
 
 flake8:
   stage: lint
@@ -15,3 +16,9 @@ black:
   image: registry.gitlab.com/pipeline-components/black:latest
   script:
     - black --check --skip-string-normalization --diff .
+
+django:
+  stage: test
+  script:
+    - cd lyceum
+    - python3 manage.py test
