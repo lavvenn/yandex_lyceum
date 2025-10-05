@@ -4,7 +4,6 @@
 
 ```bash
 git clone https://gitlab.crja72.ru/django/2025/autumn/course/students/351654-Konstantin.zmievskij-course-1474.git
-cd 351654-Konstantin.zmievskij-course-1474
 ```
 
 Change directory to project
