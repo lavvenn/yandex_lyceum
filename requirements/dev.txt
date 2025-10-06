@@ -1,1 +1,2 @@
--r requirements/test
+-r prod.txt
+-r test.txt
