@@ -12,7 +12,9 @@ load_dotenv(dotenv_path=env_path)
 
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'fake-key')
 
-DEBUG = os.getenv('DJANGO_DEBUG', 'false').lower() in ('true', '1', 'yes')
+true_turple = ('true', '1', 'yes', 't', 'y')
+
+DEBUG = os.getenv('DJANGO_DEBUG', 'false').lower() in true_turple
 
 ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1').split(',')
 
