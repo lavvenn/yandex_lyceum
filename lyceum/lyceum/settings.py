@@ -115,5 +115,3 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 TESTING = 'test' in sys.argv or 'PYTEST_VERSION' in os.environ
-
-IS_DEBUG = DEBUG or TESTING
