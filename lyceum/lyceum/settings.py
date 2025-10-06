@@ -118,4 +118,6 @@ if DEBUG:
         if 'debug_toolbar.middleware.DebugToolbarMiddleware' not in MIDDLEWARE:
             MIDDLEWARE.insert(0, DebugToolbarMiddleware)
 
+        ALLOWED_HOSTS.append('127.0.0.1')
+
         INTERNAL_IPS = ['127.0.0.1']
