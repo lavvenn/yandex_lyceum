@@ -1,9 +1,13 @@
-import django.urls
+from django.urls import path, re_path, register_converter
 
 import catalog.views
+from . import converters
+
+register_converter(converters.PositiveIntConverter, 'posint')
 
 urlpatterns = [
-    django.urls.path('', catalog.views.item_list),
-    django.urls.path('<int:pk>/', catalog.views.item_detail),
-    django.urls.re_path(r're/(?P<number>[1-9]\d*)/$', catalog.views.item_re),
+    path('', catalog.views.item_list),
+    path('<int:pk>/', catalog.views.item_detail),
+    re_path(r're/(?P<number>[1-9]\d*)/$', catalog.views.item_re),
+    path('converter/<posint:number>/', catalog.views.item_re),
 ]

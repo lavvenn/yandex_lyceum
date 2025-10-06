@@ -23,3 +23,16 @@ class StaticURLTests(test.TestCase):
         for num in invalid_numbers:
             response = self.client.get(f'/catalog/re/{num}/')
             self.assertEqual(response.status_code, 404)
+
+
+class ConverterEndpointTest(test.TestCase):
+    def test_valid_numbers(self):
+        for number in ['1', '123', '4567']:
+            response = self.client.get(f'/catalog/converter/{number}/')
+            self.assertEqual(response.status_code, 200)
+            self.assertContains(response, number)
+
+    def test_invalid_numbers(self):
+        for number in ['0', '012', '-5', 'abc', '']:
+            response = self.client.get(f'/catalog/converter/{number}/')
+            self.assertEqual(response.status_code, 404)
