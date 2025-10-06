@@ -41,6 +41,15 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+
+if DEBUG:
+    INSTALLED_APPS.append('debug_toolbar')
+
+    MIDDLEWARE.append('debug_toolbar.middleware.DebugToolbarMiddleware')
+
+    INTERNAL_IPS = ['127.0.0.1']
+
+
 ROOT_URLCONF = 'lyceum.urls'
 
 TEMPLATES = [
@@ -108,16 +117,3 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 TESTING = 'test' in sys.argv or 'PYTEST_VERSION' in os.environ
 
 IS_DEBUG = DEBUG or TESTING
-
-if DEBUG:
-    DebugToolbarMiddleware = 'debug_toolbar.middleware.DebugToolbarMiddleware'
-    if not TESTING:
-        if 'debug_toolbar' not in INSTALLED_APPS:
-            INSTALLED_APPS.append('debug_toolbar')
-
-        if 'debug_toolbar.middleware.DebugToolbarMiddleware' not in MIDDLEWARE:
-            MIDDLEWARE.insert(0, DebugToolbarMiddleware)
-
-        ALLOWED_HOSTS.append('127.0.0.1')
-
-        INTERNAL_IPS = ['127.0.0.1']
