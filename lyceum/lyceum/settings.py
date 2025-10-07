@@ -1,3 +1,4 @@
+import ast
 import os
 from pathlib import Path
 import sys
@@ -16,7 +17,11 @@ true_turple = ('true', '1', 'yes', 't', 'y')
 
 DEBUG = os.getenv('DJANGO_DEBUG', 'false').lower() in true_turple
 
-ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1').split(',')
+try:
+    ALLOWED_HOSTS = ast.literal_eval(os.getenv("DJANGO_ALLOWED_HOSTS") or "[]")
+
+except Exception:
+    ALLOWED_HOSTS = [os.getenv("DJANGO_ALLOWED_HOSTS")]
 
 INSTALLED_APPS = [
     'django.contrib.admin',
