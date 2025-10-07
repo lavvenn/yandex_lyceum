@@ -17,7 +17,9 @@ class ReverseRussianWordsMiddleware:
         self.counter += 1
 
         content_type = response.get('Content-Type', '').lower()
-        if self.counter % 10 == 0 and (content_type.startswith('text/') or content_type == ''):
+        if self.counter % 10 == 0 and (
+            content_type.startswith('text/') or content_type == ''
+        ):
             try:
                 content = response.content.decode(response.charset)
             except Exception:
