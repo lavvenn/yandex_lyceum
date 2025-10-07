@@ -1,5 +1,6 @@
-from django import test
 from http import HTTPStatus
+
+from django import test
 
 
 class StaticURLTests(test.TestCase):
