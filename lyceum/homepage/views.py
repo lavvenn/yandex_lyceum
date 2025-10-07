@@ -6,4 +6,4 @@ def home(request):
 
 
 def coffee(request):
-    return django.http.HttpResponse('<body>Я чайник</body>', status=418)
+    return django.http.HttpResponse('Я чайник', status=418)
