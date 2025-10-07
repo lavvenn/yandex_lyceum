@@ -27,7 +27,7 @@ class StaticURLTests(test.TestCase):
 
 class ConverterEndpointTest(test.TestCase):
     def test_valid_numbers(self):
-        for number in ['1', '123', '4567']:
+        for number in ['1', '123', '4567', '001', '012']:
             response = self.client.get(f'/catalog/converter/{number}/')
             self.assertEqual(response.status_code, 200)
             self.assertContains(response, number)
