@@ -12,14 +12,14 @@ class StaticURLTests(test.TestCase):
             self.assertEqual(response.status_code, 200)
 
     def test_positive_numbers(self):
-        valid_numbers = ['1', '123', '9999']
+        valid_numbers = ['1', '123', '012', '001', '9999']
         for num in valid_numbers:
             response = self.client.get(f'/catalog/re/{num}/')
             self.assertEqual(response.status_code, 200)
             self.assertContains(response, num)
 
     def test_invalid_numbers(self):
-        invalid_numbers = ['0', '-5', '012', '001', 'abc', '', '12-']
+        invalid_numbers = ['0', '-5', 'abc', '', '12-']
         for num in invalid_numbers:
             response = self.client.get(f'/catalog/re/{num}/')
             self.assertEqual(response.status_code, 404)

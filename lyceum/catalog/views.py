@@ -10,4 +10,4 @@ def item_detail(request, pk):
 
 
 def item_re(request, number):
-    return django.http.HttpResponse(f'<body>{number}</body>')
+    return django.http.HttpResponse(f'<body>{int(number)}</body>')
