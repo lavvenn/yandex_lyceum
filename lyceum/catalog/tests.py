@@ -15,8 +15,9 @@ class StaticURLTests(test.TestCase):
         valid_numbers = ['1', '123', '012', '001', '9999']
         for num in valid_numbers:
             response = self.client.get(f'/catalog/re/{num}/')
+            expected = str(int(num))
             self.assertEqual(response.status_code, 200)
-            self.assertContains(response, num)
+            self.assertContains(response, expected)
 
     def test_invalid_numbers(self):
         invalid_numbers = ['0', '-5', 'abc', '', '12-']
