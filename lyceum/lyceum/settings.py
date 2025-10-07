@@ -54,7 +54,8 @@ MIDDLEWARE = [
 ]
 
 if ALLOW_REVERSE:
-    MIDDLEWARE.append('lyceum.middleware.ReverseEatch10thRussianWordsMiddleware')
+    reverse_middleware = 'lyceum.middleware.ReverseEatch10RuWordsMiddleware'
+    MIDDLEWARE.append(reverse_middleware)
 
 
 if DEBUG:

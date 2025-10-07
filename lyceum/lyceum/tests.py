@@ -1,36 +1,28 @@
-from django.http import HttpResponse
 from django.test import override_settings, TestCase
-from django.test.client import RequestFactory
 
-from lyceum.middleware import ReverseEatch10thRussianWordsMiddleware
-
-
-def example_view(request):
-    return HttpResponse('Я чайник')
+from lyceum.middleware import ReverseEatch10RuWordsMiddleware
 
 
-class ReverseEatch10thRussianWordsMiddlewareTests(TestCase):
+class ReverseEatch10RuWordsMiddlewareTest(TestCase):
     def setUp(self):
-        self.request_factory = RequestFactory()
-        ReverseEatch10thRussianWordsMiddleware.counter = 0
-        self.middleware_instance = ReverseEatch10thRussianWordsMiddleware(example_view)
+        ReverseEatch10RuWordsMiddleware.counter = 0
 
-    def test_reverses_words_every_10th_response(self):
-        for response_number in range(1, 21):
-            request = self.request_factory.get('/')
-            response = self.middleware_instance(request)
-            response_text = response.content.decode()
-            if response_number % 10 == 0:
-                self.assertIn('кинйач', response_text)
+    def test_coffee_endpoint_with_middleware(self):
+        for i in range(1, 11):
+            response = self.client.get('/coffee/')
+            self.assertEqual(response.status_code, 418)
+            content = response.content.decode('utf-8')
+
+            if i % 10 == 0:
+                self.assertIn('кинйач', content)
             else:
-                self.assertIn('чайник', response_text)
+                self.assertIn('чайник', content)
 
     @override_settings(ALLOW_REVERSE=False)
     def test_no_reversal_when_disabled(self):
-        disabled_middleware = ReverseEatch10thRussianWordsMiddleware(example_view)
         for _ in range(20):
-            request = self.request_factory.get('/')
-            response = disabled_middleware(request)
-            response_text = response.content.decode()
-            self.assertIn('чайник', response_text)
-            self.assertNotIn('кинйач', response_text)
+            response = self.client.get('/coffee/')
+            self.assertEqual(response.status_code, 418)
+            content = response.content.decode()
+            self.assertIn('чайник', content)
+            self.assertNotIn('кинйач', content)
