@@ -24,8 +24,7 @@ class ReverseEatch10RuWordsMiddleware:
 
         if counter % 10 == 0 and is_text:
             content = response.content.decode(response.charset)
-            result = self.russian_word_re.sub(
-                lambda m: m.group(0)[::-1], content)
+            result = self.russian_word_re.sub(lambda m: m.group(0)[::-1], content)
             response.content = result.encode(response.charset)
             response['Content-Length'] = str(len(response.content))
 
