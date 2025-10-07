@@ -11,11 +11,18 @@ env_path = BASE_DIR / '.env'
 
 load_dotenv(dotenv_path=env_path, override=True)
 
+
+def is_true(value):
+    return value.lower() in {'true', 't', '1', 'yes', 'y', 'on'}
+
+
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'fake-key')
 
 true_turple = ('true', '1', 'yes', 't', 'y')
 
-DEBUG = os.getenv('DJANGO_DEBUG', 'false').lower() in true_turple
+DEBUG = is_true(os.getenv('DJANGO_DEBUG', 'false'))
+
+ALLOW_REVERSE = is_true(os.getenv('DJANGO_ALLOW_REVERSE', 'false'))
 
 try:
     ALLOWED_HOSTS = ast.literal_eval(os.getenv('DJANGO_ALLOWED_HOSTS') or '[]')
