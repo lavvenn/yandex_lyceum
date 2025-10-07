@@ -5,7 +5,7 @@ from lyceum.middleware import ReverseEatch10RuWordsMiddleware
 
 class ReverseEatch10RuWordsMiddlewareTest(TestCase):
     def setUp(self):
-        ReverseEatch10RuWordsMiddleware.counter = 0
+        ReverseEatch10RuWordsMiddleware.requests_counter = 0
 
     def test_coffee_endpoint_with_middleware(self):
         for i in range(1, 11):
