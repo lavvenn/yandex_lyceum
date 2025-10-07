@@ -2,4 +2,4 @@
 max-line-length = 79
 
 import-order-style = google
-application-import-names = about, catalog, homepage
+application-import-names = about, catalog, homepage, lyceum.middleware

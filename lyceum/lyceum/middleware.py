@@ -3,42 +3,48 @@ import re
 from django.conf import settings
 
 
-def reverse_russian_words_in_html(html_text):
-    russian_word_re = re.compile(r'([а-яА-ЯёЁ]+)', re.UNICODE)
-    parts = re.split(r'(<[^>]+>)', html_text)
+def reverse_russian_words_in_text(text):
+    russian_word_pattern = re.compile(r'([а-яА-ЯёЁ]+)', re.UNICODE)
+    split_parts = re.split(r'(<[^>]+>)', text)
 
-    def rev(m):
-        return m.group(0)[::-1]
+    def reverse_match(match):
+        word = match.group(0)
+        return word[::-1]
 
-    for i in range(len(parts)):
-        if i % 2 == 0:
-            parts[i] = russian_word_re.sub(rev, parts[i])
-    return ''.join(parts)
+    for index in range(len(split_parts)):
+        if index % 2 == 0:
+            split_parts[index] = russian_word_pattern.sub(
+                reverse_match, split_parts[index]
+            )
+
+    return ''.join(split_parts)
 
 
-class ReverseRussianWordsMiddleware:
+class ReverseEatch10thRussianWordsMiddleware:
     counter = 0
 
     def __init__(self, get_response):
         self.get_response = get_response
-        self.allow_reverse = getattr(settings, 'ALLOW_REVERSE', True)
+        self.is_enabled = getattr(settings, 'ALLOW_REVERSE', True)
 
     def __call__(self, request):
         response = self.get_response(request)
 
-        if not self.allow_reverse:
+        if not self.is_enabled:
             return response
 
-        ReverseRussianWordsMiddleware.counter += 1
+        ReverseEatch10thRussianWordsMiddleware.counter += 1
 
-        if ReverseRussianWordsMiddleware.counter % 10 == 0:
+        if ReverseEatch10thRussianWordsMiddleware.counter % 10 == 0:
             content_type = response.get('Content-Type', '').lower()
             if content_type.startswith('text/') or content_type == '':
                 try:
                     content = response.content.decode(response.charset)
                 except Exception:
                     return response
-                content = reverse_russian_words_in_html(content)
+
+                content = reverse_russian_words_in_text(content)
                 response.content = content.encode(response.charset)
                 response['Content-Length'] = str(len(response.content))
+
         return response

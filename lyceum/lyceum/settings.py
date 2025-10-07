@@ -51,8 +51,10 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
-    'lyceum.middleware.ReverseRussianWordsMiddleware',
 ]
+
+if ALLOW_REVERSE:
+    MIDDLEWARE.append('lyceum.middleware.ReverseEatch10thRussianWordsMiddleware')
 
 
 if DEBUG:
