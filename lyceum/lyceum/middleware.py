@@ -8,8 +8,7 @@ def reverse_russian_words_in_html(html_text):
     parts = re.split(r'(<[^>]+>)', html_text)
     for i in range(len(parts)):
         if i % 2 == 0:
-            parts[i] = russian_word_re.sub(
-                lambda m: m.group(0)[::-1], parts[i])
+            parts[i] = russian_word_re.sub(lambda m: m.group(0)[::-1], parts[i])
     return ''.join(parts)
 
 
