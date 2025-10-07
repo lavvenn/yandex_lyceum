@@ -11,6 +11,7 @@ def sample_view(request):
 class ReverseRussianWordsMiddlewareTest(TestCase):
     def setUp(self):
         self.factory = RequestFactory()
+        ReverseRussianWordsMiddleware.counter = 0
         self.middleware = ReverseRussianWordsMiddleware(sample_view)
 
     def test_reverse_on_each_10th_response(self):
