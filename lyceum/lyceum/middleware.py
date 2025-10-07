@@ -6,9 +6,13 @@ from django.conf import settings
 def reverse_russian_words_in_html(html_text):
     russian_word_re = re.compile(r'([а-яА-ЯёЁ]+)', re.UNICODE)
     parts = re.split(r'(<[^>]+>)', html_text)
+
+    def rev(m):
+        return m.group(0)[::-1]
+
     for i in range(len(parts)):
         if i % 2 == 0:
-            parts[i] = russian_word_re.sub(lambda m: m.group(0)[::-1], parts[i])
+            parts[i] = russian_word_re.sub(rev, parts[i])
     return ''.join(parts)
 
 
