@@ -7,9 +7,9 @@ from dotenv import load_dotenv
 
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
-env_path = BASE_DIR / '.env'
 
-load_dotenv(dotenv_path=env_path, override=True)
+
+load_dotenv()
 
 
 def is_true(value):

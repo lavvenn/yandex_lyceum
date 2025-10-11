@@ -1,3 +1,5 @@
+# My Django course project
+ 
 ![Pipeline Status](https://gitlab.crja72.ru/django/2025/autumn/course/students/351654-Konstantin.zmievskij-course-1474/badges/main/pipeline.svg)
 
 ## 1. clone repo
@@ -53,11 +55,17 @@ pip install -r requirements/test.txt
 create `.env` file by example in `template.env`
 
 ```bash
-cp template.env lyceum/.env
+cp template.env .env
 ```
 
 
-## 5. run server
+## 5. cahnge directory to project 
+
+```bash
+cd lyceum
+```
+
+## 6. run server
 
 
 ```bash
