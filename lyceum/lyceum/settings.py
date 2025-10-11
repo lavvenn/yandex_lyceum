@@ -1,4 +1,3 @@
-import ast
 import os
 from pathlib import Path
 import sys
@@ -18,17 +17,11 @@ def is_true(value):
 
 SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'fake-key')
 
-true_turple = ('true', '1', 'yes', 't', 'y')
-
 DEBUG = is_true(os.getenv('DJANGO_DEBUG', 'false'))
 
 ALLOW_REVERSE = is_true(os.getenv('DJANGO_ALLOW_REVERSE', 'true'))
 
-try:
-    ALLOWED_HOSTS = ast.literal_eval(os.getenv('DJANGO_ALLOWED_HOSTS') or '[]')
-
-except Exception:
-    ALLOWED_HOSTS = [os.getenv('DJANGO_ALLOWED_HOSTS')]
+ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', '*').split(',')
 
 INSTALLED_APPS = [
     'django.contrib.admin',
@@ -38,9 +31,9 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     # user apps
+    'about.apps.AboutConfig',
     'catalog.apps.CatalogConfig',
     'homepage.apps.HomepageConfig',
-    'about.apps.AboutConfig',
 ]
 
 MIDDLEWARE = [
@@ -58,7 +51,7 @@ MIDDLEWARE = [
 if DEBUG:
     INSTALLED_APPS.append('debug_toolbar')
 
-    MIDDLEWARE.append('debug_toolbar.middleware.DebugToolbarMiddleware')
+    MIDDLEWARE.insert(0, 'debug_toolbar.middleware.DebugToolbarMiddleware')
 
     INTERNAL_IPS = ['127.0.0.1']
 
@@ -91,27 +84,20 @@ DATABASES = {
 
 AUTH_PASSWORD_VALIDATORS = [
     {
-        'NAME': 'django.contrib.auth.'
-        'password_validation.'
-        'UserAttributeSimilarityValidator'
+        'NAME': 'django.contrib.auth.password_validation'
+        '.UserAttributeSimilarityValidator'
     },
     {
-        'NAME': 'django.contrib.'
-        'auth.'
-        'password_validation'
+        'NAME': 'django.contrib.auth.password_validation'
         '.MinimumLengthValidator',
     },
     {
-        'NAME': 'django.'
-        'contrib.'
-        'auth.password_validation.'
-        'CommonPasswordValidator',
+        'NAME': 'django.contrib.auth.password_validation'
+        '.CommonPasswordValidator',
     },
     {
-        'NAME': 'django.'
-        'contrib.auth.'
-        'password_validation.'
-        'NumericPasswordValidator',
+        'NAME': 'django.contrib.auth.password_validation'
+        '.NumericPasswordValidator',
     },
 ]
 
