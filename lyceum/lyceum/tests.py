@@ -9,6 +9,7 @@ class ReverseEatch10RuWordsMiddlewareTest(TestCase):
     def setUp(self):
         ReverseEatch10RuWordsMiddleware.requests_counter = 0
 
+    @override_settings(ALLOW_REVERSE=True)
     def test_coffee_endpoint_with_middleware(self):
         for i in range(1, 11):
             response = self.client.get('/coffee/')
@@ -21,7 +22,7 @@ class ReverseEatch10RuWordsMiddlewareTest(TestCase):
                 self.assertIn('чайник', content)
 
     @override_settings(ALLOW_REVERSE=False)
-    def test_no_reversal_when_disabled(self):
+    def test_coffee_endpoint_without_middleware(self):
         for _ in range(20):
             response = self.client.get('/coffee/')
             self.assertEqual(response.status_code, HTTPStatus.IM_A_TEAPOT)
