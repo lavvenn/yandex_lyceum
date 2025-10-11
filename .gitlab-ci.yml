@@ -15,7 +15,7 @@ black:
   stage: lint
   image: registry.gitlab.com/pipeline-components/black:latest
   script:
-    - black .
+    - black --check .
 
 django:
   stage: test
