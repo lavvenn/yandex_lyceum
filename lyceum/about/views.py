@@ -1,5 +1,5 @@
-import django.http
+from django.http import HttpResponse
 
 
 def about(request):
-    return django.http.HttpResponse('<body>О проекте</body>')
+    return HttpResponse('<body>О проекте</body>')

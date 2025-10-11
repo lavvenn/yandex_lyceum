@@ -1,9 +1,11 @@
-import django.http
+from http import HTTPStatus
+
+from django.http import HttpResponse
 
 
 def home(request):
-    return django.http.HttpResponse('<body>Главная</body>')
+    return HttpResponse('<body>Главная</body>')
 
 
 def coffee(request):
-    return django.http.HttpResponse('Я чайник', status=418)
+    return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)

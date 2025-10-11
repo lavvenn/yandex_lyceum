@@ -1,3 +1,5 @@
+from http import HTTPStatus
+
 from django.test import override_settings, TestCase
 
 from lyceum.middleware import ReverseEatch10RuWordsMiddleware
@@ -10,7 +12,7 @@ class ReverseEatch10RuWordsMiddlewareTest(TestCase):
     def test_coffee_endpoint_with_middleware(self):
         for i in range(1, 11):
             response = self.client.get('/coffee/')
-            self.assertEqual(response.status_code, 418)
+            self.assertEqual(response.status_code, HTTPStatus.IM_A_TEAPOT)
             content = response.content.decode('utf-8')
 
             if i % 10 == 0:
@@ -22,7 +24,7 @@ class ReverseEatch10RuWordsMiddlewareTest(TestCase):
     def test_no_reversal_when_disabled(self):
         for _ in range(20):
             response = self.client.get('/coffee/')
-            self.assertEqual(response.status_code, 418)
+            self.assertEqual(response.status_code, HTTPStatus.IM_A_TEAPOT)
             content = response.content.decode()
             self.assertIn('чайник', content)
             self.assertNotIn('кинйач', content)
