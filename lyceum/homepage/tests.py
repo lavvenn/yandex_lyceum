@@ -9,7 +9,6 @@ class StaticURLTests(test.TestCase):
         self.assertEqual(response.status_code, HTTPStatus.OK)
 
     def test_coffee_endpoint_status_and_text(self):
-        url = '/coffee/'
-        response = self.client.get(url)
+        response = test.Client().get('/coffee/')
         self.assertEqual(response.status_code, HTTPStatus.IM_A_TEAPOT)
         self.assertIn('Я чайник', response.content.decode())
