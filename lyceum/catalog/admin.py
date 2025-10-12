@@ -2,26 +2,30 @@ from django.contrib import admin
 
 from catalog import models
 
-# admin.site.register(models.Item)
-
 
 @admin.register(models.Item)
 class ItemAdmin(admin.ModelAdmin):
-    list_display = ('name', 'is_published')
-    list_editable = ('is_published',)
-    list_display_links = ('name',)
-    filter_horizontal = ('tags',)
+    list_display = (models.Item.name.field.name,
+                    models.Item.is_published.field.name)
+
+    list_editable = (models.Item.is_published.field.name,)
+
+    list_display_links = (models.Item.name.field.name,)
+
+    filter_horizontal = (models.Item.tags.field.name,)
 
 
 @admin.register(models.Tag)
 class TagAdmin(admin.ModelAdmin):
-    list_display = ('name', 'is_published')
-    list_editable = ('is_published',)
-    list_display_links = ('name',)
+    list_display = (models.Tag.name.field.name,
+                    models.Tag.is_published.field.name)
+    list_editable = (models.Tag.is_published.field.name,)
+    list_display_links = (models.Tag.name.field.name,)
 
 
 @admin.register(models.Category)
 class TagCategory(admin.ModelAdmin):
-    list_display = ('name', 'is_published')
-    list_editable = ('is_published',)
-    list_display_links = ('name',)
+    list_display = (models.Category.name.field.name,
+                    models.Category.is_published.field.name)
+    list_editable = (models.Category.is_published.field.name,)
+    list_display_links = (models.Category.name.field.name,)

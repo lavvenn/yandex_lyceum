@@ -49,8 +49,8 @@ class Category(BaseModelSlug):
     )
 
     class Meta:
-        verbose_name = 'Категория'
-        verbose_name_plural = 'Категории'
+        verbose_name = 'категория'
+        verbose_name_plural = 'категории'
 
     def __str__(self):
         return self.name[:15]
@@ -73,8 +73,8 @@ class Item(BaseModel):
     tags = models.ManyToManyField(Tag, verbose_name='теги')
 
     class Meta:
-        verbose_name = 'Товар'
-        verbose_name_plural = 'Товары'
+        verbose_name = 'товар'
+        verbose_name_plural = 'товары'
 
     def __str__(self):
         return self.name[:15]
