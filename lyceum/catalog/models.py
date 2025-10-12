@@ -11,7 +11,8 @@ class Item(models.Model):
         validators=[
             luxurious_excellent_validator,
         ],
-        help_text='Обязательно содержится слово превосходно или роскошно')
+        help_text='Обязательно содержится слово превосходно или роскошно',
+    )
 
     is_published = models.BooleanField('опубликовано', default=True)
 
