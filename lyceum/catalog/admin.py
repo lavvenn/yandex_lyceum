@@ -5,8 +5,10 @@ from catalog import models
 
 @admin.register(models.Item)
 class ItemAdmin(admin.ModelAdmin):
-    list_display = (models.Item.name.field.name,
-                    models.Item.is_published.field.name)
+    list_display = (
+        models.Item.name.field.name,
+        models.Item.is_published.field.name,
+    )
 
     list_editable = (models.Item.is_published.field.name,)
 
@@ -17,15 +19,19 @@ class ItemAdmin(admin.ModelAdmin):
 
 @admin.register(models.Tag)
 class TagAdmin(admin.ModelAdmin):
-    list_display = (models.Tag.name.field.name,
-                    models.Tag.is_published.field.name)
+    list_display = (
+        models.Tag.name.field.name,
+        models.Tag.is_published.field.name,
+    )
     list_editable = (models.Tag.is_published.field.name,)
     list_display_links = (models.Tag.name.field.name,)
 
 
 @admin.register(models.Category)
 class TagCategory(admin.ModelAdmin):
-    list_display = (models.Category.name.field.name,
-                    models.Category.is_published.field.name)
+    list_display = (
+        models.Category.name.field.name,
+        models.Category.is_published.field.name,
+    )
     list_editable = (models.Category.is_published.field.name,)
     list_display_links = (models.Category.name.field.name,)
