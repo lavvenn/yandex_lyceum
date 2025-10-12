@@ -1,0 +1,136 @@
+[
+{
+  "model": "catalog.tag",
+  "pk": 1,
+  "fields": {
+    "name": "Новинка",
+    "is_published": true,
+    "slug": "novinka"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 2,
+  "fields": {
+    "name": "Распродажа",
+    "is_published": true,
+    "slug": "rasprodazha"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 3,
+  "fields": {
+    "name": "Популярное",
+    "is_published": true,
+    "slug": "populyarnoe"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 4,
+  "fields": {
+    "name": "Лимитированная серия",
+    "is_published": true,
+    "slug": "limitirivannaya-seriya"
+  }
+},
+{
+  "model": "catalog.tag",
+  "pk": 5,
+  "fields": {
+    "name": "Скидка",
+    "is_published": true,
+    "slug": "skidka"
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 1,
+  "fields": {
+    "name": "Электроника",
+    "is_published": true,
+    "slug": "elektronika",
+    "weight": 10
+  }
+},
+{
+  "model": "catalog.category",
+  "pk": 2,
+  "fields": {
+    "name": "Одежда",
+    "is_published": true,
+    "slug": "odezhda",
+    "weight": 5
+  }
+},
+{
+  "model": "catalog.item",
+  "pk": 1,
+  "fields": {
+    "name": "Смартфон XYZ",
+    "is_published": true,
+    "text": "Описание смартфона XYZ, его характеристики и преимущества.",
+    "category": 1,
+    "tags": [
+      1,
+      3
+    ]
+  }
+},
+{
+  "model": "catalog.item",
+  "pk": 2,
+  "fields": {
+    "name": "Ноутбук ABC",
+    "is_published": true,
+    "text": "Описание ноутбука ABC с техническими характеристиками и особенностями.",
+    "category": 1,
+    "tags": [
+      2,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.item",
+  "pk": 3,
+  "fields": {
+    "name": "Куртка зимняя",
+    "is_published": true,
+    "text": "Описание зимней куртки, материалы, утеплитель и дизайн.",
+    "category": 2,
+    "tags": [
+      4
+    ]
+  }
+},
+{
+  "model": "catalog.item",
+  "pk": 4,
+  "fields": {
+    "name": "Футболка брендовая",
+    "is_published": true,
+    "text": "Описание брендовой футболки, материалы и стиль.",
+    "category": 2,
+    "tags": [
+      3,
+      5
+    ]
+  }
+},
+{
+  "model": "catalog.item",
+  "pk": 5,
+  "fields": {
+    "name": "Наушники беспроводные",
+    "is_published": true,
+    "text": "Описание беспроводных наушников, особенности и качество звука.",
+    "category": 1,
+    "tags": [
+      1,
+      2
+    ]
+  }
+}
+]
