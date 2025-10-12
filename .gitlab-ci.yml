@@ -21,6 +21,6 @@ django:
   stage: test
   script:
     - pip install -r requirements/prod.txt
-    - pip install django-debug-toolbar
+    - pip install django-debug-toolbar parameterized
     - cd lyceum
     - python3 manage.py test
