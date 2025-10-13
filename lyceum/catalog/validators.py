@@ -20,8 +20,8 @@ class ValidateMustContain:
         if not any(word == w for word in words for w in self.required_words):
             raise ValidationError(
                 f'Обязательно содержится слово: {
-                    ", ".join(self.required_words)
-                    }'
+                    ", ".join(self.required_words),
+                    }',
             )
 
 
