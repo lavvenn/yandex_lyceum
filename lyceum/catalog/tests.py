@@ -91,7 +91,9 @@ class ModelsTest(test.TestCase):
         categories_count = models.Category.objects.count()
 
         new_category = models.Category(
-            name='Ещё категория', slug='esche-category', weight=250
+            name='Ещё категория',
+            slug='esche-category',
+            weight=250,
         )
         new_category.full_clean()
         new_category.save()
@@ -113,12 +115,40 @@ class ModelsTest(test.TestCase):
 
         self.assertEqual(models.Item.objects.count(), items_count)
 
+        with self.assertRaises(ValidationError):
+            new_item = models.Item(
+                name='тестовый',
+                text='просто как-топревосходно',
+                category=self.categories[1],
+            )
+            new_item.full_clean()
+            new_item.save()
+
+        self.assertEqual(models.Item.objects.count(), items_count)
+
     def test_validator_positive(self):
         items_count = models.Item.objects.count()
 
         new_item = models.Item(
             name='тестовый',
             text='просто превосходно',
+            category=self.categories[1],
+        )
+
+        try:
+            new_item.full_clean()
+        except ValidationError:
+            self.fail(ValidationError)
+
+        new_item.save()
+
+        self.assertEqual(models.Item.objects.count(), items_count + 1)
+
+        new_item.delete()
+
+        new_item = models.Item(
+            name='тестовый',
+            text='просто. Превосходно!!!',
             category=self.categories[1],
         )
 

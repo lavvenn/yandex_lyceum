@@ -1,7 +1,7 @@
 from django.urls import path, re_path, register_converter
 
+from catalog import converters
 import catalog.views
-from . import converters
 
 register_converter(converters.PositiveIntConverter, 'posint')
 

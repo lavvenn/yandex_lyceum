@@ -67,7 +67,9 @@ class Item(BaseModel):
     )
 
     category = models.ForeignKey(
-        verbose_name='категория', to=Category, on_delete=models.CASCADE
+        verbose_name='категория',
+        to=Category,
+        on_delete=models.CASCADE,
     )
 
     tags = models.ManyToManyField(Tag, verbose_name='теги')
