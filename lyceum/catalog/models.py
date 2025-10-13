@@ -6,7 +6,7 @@ from django.core.validators import (
 )
 from django.db import models
 
-from catalog.validators import luxurious_excellent_validator
+from catalog.validators import ValidateMustContain
 from core.models import BaseModel
 
 
@@ -61,7 +61,10 @@ class Item(BaseModel):
     text = models.TextField(
         'Текст',
         validators=[
-            luxurious_excellent_validator,
+            ValidateMustContain(
+                'превосходно',
+                'роскошно',
+            ),
         ],
         help_text='Обязательно содержится слово превосходно или роскошно',
     )
