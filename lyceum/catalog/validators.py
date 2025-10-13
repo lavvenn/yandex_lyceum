@@ -4,11 +4,19 @@ from django.core import validators
 
 
 def luxurious_excellent_validator(value):
-    must_be_word = ['роскошно', 'превосходно']
-    cleen_value = value.lower().translate(str.maketrans('', '', punctuation))
-    for word in must_be_word:
-        if word in cleen_value:
+    must_be_words = ['роскошно', 'превосходно']
+
+    low_text = value.lower()
+
+    for p in punctuation:
+        low_text = low_text.replace(p, ' ')
+
+    words = low_text.split()
+
+    for word in must_be_words:
+        if word in words:
             return value
+
     raise validators.ValidationError(
         'Обязательно содержится слово превосходно или роскошно',
     )
