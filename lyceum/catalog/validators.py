@@ -19,9 +19,8 @@ class ValidateMustContain:
             raise ValidationError('Текст не содержит слов')
         if not any(word == w for word in words for w in self.required_words):
             raise ValidationError(
-                f'Обязательно содержится слово: {
-                    ", ".join(self.required_words),
-                    }',
+                'Обязательно содержится слово:'
+                f'{", ".join(self.required_words), }',
             )
 
 
