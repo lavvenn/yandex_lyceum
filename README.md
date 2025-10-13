@@ -3,6 +3,10 @@ my yandex lyceum Django specialization project
 
 ![Pipeline Status](https://gitlab.crja72.ru/django/2025/autumn/course/students/351654-Konstantin.zmievskij-course-1474/badges/main/pipeline.svg)
 
+## data base ER diogram
+
+![data base ER diogram](ER.jpg)
+
 ## 1. clone repo
 
 ```bash
