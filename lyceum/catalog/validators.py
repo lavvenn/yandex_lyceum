@@ -13,3 +13,4 @@ def luxurious_excellent_validator(value):
         raise ValidationError(
             'Обязательно содержится слово превосходно или роскошно',
         )
+    return str(value)
