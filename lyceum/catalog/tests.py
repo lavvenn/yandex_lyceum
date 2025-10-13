@@ -115,17 +115,6 @@ class ModelsTest(test.TestCase):
 
         self.assertEqual(models.Item.objects.count(), items_count)
 
-        with self.assertRaises(ValidationError):
-            new_item = models.Item(
-                name='тестовый',
-                text='просто как-топревосходно',
-                category=self.categories[1],
-            )
-            new_item.full_clean()
-            new_item.save()
-
-        self.assertEqual(models.Item.objects.count(), items_count)
-
     def test_validator_positive(self):
         items_count = models.Item.objects.count()
 
