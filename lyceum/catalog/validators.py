@@ -7,7 +7,9 @@ def luxurious_excellent_validator(value):
     must_be_words = ['роскошно', 'превосходно']
     text = value.lower()
     text = re.sub(
-        r'[^а-яё\s]', ' ', text,
+        r'[^а-яё\s]',
+        ' ',
+        text,
     )  # удалить всё, кроме русских букв и пробелов
     words = text.split()
     if not words:
