@@ -14,7 +14,7 @@ def luxurious_excellent_validator(value):
         raise ValidationError('Текст не содержит слов')
     if not any(word in must_be_words for word in words):
         raise ValidationError(
-            'Обязательно содержится слово превосходно или роскошно'
+            'Обязательно содержится слово превосходно или роскошно',
         )
 
     return str(value)
