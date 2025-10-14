@@ -151,3 +151,23 @@ class ModelsTest(test.TestCase):
         self.assertEqual(models.Item.objects.count(), items_count + 1)
 
         new_item.delete()
+
+    def test_similar_names(self):
+        items_count = models.Item.objects.count()
+
+        item1 = models.Item(
+            name='тестовый',
+            text='просто. Превосходно!!!',
+            category=self.categories[1],
+        )
+        item1.full_clean()
+        item1.save()
+        self.assertEqual(models.Item.objects.count(), items_count + 1)
+
+        item2 = models.Item(
+            name='tеsтoвый',  # похожие буквы из разных алфавитов
+            text='просто. Превосходно!!!',
+            category=self.categories[1],
+        )
+        with self.assertRaises(ValidationError):
+            item2.full_clean()

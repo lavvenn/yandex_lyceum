@@ -1,136 +1,134 @@
 [
-{
-  "model": "catalog.tag",
-  "pk": 1,
-  "fields": {
-    "name": "Новинка",
-    "is_published": true,
-    "slug": "novinka"
+  {
+    "model": "catalog.tag",
+    "pk": 1,
+    "fields": {
+      "name": "Новинка",
+      "is_published": true,
+      "slug": "novinka",
+      "normalized_name": "novinka"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 2,
+    "fields": {
+      "name": "Распродажа",
+      "is_published": true,
+      "slug": "rasprodazha",
+      "normalized_name": "rasprodazha"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 3,
+    "fields": {
+      "name": "Популярное",
+      "is_published": true,
+      "slug": "populyarnoe",
+      "normalized_name": "populyarnoe"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 4,
+    "fields": {
+      "name": "Лимитированная серия",
+      "is_published": true,
+      "slug": "limitirivannaya-seriya",
+      "normalized_name": "limitirivannayaseriya"
+    }
+  },
+  {
+    "model": "catalog.tag",
+    "pk": 5,
+    "fields": {
+      "name": "Скидка",
+      "is_published": true,
+      "slug": "skidka",
+      "normalized_name": "skidka"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 1,
+    "fields": {
+      "name": "Электроника",
+      "is_published": true,
+      "slug": "elektronika",
+      "weight": 10,
+      "normalized_name": "elektronika"
+    }
+  },
+  {
+    "model": "catalog.category",
+    "pk": 2,
+    "fields": {
+      "name": "Одежда",
+      "is_published": true,
+      "slug": "odezhda",
+      "weight": 5,
+      "normalized_name": "odezhda"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 1,
+    "fields": {
+      "name": "Смартфон XYZ",
+      "is_published": true,
+      "text": "Этот смартфон ABC обладает превосходно высоким качеством и новейшими функциями.",
+      "category": 1,
+      "tags": [1, 3],
+      "normalized_name": "smartfonxyz"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 2,
+    "fields": {
+      "name": "Ноутбук ABC",
+      "is_published": true,
+      "text": "Роскошно мощный ноутбук с выдающейся производительностью для работы и игр.",
+      "category": 1,
+      "tags": [2, 5],
+      "normalized_name": "noutbukabc"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 3,
+    "fields": {
+      "name": "Куртка зимняя",
+      "is_published": true,
+      "text": "Превосходно теплая зимняя куртка из качественных материалов для суровой погоды.",
+      "category": 2,
+      "tags": [4],
+      "normalized_name": "kurtkazimnyaya"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 4,
+    "fields": {
+      "name": "Футболка брендовая",
+      "is_published": true,
+      "text": "Эта футболка выполнена из роскошно мягкой ткани и стильного дизайна.",
+      "category": 2,
+      "tags": [3, 5],
+      "normalized_name": "futbolkabrendovaya"
+    }
+  },
+  {
+    "model": "catalog.item",
+    "pk": 5,
+    "fields": {
+      "name": "Наушники беспроводные",
+      "is_published": true,
+      "text": "Роскошно звучащие беспроводные наушники с длительным временем работы.",
+      "category": 1,
+      "tags": [1, 2],
+      "normalized_name": "naushknibespovodnye"
+    }
   }
-},
-{
-  "model": "catalog.tag",
-  "pk": 2,
-  "fields": {
-    "name": "Распродажа",
-    "is_published": true,
-    "slug": "rasprodazha"
-  }
-},
-{
-  "model": "catalog.tag",
-  "pk": 3,
-  "fields": {
-    "name": "Популярное",
-    "is_published": true,
-    "slug": "populyarnoe"
-  }
-},
-{
-  "model": "catalog.tag",
-  "pk": 4,
-  "fields": {
-    "name": "Лимитированная серия",
-    "is_published": true,
-    "slug": "limitirivannaya-seriya"
-  }
-},
-{
-  "model": "catalog.tag",
-  "pk": 5,
-  "fields": {
-    "name": "Скидка",
-    "is_published": true,
-    "slug": "skidka"
-  }
-},
-{
-  "model": "catalog.category",
-  "pk": 1,
-  "fields": {
-    "name": "Электроника",
-    "is_published": true,
-    "slug": "elektronika",
-    "weight": 10
-  }
-},
-{
-  "model": "catalog.category",
-  "pk": 2,
-  "fields": {
-    "name": "Одежда",
-    "is_published": true,
-    "slug": "odezhda",
-    "weight": 5
-  }
-},
-{
-  "model": "catalog.item",
-  "pk": 1,
-  "fields": {
-    "name": "Смартфон XYZ",
-    "is_published": true,
-    "text": "Этот смартфон ABC обладает превосходно высоким качеством и новейшими функциями.",
-    "category": 1,
-    "tags": [
-      1,
-      3
-    ]
-  }
-},
-{
-  "model": "catalog.item",
-  "pk": 2,
-  "fields": {
-    "name": "Ноутбук ABC",
-    "is_published": true,
-    "text": "Роскошно мощный ноутбук с выдающейся производительностью для работы и игр.",
-    "category": 1,
-    "tags": [
-      2,
-      5
-    ]
-  }
-},
-{
-  "model": "catalog.item",
-  "pk": 3,
-  "fields": {
-    "name": "Куртка зимняя",
-    "is_published": true,
-    "text": "Превосходно теплая зимняя куртка из качественных материалов для суровой погоды.",
-    "category": 2,
-    "tags": [
-      4
-    ]
-  }
-},
-{
-  "model": "catalog.item",
-  "pk": 4,
-  "fields": {
-    "name": "Футболка брендовая",
-    "is_published": true,
-    "text": "Эта футболка выполнена из роскошно мягкой ткани и стильного дизайна.",
-    "category": 2,
-    "tags": [
-      3,
-      5
-    ]
-  }
-},
-{
-  "model": "catalog.item",
-  "pk": 5,
-  "fields": {
-    "name": "Наушники беспроводные",
-    "is_published": true,
-    "text": "Роскошно звучащие беспроводные наушники с длительным временем работы.",
-    "category": 1,
-    "tags": [
-      1,
-      2
-    ]
-  }
-}
 ]
