@@ -119,5 +119,5 @@ to load data
 python manage.py load fixtures/"your file".json
 ```
 
-## project data base
+## project data base structure
 ![data base ER diogram](ER.jpg)
