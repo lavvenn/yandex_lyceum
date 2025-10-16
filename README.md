@@ -1,11 +1,20 @@
-# My Django course project
-my yandex lyceum Django specialization project
+# My Django shop app
 
 ![Pipeline Status](https://gitlab.crja72.ru/django/2025/autumn/course/students/351654-Konstantin.zmievskij-course-1474/badges/main/pipeline.svg)
 
-## data base ER diogram
 
-![data base ER diogram](ER.jpg)
+This project is an online store built with Django, currently under development. It includes a database with models that represent products, categories, and tags. The data in the database can be managed and edited through Django’s admin panel, allowing easy updates to product details and other key information.
+
+
+# Prerequisites
+
+- Python 3.13 or higher (see [Python version compatibility](https://docs.djangoproject.com/en/dev/faq/install/#what-python-version-can-i-use-with-django))
+- Django 5.2
+- Virtual environment tool (e.g., `virtualenv` or built-in `venv`)
+- Pip package manager
+
+
+# how to run project
 
 ## 1. clone repo
 
@@ -78,3 +87,37 @@ python manage.py runserver
 ```
 
 open this url in browser [http://127.0.0.1:8000](http://127.0.0.1:8000)
+
+
+# data base
+
+## migrations 
+to make a migration run commands
+
+```bash
+python manage.py makemigration
+```
+
+```bash
+python manage.py migrate
+```
+
+## fixtures
+
+to make fixtures
+```bash
+python manage.py dumpdata --indent 2 >> .\fixtures\"your file".json     #linux/mac
+```
+
+```bash
+python -Xutf8 .\manage.py dumpdata --indent 2 catalog -o .\fixtures\"your file".json      #windows
+```
+
+to load data
+
+```bash
+python manage.py load fixtures/"your file".json
+```
+
+## project data base
+![data base ER diogram](ER.jpg)
