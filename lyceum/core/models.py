@@ -25,6 +25,9 @@ class BaseModel(models.Model):
         editable=False,
     )
 
+    class Meta:
+        abstract = True
+
     def save(self, *args, **kwargs):
         self.normalized_name = normalize_name(self.name)
         super().save(*args, **kwargs)
@@ -37,6 +40,3 @@ class BaseModel(models.Model):
             .exists()
         ):
             raise ValidationError('объект с похожим именем уже существует.')
-
-    class Meta:
-        abstract = True
