@@ -2,11 +2,29 @@ import re
 
 from django.db import models
 from django.forms import ValidationError
-from unidecode import unidecode
 
 
-def normalize_name(name):
-    return re.sub(r'[^a-z0-9]', '', unidecode(name.lower()))
+def normalize_name(name: str) -> str:
+    normalize_dict = {
+        'a': 'а',
+        'e': 'е',
+        'ё': 'е',
+        'c': 'с',
+        'p': 'р',
+        'o': 'о',
+        'x': 'х',
+        'y': 'у',
+        't': 'т',
+        'b': 'в',
+        'm': 'м',
+        'h': 'н',
+        'k': 'к',
+        'й': 'и',
+    }
+
+    replaced_chars = ''.join(normalize_dict.get(ch, ch) for ch in name.lower())
+    normalized = re.sub(r'[^а-я0-9]', '', replaced_chars, flags=re.UNICODE)
+    return normalized
 
 
 class BaseModel(models.Model):
@@ -33,10 +51,12 @@ class BaseModel(models.Model):
         super().save(*args, **kwargs)
 
     def clean(self):
+        super().clean()
         normalized = normalize_name(self.name)
+        self.normalized_name = normalize_name(normalized)
         if (
             self.__class__.objects.filter(normalized_name=normalized)
             .exclude(pk=self.pk)
             .exists()
         ):
-            raise ValidationError('объект с похожим именем уже существует.')
+            raise ValidationError('объект с похожим именем уже существует!')
