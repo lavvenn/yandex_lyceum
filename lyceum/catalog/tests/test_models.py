@@ -110,5 +110,6 @@ class ModelsTest(test.TestCase):
         with self.assertRaises(ValidationError) as cm:
             item2.full_clean()
         self.assertIn(
-            'объект с похожим именем уже существует!', str(cm.exception),
+            'объект с похожим именем уже существует!',
+            str(cm.exception),
         )
