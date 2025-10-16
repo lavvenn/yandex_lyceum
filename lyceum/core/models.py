@@ -6,18 +6,7 @@ from unidecode import unidecode
 
 
 def normalize_name(name):
-
-    print(name, '<---name')
-
-    name = name.lower()
-
-    name = unidecode(name)
-
-    name = re.sub(r'[^a-z0-9]', '', name)
-
-    print(name, '<---normalize_name')
-
-    return name
+    return re.sub(r'[^a-z0-9]', '', unidecode(name.lower()))
 
 
 class BaseModel(models.Model):
