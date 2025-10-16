@@ -11,7 +11,7 @@ def normalize_name(name):
 
 class BaseModel(models.Model):
 
-    name = models.TextField(
+    name = models.CharField(
         'название',
         max_length=150,
         help_text='макс 150 символов',
@@ -19,8 +19,8 @@ class BaseModel(models.Model):
     )
     is_published = models.BooleanField('опубликовано', default=True)
 
-    normalized_name = models.TextField(
-        max_length=255,
+    normalized_name = models.CharField(
+        max_length=200,
         unique=True,
         editable=False,
     )

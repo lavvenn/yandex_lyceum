@@ -12,7 +12,7 @@ from core.models import BaseModel
 
 class BaseModelSlug(BaseModel):
 
-    slug = models.TextField(
+    slug = models.SlugField(
         'слаг',
         validators=[
             MaxLengthValidator(200, 'Максимальная длина - 200 символов'),
