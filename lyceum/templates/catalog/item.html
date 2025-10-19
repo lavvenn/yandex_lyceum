@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Страница товара{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-md-6">
+            <img src="{% static 'img/happy_cat.jpg'%}" class="img-fluid" alt="Товар {{ pk }}">
+        </div>
+        <div class="col-md-6">
+            <h2>Товар {{ pk }}</h2>
+            <p>Описание товара №{{ pk }}. Это статическое описание для демонстрации.</p>
+            <a href="{% url 'catalog:item_list' %}" class="btn btn-secondary">Вернуться к списку товаров</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

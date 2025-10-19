@@ -1,5 +1,10 @@
-from django.http import HttpResponse
+from django.shortcuts import render
 
 
 def about(request):
-    return HttpResponse('<body>О проекте</body>')
+
+    template = 'about/about.html'
+
+    context = {}
+
+    return render(request, template, context)

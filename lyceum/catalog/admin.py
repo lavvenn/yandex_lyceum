@@ -1,6 +1,18 @@
 from django.contrib import admin
+from sorl.thumbnail.admin import AdminImageMixin
 
 from catalog import models
+
+
+class MainImageInline(AdminImageMixin, admin.TabularInline):
+    model = models.MainImage
+    extra = 1
+    max_num = 1
+
+
+class ImagesInline(AdminImageMixin, admin.TabularInline):
+    model = models.Images
+    extra = 3  # сколько пустых форм добавить по умолчанию
 
 
 @admin.register(models.Item)
@@ -8,7 +20,10 @@ class ItemAdmin(admin.ModelAdmin):
     list_display = (
         models.Item.name.field.name,
         models.Item.is_published.field.name,
+        models.Item.image_tmb,
     )
+
+    inlines = [MainImageInline, ImagesInline]
 
     list_editable = (models.Item.is_published.field.name,)
 
