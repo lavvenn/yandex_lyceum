@@ -9,7 +9,7 @@ app_name = 'catalog'
 
 urlpatterns = [
     path('', catalog.views.item_list, name='item_list'),
-    path('<int:pk>/', catalog.views.item_detail, name='item_detail'),
+    path('<int:pk>/', catalog.views.item_detail, name='item'),
     re_path(
         r're/(?P<number>0*[1-9][0-9]*)/$',
         catalog.views.item_re,

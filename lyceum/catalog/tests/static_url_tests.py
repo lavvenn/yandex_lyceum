@@ -19,7 +19,7 @@ class StaticURLTests(test.TestCase):
 
     def test_catalog_items_endpoint(self):
         for item in range(10):
-            url = reverse('catalog:item_detail', args=[item])
+            url = reverse('catalog:item', args=[item])
             response = self.client.get(url)
             self.assertEqual(response.status_code, HTTPStatus.OK)
 
