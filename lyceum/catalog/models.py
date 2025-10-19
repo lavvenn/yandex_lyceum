@@ -126,7 +126,8 @@ class MainImage(models.Model):
         blank=True,
     )
     image = models.ImageField(
-        upload_to='main/%Y/%m/%d/', verbose_name='главное Изображение',
+        upload_to='main/%Y/%m/%d/',
+        verbose_name='главное Изображение',
     )
 
     def save(self, *args, **kwargs):
@@ -150,7 +151,8 @@ class Images(models.Model):
         on_delete=models.CASCADE,
     )
     image = models.ImageField(
-        upload_to='images/%Y/%m/%d/', verbose_name='Изображения',
+        upload_to='images/%Y/%m/%d/',
+        verbose_name='Изображения',
     )
 
     class Meta:
