@@ -47,7 +47,6 @@ class BaseModel(models.Model):
         abstract = True
 
     def save(self, *args, **kwargs):
-        self.normalized_name = normalize_name(self.name)
         super().save(*args, **kwargs)
 
     def clean(self):
