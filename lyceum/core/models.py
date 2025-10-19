@@ -66,24 +66,4 @@ class BaseModel(models.Model):
             raise ValidationError('объект с похожим именем уже существует!')
 
 
-class BaseModelSlug(BaseModel):
-
-    slug = models.SlugField(
-        'слаг',
-        validators=[
-            MaxLengthValidator(200, 'Максимальная длина - 200 символов'),
-            RegexValidator(
-                r'^[A-Za-z0-9_-]+$',
-                'только цифры, буквы латиницы и символы - и _',
-            ),
-        ],
-        help_text='только цифры, буквы латиницы и символы - и _'
-        ', Максимальная длина - 200 символов',
-        unique=True,
-    )
-
-    class Meta:
-        abstract = True
-
-
 __all__ = ['BaseModel']

@@ -7,10 +7,17 @@ from django.utils.safestring import mark_safe
 from sorl.thumbnail import get_thumbnail
 
 from catalog.validators import ValidateMustContain
-from core.models import BaseModel, BaseModelSlug
+from core.models import BaseModel
 
 
-class Tag(BaseModelSlug):
+class Tag(BaseModel):
+
+    slug = models.SlugField(
+        'слаг',
+        help_text='только цифры, буквы латиницы и символы - и _'
+        ', Максимальная длина - 200 символов',
+        unique=True,
+    )
 
     class Meta:
         verbose_name = 'тег'
@@ -20,7 +27,14 @@ class Tag(BaseModelSlug):
         return self.name[:15]
 
 
-class Category(BaseModelSlug):
+class Category(BaseModel):
+
+    slug = models.SlugField(
+        'слаг',
+        help_text='только цифры, буквы латиницы и символы - и _'
+        ', Максимальная длина - 200 символов',
+        unique=True,
+    )
 
     weight = models.IntegerField(
         'Вес',
