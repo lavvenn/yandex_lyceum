@@ -113,3 +113,6 @@ class ModelsTest(test.TestCase):
             'объект с похожим именем уже существует!',
             str(cm.exception),
         )
+
+
+__all__ = ['ModelsTest']

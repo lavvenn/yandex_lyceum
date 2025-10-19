@@ -26,3 +26,6 @@ class ReverseEatch10RuWordsMiddleware:
             response.content = result.encode(response.charset)
 
         return response
+
+
+__all__ = ['ReverseEatch10RuWordsMiddleware']

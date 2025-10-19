@@ -12,7 +12,7 @@ class MainImageInline(AdminImageMixin, admin.TabularInline):
 
 class ImagesInline(AdminImageMixin, admin.TabularInline):
     model = models.Images
-    extra = 3  # сколько пустых форм добавить по умолчанию
+    extra = 3
 
 
 @admin.register(models.Item)
@@ -50,3 +50,6 @@ class TagCategory(admin.ModelAdmin):
     )
     list_editable = (models.Category.is_published.field.name,)
     list_display_links = (models.Category.name.field.name,)
+
+
+__all__ = []

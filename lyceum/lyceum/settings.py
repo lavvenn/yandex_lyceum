@@ -124,3 +124,6 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 TESTING = 'test' in sys.argv or 'PYTEST_VERSION' in os.environ
+
+
+__all__ = []

@@ -60,3 +60,6 @@ class BaseModel(models.Model):
             .exists()
         ):
             raise ValidationError('объект с похожим именем уже существует!')
+
+
+__all__ = ['BaseModel']

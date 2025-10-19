@@ -40,3 +40,6 @@ class ReverseEatch10RuWordsMiddlewareTest(TestCase):
             content = response.content.decode()
             self.assertIn('чайник', content)
             self.assertNotIn('кинйач', content)
+
+
+__all__ = ['ReverseEatch10RuWordsMiddlewareTest']

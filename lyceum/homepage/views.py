@@ -9,10 +9,13 @@ def home(request):
 
     template = 'homepage/home.html'
 
-    context = {'items': [i for i in range(1, 6)]}
+    context = {'items': list(range(1, 7))}
 
     return render(request, template, context)
 
 
 def coffee(request):
     return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
+
+
+__all__ = ['home', 'coffee']

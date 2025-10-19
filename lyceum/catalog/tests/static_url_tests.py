@@ -1,6 +1,7 @@
 from http import HTTPStatus
 
 from django import test
+from django.urls import reverse
 from parameterized import parameterized_class
 
 
@@ -12,22 +13,29 @@ from parameterized import parameterized_class
 )
 class StaticURLTests(test.TestCase):
     def test_catalog_endpoint(self):
-        response = test.Client().get('/catalog/')
+        url = reverse('catalog:item_list')  # замените имя на реальное
+        response = self.client.get(url)
         self.assertEqual(response.status_code, HTTPStatus.OK)
 
     def test_catalog_items_endpoint(self):
         for item in range(10):
-            response = test.Client().get(f'/catalog/{item}/')
+            url = reverse('catalog:item_detail', args=[item])
+            response = self.client.get(url)
             self.assertEqual(response.status_code, HTTPStatus.OK)
 
     def test_positive_numbers(self):
         for num in self.valid_numbers:
-            response = self.client.get(f'/catalog/re/{num}/')
+            url = reverse('catalog:re', args=[num])
             expected = str(int(num))
+            response = self.client.get(url)
             self.assertEqual(response.status_code, HTTPStatus.OK)
             self.assertContains(response, expected)
 
     def test_invalid_numbers(self):
         for num in self.invalid_numbers:
-            response = self.client.get(f'/catalog/re/{num}/')
+            url = reverse('catalog:re', args=[num])
+            response = self.client.get(url)
             self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
+
+
+__all__ = ['StaticURLTests']

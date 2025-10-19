@@ -5,4 +5,7 @@ class HomepageConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'
     name = 'homepage'
 
-    verbose_name = 'главная'
+    verbose_name = 'Главная'
+
+
+__all__ = ['HomepageConfig']

@@ -88,18 +88,17 @@ class Item(BaseModel):
         editable=False,
     )
 
-    def get_image_400x300(self):
+    def get_image_300x300(self):
         if self.main_image:
             return get_thumbnail(
                 self.main_image.image,
-                '400x300',
+                '300x300',
                 crop='center',
             )
 
     def image_tmb(self):
-        print(self.main_image)
         if self.main_image:
-            thumb = self.get_image_400x300()
+            thumb = self.get_image_300x300()
             if thumb:
                 return mark_safe(
                     f'<img src="{thumb.url}" width="50" height="50" />',
@@ -158,3 +157,6 @@ class Images(models.Model):
     class Meta:
         verbose_name = 'изображение'
         verbose_name_plural = 'изображения'
+
+
+__all__ = ['Tag', 'Category', 'Item']
