@@ -1,4 +1,5 @@
 from http import HTTPStatus
+
 from django import test
 from django.urls import reverse
 from parameterized import parameterized_class
