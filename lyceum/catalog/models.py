@@ -1,35 +1,13 @@
 from django.core.validators import (
-    MaxLengthValidator,
     MaxValueValidator,
     MinValueValidator,
-    RegexValidator,
 )
 from django.db import models
 from django.utils.safestring import mark_safe
 from sorl.thumbnail import get_thumbnail
 
 from catalog.validators import ValidateMustContain
-from core.models import BaseModel
-
-
-class BaseModelSlug(BaseModel):
-
-    slug = models.SlugField(
-        'слаг',
-        validators=[
-            MaxLengthValidator(200, 'Максимальная длина - 200 символов'),
-            RegexValidator(
-                r'^[A-Za-z0-9_-]+$',
-                'только цифры, буквы латиницы и символы - и _',
-            ),
-        ],
-        help_text='только цифры, буквы латиницы и символы - и _'
-        ', Максимальная длина - 200 символов',
-        unique=True,
-    )
-
-    class Meta:
-        abstract = True
+from core.models import BaseModel, BaseModelSlug
 
 
 class Tag(BaseModelSlug):
