@@ -2,4 +2,6 @@ import django.urls
 
 import about.views
 
-urlpatterns = [django.urls.path('', about.views.about)]
+app_name = 'about'
+
+urlpatterns = [django.urls.path('', about.views.about, name='about')]

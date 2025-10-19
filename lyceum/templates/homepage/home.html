@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div>
+    <h1 class="mb-4">Добро пожаловать в наш магазин!</h1>
+    <p class="lead mb-4">У нас вы найдете лучшие товары по доступным ценам. Мы предлагаем качественный ассортимент и отличный сервис для каждого клиента.</p>
+    <p class="lead">Выберите один из наших товаров ниже:</p>
+    
+
+  <div class="row">
+    {% for item in items %}
+        {% include "includes/item_card.html" with title=item description="Описание" image="img/happy_cat.jpg" pk=item %}
+    {% endfor %}
+  </div>
+</div>
+
+{% endblock %}

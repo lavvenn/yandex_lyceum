@@ -1,12 +1,23 @@
 from django.http import HttpResponse
+from django.shortcuts import render
 
 
 def item_list(request):
-    return HttpResponse('<body>Список элементов</body>')
+
+    template = 'catalog/catalog.html'
+
+    context = {'items': [i for i in range(1, 10)]}
+
+    return render(request, template, context)
 
 
 def item_detail(request, pk):
-    return HttpResponse(f'<body>Подробно элемент {pk}</body>')
+
+    template = 'catalog/item.html'
+
+    context = {'pk': pk}
+
+    return render(request, template, context)
 
 
 def item_re(request, number):

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Список товаров{% endblock %}
+
+{% block content %}
+  <div class="row">
+    {% for item in items %}
+        {% include "includes/item_card.html" with title=item description="Описание" image="img/happy_cat.jpg" pk=item %}
+
+
+    {% endfor %}
+  </div>
+{% endblock %}
