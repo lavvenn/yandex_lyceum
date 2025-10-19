@@ -1,9 +1,5 @@
 import re
 
-from django.core.validators import (
-    MaxLengthValidator,
-    RegexValidator,
-)
 from django.db import models
 from django.forms import ValidationError
 
