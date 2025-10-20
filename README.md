@@ -89,6 +89,19 @@ python manage.py runserver
 open this url in browser [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
 
+# Localization
+To add new localization use this commands
+
+```bash
+python manage.py makemessages -l <код_языка>
+```
+edit .po files in locale/
+
+compile localizations:
+
+```bash
+python manage.py compilemessages
+```
 # data base
 
 ## migrations 
