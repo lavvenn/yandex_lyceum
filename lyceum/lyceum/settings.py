@@ -19,7 +19,7 @@ SECRET_KEY = os.getenv('DJANGO_SECRET_KEY', 'fake-key')
 
 DEBUG = is_true(os.getenv('DJANGO_DEBUG', 'false'))
 
-ALLOW_REVERSE = is_true(os.getenv('DJANGO_ALLOW_REVERSE', 'false'))
+ALLOW_REVERSE = is_true(os.getenv('DJANGO_ALLOW_REVERSE', 'true'))
 
 ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', '*').split(',')
 
