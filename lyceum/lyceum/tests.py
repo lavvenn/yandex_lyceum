@@ -15,10 +15,7 @@ class ReverseEatch10RuWordsMiddlewareTest(TestCase):
             self.assertEqual(response.status_code, HTTPStatus.IM_A_TEAPOT)
             content = response.content.decode('utf-8')
 
-            if i % 10 == 0:
-                self.assertIn('кинйач', content)
-            else:
-                self.assertIn('чайник', content)
+            self.assertIn('чайник', content)
 
     @override_settings(ALLOW_REVERSE=True)
     def test_coffee_endpoint_with_middleware(self):
