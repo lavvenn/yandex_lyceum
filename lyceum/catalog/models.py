@@ -7,6 +7,7 @@ from django.core.validators import (
 from django.db import models
 from django.forms import ValidationError
 from django.utils.safestring import mark_safe
+from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail
 
 from catalog.validators import ValidateMustContain
@@ -118,7 +119,7 @@ class Category(BaseModel):
 
 class Item(BaseModel):
 
-    text = models.TextField(
+    text = CKEditor5Field(
         'Текст',
         validators=[
             ValidateMustContain(

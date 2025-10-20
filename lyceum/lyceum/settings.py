@@ -4,6 +4,8 @@ import sys
 
 from dotenv import load_dotenv
 
+from lyceum.ckeditor5_config import MY_CONFIG_CKEDITOR
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -24,6 +26,7 @@ ALLOW_REVERSE = is_true(os.getenv('DJANGO_ALLOW_REVERSE', 'true'))
 ALLOWED_HOSTS = os.getenv('DJANGO_ALLOWED_HOSTS', '*').split(',')
 
 INSTALLED_APPS = [
+    'django_ckeditor_5',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -121,6 +124,7 @@ STATICFILES_DIRS = [
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
+CKEDITOR_5_CONFIGS = MY_CONFIG_CKEDITOR
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
