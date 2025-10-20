@@ -13,7 +13,7 @@ from parameterized import parameterized_class
 )
 class StaticURLTests(test.TestCase):
     def test_catalog_endpoint(self):
-        url = reverse('catalog:item_list')  # замените имя на реальное
+        url = reverse('catalog:item_list')
         response = self.client.get(url)
         self.assertEqual(response.status_code, HTTPStatus.OK)
 

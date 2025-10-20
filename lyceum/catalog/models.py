@@ -1,13 +1,39 @@
+import re
+
 from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
 )
 from django.db import models
+from django.forms import ValidationError
 from django.utils.safestring import mark_safe
 from sorl.thumbnail import get_thumbnail
 
 from catalog.validators import ValidateMustContain
 from core.models import BaseModel
+
+
+def normalize_name(name: str) -> str:
+    normalize_dict = {
+        'a': 'а',
+        'e': 'е',
+        'ё': 'е',
+        'c': 'с',
+        'p': 'р',
+        'o': 'о',
+        'x': 'х',
+        'y': 'у',
+        't': 'т',
+        'b': 'в',
+        'm': 'м',
+        'h': 'н',
+        'k': 'к',
+        'й': 'и',
+    }
+
+    replaced_chars = ''.join(normalize_dict.get(ch, ch) for ch in name.lower())
+    normalized = re.sub(r'[^а-я0-9]', '', replaced_chars, flags=re.UNICODE)
+    return normalized
 
 
 class Tag(BaseModel):
@@ -18,6 +44,26 @@ class Tag(BaseModel):
         ', Максимальная длина - 200 символов',
         unique=True,
     )
+
+    normalized_name = models.CharField(
+        max_length=200,
+        unique=True,
+        editable=False,
+    )
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+
+    def clean(self):
+        super().clean()
+        normalized = normalize_name(self.name)
+        self.normalized_name = normalize_name(normalized)
+        if (
+            self.__class__.objects.filter(normalized_name=normalized)
+            .exclude(pk=self.pk)
+            .exists()
+        ):
+            raise ValidationError('объект с похожим именем уже существует!')
 
     class Meta:
         verbose_name = 'тег'
@@ -41,6 +87,26 @@ class Category(BaseModel):
         validators=[MaxValueValidator(32767), MinValueValidator(1)],
         default=100,
     )
+
+    normalized_name = models.CharField(
+        max_length=200,
+        unique=True,
+        editable=False,
+    )
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+
+    def clean(self):
+        super().clean()
+        normalized = normalize_name(self.name)
+        self.normalized_name = normalize_name(normalized)
+        if (
+            self.__class__.objects.filter(normalized_name=normalized)
+            .exclude(pk=self.pk)
+            .exists()
+        ):
+            raise ValidationError('объект с похожим именем уже существует!')
 
     class Meta:
         verbose_name = 'категория'

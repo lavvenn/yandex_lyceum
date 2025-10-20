@@ -35,6 +35,7 @@ INSTALLED_APPS = [
     # user apps
     'about.apps.AboutConfig',
     'catalog.apps.CatalogConfig',
+    'core.apps.CoreConfig',
     'homepage.apps.HomepageConfig',
 ]
 
