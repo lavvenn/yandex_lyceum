@@ -89,6 +89,10 @@ python manage.py runserver
 open this url in browser [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
 
+# Styles
+
+if you want the pages to look right download [bootstrap](https://getbootstrap.com/docs/5.3/getting-started/download/) and put it in /static
+
 ## Localization
 
 before next steps you must make sure that you have installed GNU gettext
