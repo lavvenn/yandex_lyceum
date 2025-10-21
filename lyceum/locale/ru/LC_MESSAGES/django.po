@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-21 17:25+0300\n"
+"POT-Creation-Date: 2025-10-21 18:23+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,6 +19,7 @@ msgstr ""
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
 "n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || "
 "(n%100>=11 && n%100<=14)? 2 : 3);\n"
+
 #: .\lyceum\settings.py:116
 msgid "Русский"
 msgstr "Русский"
@@ -26,6 +27,14 @@ msgstr "Русский"
 #: .\lyceum\settings.py:117
 msgid "English"
 msgstr "Английский"
+
+#: .\templates\about\about.html:9
+msgid "О нашем магазине"
+msgstr "О нашем магазине"
+
+#: .\templates\homepage\home.html:8
+msgid "Главная страница"
+msgstr ""
 
 #: .\templates\includes\header.html:11
 msgid "На главную"

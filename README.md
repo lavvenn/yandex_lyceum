@@ -89,30 +89,43 @@ python manage.py runserver
 open this url in browser [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
 
-# Localization
-To add new translations to the project, follow these steps:
+## Localization
 
-Extract translation strings and create .po files for the target language(use -l <lang code>) or all languages (-a):
+before next steps you must make sure that you have installed GNU gettext
+
+you can download it for windows [here](https://mlocati.github.io/articles/gettext-iconv-windows.html)
+
+for mac/linux you can get it by yor package manager
+
+To create or update translations, run:
+
+for specific language
 
 ```bash
+
+python manage.py makemessages -l <language_code>
+
+```
+
+for all languages from settings
+
+```bash
+
 python manage.py makemessages -a
+
 ```
-This command scans the project for marked strings and creates or updates translation files in the locale/ directory, e.g., locale/ru/LC_MESSAGES/django.po.
 
-Edit the .po file to add necessary translations.
+Then edit the translation files located in the `locale/` directory.
 
-Compile the .po files into binary .mo files that Django uses:
+Compile translations for use with:
 
 ```bash
-python manage.py compilemessages
-```
-Restart the server to apply translations.
 
-
-```bash
 python manage.py compilemessages
-Restart the server to apply translations.
+
 ```
+
+Restart the server after compiling translations.
 
 # data base
 

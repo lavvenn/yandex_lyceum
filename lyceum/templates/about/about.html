@@ -1,10 +1,12 @@
 {% extends "base.html" %}
 
+{% load i18n %}
+
 {% block title %}О проекте{% endblock %}
 
 {% block content %}
 <div class="container my-5">
-    <h1 class="mb-4">О нашем магазине</h1>
+    <h1 class="mb-4">{% trans "О нашем магазине" %}</h1>
     <p class="lead">
         Добро пожаловать в наш интернет-магазин! Мы рады предложить вам широкий ассортимент качественных товаров по доступным ценам.
     </p>
