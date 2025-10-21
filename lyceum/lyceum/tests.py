@@ -11,7 +11,7 @@ class ReverseEatch10RuWordsMiddlewareTest(TestCase):
 
     def test_coffee_endpoint_with_middleware_by_default(self):
         for i in range(1, 11):
-            response = self.client.get('/ru/coffee/')
+            response = self.client.get('/coffee/')
             self.assertEqual(response.status_code, HTTPStatus.IM_A_TEAPOT)
             content = response.content.decode('utf-8')
 
@@ -23,7 +23,7 @@ class ReverseEatch10RuWordsMiddlewareTest(TestCase):
     @override_settings(ALLOW_REVERSE=True)
     def test_coffee_endpoint_with_middleware(self):
         for i in range(1, 11):
-            response = self.client.get('/ru/coffee/')
+            response = self.client.get('/coffee/')
             self.assertEqual(response.status_code, HTTPStatus.IM_A_TEAPOT)
             content = response.content.decode('utf-8')
 
@@ -35,7 +35,7 @@ class ReverseEatch10RuWordsMiddlewareTest(TestCase):
     @override_settings(ALLOW_REVERSE=False)
     def test_coffee_endpoint_without_middleware(self):
         for _ in range(20):
-            response = self.client.get('/ru/coffee/')
+            response = self.client.get('/coffee/')
             self.assertEqual(response.status_code, HTTPStatus.IM_A_TEAPOT)
             content = response.content.decode()
             self.assertIn('чайник', content)

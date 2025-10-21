@@ -23,6 +23,7 @@ class ReverseEatch10RuWordsMiddleware:
         if counter % 10 == 0 and (
             request.path.startswith('/ru/coffee/')
             or request.path.startswith('/en/coffee/')
+            or request.path.startswith('/coffee/')
         ):
             content = response.content.decode(response.charset)
             result = self.russian_re.sub(lambda m: m.group(0)[::-1], content)
