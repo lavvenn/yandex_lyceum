@@ -103,7 +103,7 @@ for specific language
 
 ```bash
 
-python manage.py makemessages -l <language_code>
+python django-admin makemessage -l <language_code>
 
 ```
 
@@ -111,7 +111,7 @@ for all languages from settings
 
 ```bash
 
-python manage.py makemessages -a
+python django-admin makemessages -a
 
 ```
 
@@ -121,7 +121,7 @@ Compile translations for use with:
 
 ```bash
 
-python manage.py compilemessages
+python django-admin compilemessages
 
 ```
 
