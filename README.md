@@ -90,18 +90,30 @@ open this url in browser [http://127.0.0.1:8000](http://127.0.0.1:8000)
 
 
 # Localization
-To add new localization use this commands
+To add new translations to the project, follow these steps:
+
+Extract translation strings and create .po files for the target language(use -l <lang code>) or all languages (-a):
 
 ```bash
-python manage.py makemessages -l <код_языка>
+python manage.py makemessages -a
 ```
-edit .po files in locale/
+This command scans the project for marked strings and creates or updates translation files in the locale/ directory, e.g., locale/ru/LC_MESSAGES/django.po.
 
-compile localizations:
+Edit the .po file to add necessary translations.
+
+Compile the .po files into binary .mo files that Django uses:
 
 ```bash
 python manage.py compilemessages
 ```
+Restart the server to apply translations.
+
+
+```bash
+python manage.py compilemessages
+Restart the server to apply translations.
+```
+
 # data base
 
 ## migrations 

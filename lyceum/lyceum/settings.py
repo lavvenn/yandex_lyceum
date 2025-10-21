@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 import sys
 
+from django.utils.translation import gettext_lazy as _
 from dotenv import load_dotenv
 
 from lyceum.ckeditor5_config import MY_CONFIG_CKEDITOR
@@ -108,22 +109,21 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
-LANGUAGE_CODE = 'ru'
 
 USE_I18N = True
 
 LANGUAGES = [
-    ('ru', 'Русский'),
-    ('en', 'English'),
+    ('ru', _('Русский')),
+    ('en', _('English')),
 ]
+
+LANGUAGE_CODE = 'ru'
 
 LOCALE_PATHS = [
     BASE_DIR / 'locale',  # путь к папке с переводами
 ]
 
 TIME_ZONE = 'UTC'
-
-USE_I18N = True
 
 USE_TZ = True
 

@@ -16,7 +16,7 @@ urlpatterns += i18n_patterns(
     path('about/', include('about.urls')),
     path('admin/', admin.site.urls),
     path('ckeditor5/', include('django_ckeditor_5.urls')),
-    prefix_default_language=True,
+    prefix_default_language=False,
 )
 
 if settings.DEBUG:
