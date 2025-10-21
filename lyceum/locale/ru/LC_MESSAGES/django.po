@@ -34,7 +34,7 @@ msgstr "О нашем магазине"
 
 #: .\templates\homepage\home.html:8
 msgid "Главная страница"
-msgstr ""
+msgstr "Главная страница"
 
 #: .\templates\includes\header.html:11
 msgid "На главную"
