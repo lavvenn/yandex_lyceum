@@ -1,3 +1,5 @@
+__all__ = ()
+
 from http import HTTPStatus
 
 from django.test import override_settings, TestCase
@@ -40,6 +42,3 @@ class ReverseEatch10RuWordsMiddlewareTest(TestCase):
             content = response.content.decode()
             self.assertIn('чайник', content)
             self.assertNotIn('кинйач', content)
-
-
-__all__ = ['ReverseEatch10RuWordsMiddlewareTest']

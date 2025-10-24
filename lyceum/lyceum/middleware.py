@@ -1,3 +1,5 @@
+__all__ = ()
+
 import re
 
 from django.conf import settings
@@ -28,6 +30,3 @@ class ReverseEatch10RuWordsMiddleware:
             response.content = result.encode(response.charset)
 
         return response
-
-
-__all__ = ['ReverseEatch10RuWordsMiddleware']

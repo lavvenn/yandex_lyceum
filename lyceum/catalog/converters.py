@@ -1,3 +1,6 @@
+__all__ = ()
+
+
 class PositiveIntConverter:
     regex = r'0*[1-9][0-9]*'
 
@@ -6,6 +9,3 @@ class PositiveIntConverter:
 
     def to_url(self, value):
         return str(value)
-
-
-__all__ = ['PositiveIntConverter']

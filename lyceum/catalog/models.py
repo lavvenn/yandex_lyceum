@@ -1,3 +1,5 @@
+__all__ = ()
+
 import re
 
 from django.core.validators import (
@@ -213,6 +215,3 @@ class Images(models.Model):
     class Meta:
         verbose_name = 'изображение'
         verbose_name_plural = 'изображения'
-
-
-__all__ = ['Tag', 'Category', 'Item']

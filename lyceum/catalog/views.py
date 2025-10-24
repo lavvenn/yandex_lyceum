@@ -1,3 +1,5 @@
+__all__ = ()
+
 from django.http import HttpResponse
 from django.shortcuts import render
 
@@ -22,6 +24,3 @@ def item_detail(request, pk):
 
 def item_re(request, number):
     return HttpResponse(f'<body>{int(number)}</body>')
-
-
-__all__ = ['item_list', 'item_detail', 'item_re']

@@ -1,3 +1,5 @@
+__all__ = ()
+
 from django.contrib import admin
 from sorl.thumbnail.admin import AdminImageMixin
 
@@ -50,6 +52,3 @@ class TagCategory(admin.ModelAdmin):
     )
     list_editable = (models.Category.is_published.field.name,)
     list_display_links = (models.Category.name.field.name,)
-
-
-__all__ = []

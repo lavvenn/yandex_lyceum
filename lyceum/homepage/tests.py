@@ -1,3 +1,5 @@
+__all__ = ()
+
 from http import HTTPStatus
 
 from django import test
@@ -15,6 +17,3 @@ class StaticURLTests(test.TestCase):
         response = self.client.get(url)
         self.assertEqual(response.status_code, HTTPStatus.IM_A_TEAPOT)
         self.assertIn('Я чайник', response.content.decode())
-
-
-__all__ = ['StaticURLTests']

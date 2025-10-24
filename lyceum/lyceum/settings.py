@@ -1,3 +1,5 @@
+__all__ = ()
+
 import os
 from pathlib import Path
 import sys
@@ -141,6 +143,3 @@ CKEDITOR_5_CONFIGS = MY_CONFIG_CKEDITOR
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 TESTING = 'test' in sys.argv or 'PYTEST_VERSION' in os.environ
-
-
-__all__ = []

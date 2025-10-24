@@ -1,3 +1,5 @@
+__all__ = ()
+
 from django.apps import AppConfig
 
 
@@ -6,6 +8,3 @@ class CatalogConfig(AppConfig):
     name = 'catalog'
 
     verbose_name = 'Каталог'
-
-
-__all__ = ['CatalogConfig']

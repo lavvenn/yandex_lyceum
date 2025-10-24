@@ -1,5 +1,6 @@
-from http import HTTPStatus
+__all__ = ()
 
+from http import HTTPStatus
 
 from django.http import HttpResponse
 from django.shortcuts import render
@@ -16,6 +17,3 @@ def home(request):
 
 def coffee(request):
     return HttpResponse('Я чайник', status=HTTPStatus.IM_A_TEAPOT)
-
-
-__all__ = ['home', 'coffee']

@@ -1,3 +1,5 @@
+__all__ = ()
+
 import re
 
 from django.core.exceptions import ValidationError
@@ -40,6 +42,3 @@ def luxurious_excellent_validator(value):
             'Обязательно содержится слово превосходно или роскошно',
         )
     return str(value)
-
-
-__all__ = ['ValidateMustContain']

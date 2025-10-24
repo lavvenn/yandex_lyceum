@@ -1,3 +1,5 @@
+__all__ = ()
+
 from django.apps import AppConfig
 
 
@@ -6,6 +8,3 @@ class AboutConfig(AppConfig):
     name = 'about'
 
     verbose_name = 'О проекте'
-
-
-__all__ = ['AboutConfig']
