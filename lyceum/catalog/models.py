@@ -15,6 +15,21 @@ from catalog.validators import ValidateMustContain
 from core.models import BaseModel
 
 
+class NormalizedNameMixin:
+    def clean(self):
+        super().clean()
+        if hasattr(self, 'name'):
+            normalized = normalize_name(self.name)
+            self.normalized_name = normalized
+            qs = self.__class__.objects.filter(normalized_name=normalized)
+            if self.pk:
+                qs = qs.exclude(pk=self.pk)
+            if qs.exists():
+                raise ValidationError('Объект с таким именем уже существует!')
+        else:
+            raise ValidationError('Модель должна иметь поле name')
+
+
 class Tag(BaseModel):
     slug = models.SlugField(
         'слаг',
@@ -30,6 +45,7 @@ class Tag(BaseModel):
     )
 
     def save(self, *args, **kwargs):
+        self.clean()
         super().save(*args, **kwargs)
 
     def clean(self):
@@ -51,7 +67,7 @@ class Tag(BaseModel):
 class Category(BaseModel):
     slug = models.SlugField(
         'слаг',
-        help_text='только цифры, буквы латиницы и символы - и _'
+        help_text='Только цифры, буквы латиницы и символы - и _'
         ', Максимальная длина - 200 символов',
         unique=True,
     )
@@ -69,6 +85,7 @@ class Category(BaseModel):
     )
 
     def save(self, *args, **kwargs):
+        self.clean()
         super().save(*args, **kwargs)
 
     def clean(self):
