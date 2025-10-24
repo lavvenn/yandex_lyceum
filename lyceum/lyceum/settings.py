@@ -115,11 +115,11 @@ AUTH_PASSWORD_VALIDATORS = [
 USE_I18N = True
 
 LANGUAGES = [
-    ('ru-RU', _('Русский')),
+    ('ru', _('Русский')),
     ('en', _('English')),
 ]
 
-LANGUAGE_CODE = 'ru-RU'
+LANGUAGE_CODE = 'ru'
 
 
 LOCALE_PATHS = [
