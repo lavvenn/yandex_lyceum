@@ -1,6 +1,6 @@
 # My Django shop app
 
-![Pipeline Status](https://gitlab.crja72.ru/django/2025/autumn/course/students/351654-Konstantin.zmievskij-course-1474/badges/main/pipeline.svg?key_text=lint & test)
+![Pipeline Status](https://gitlab.crja72.ru/django/2025/autumn/course/students/351654-Konstantin.zmievskij-course-1474/badges/main/pipeline.svg?key_text=lint&test)
 
 
 This project is an online store built with Django, currently under development. It includes a database with models that represent products, categories, and tags. The data in the database can be managed and edited through Django’s admin panel, allowing easy updates to product details and other key information.
