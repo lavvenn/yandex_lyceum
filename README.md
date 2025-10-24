@@ -115,7 +115,7 @@ python manage.py load fixtures/"your file".json
 to load example data base
 
 ```bash
-python manage.py load fixtures/data.json
+python manage.py loaddata fixtures/data.json
 ```
 
 ### project data base structure
