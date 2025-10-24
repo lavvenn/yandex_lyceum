@@ -1,3 +1,5 @@
+__all__ = ()
+
 from django import test
 from django.core.validators import ValidationError
 
@@ -111,6 +113,3 @@ class ModelsTest(test.TestCase):
             'объект с похожим именем уже существует!',
             str(cm.exception),
         )
-
-
-__all__ = ['ModelsTest']

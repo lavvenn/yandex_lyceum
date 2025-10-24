@@ -1,3 +1,5 @@
+__all__ = ()
+
 from http import HTTPStatus
 
 from django import test
@@ -25,6 +27,3 @@ class ConverterEndpointTest(test.TestCase):
             url = reverse('catalog:converter', args=[number])
             response = self.client.get(url)
             self.assertEqual(response.status_code, HTTPStatus.NOT_FOUND)
-
-
-__all__ = ['ConverterEndpointTest']
