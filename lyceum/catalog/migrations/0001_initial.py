@@ -28,9 +28,6 @@ class Migration(migrations.Migration):
                     'text',
                     models.TextField(
                         help_text='Обязательно содержится слово превосходно или роскошно',
-                        validators=[
-                            catalog.validators.luxurious_excellent_validator
-                        ],
                         verbose_name='Текст',
                     ),
                 ),
