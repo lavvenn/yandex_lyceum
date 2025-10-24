@@ -1,6 +1,6 @@
 # My Django shop app
 
-![Pipeline Status](https://gitlab.crja72.ru/django/2025/autumn/course/students/351654-Konstantin.zmievskij-course-1474/badges/main/pipeline.svg)
+![Pipeline Status](https://gitlab.crja72.ru/django/2025/autumn/course/students/351654-Konstantin.zmievskij-course-1474/badges/main/pipeline.svg?key_text=lint & test)
 
 
 This project is an online store built with Django, currently under development. It includes a database with models that represent products, categories, and tags. The data in the database can be managed and edited through Django’s admin panel, allowing easy updates to product details and other key information.
@@ -12,7 +12,8 @@ This project is an online store built with Django, currently under development. 
 - Django 5.2
 - Virtual environment tool (e.g., `virtualenv` or built-in `venv`)
 - Pip package manager
-
+- GNU gettext
+- git
 
 # how to run project
 
@@ -30,20 +31,26 @@ cd 351654-Konstantin.zmievskij-course-1474
 
 ## 2. Venv creation
 
-
+Linux/macOS
 ```bash
-python3 -m venv venv
+python3 -m venv venv 
+
+```
+
+Windows
+```bash
+python -m venv venv 
 
 ```
 
 mac/linux activation
 ```bash
-source venv/bin/activate  # Linux/macOS
+source venv/bin/activate 
 ```
 
 Windows activation
 ```bash
-.\venv\Scripts\activate  # Windows
+.\venv\Scripts\activate 
 ```
 
 ## 3. install requirements
@@ -79,7 +86,48 @@ cp template.env .env
 cd lyceum
 ```
 
-## 6. run server
+## 6. db configuration
+
+### migrations 
+to make a migration run commands
+
+```bash
+python manage.py migrate
+```
+
+### fixtures
+
+to make fixtures from your DB
+```bash
+python manage.py dumpdata --indent 2 >> .\fixtures\"your file".json     #linux/mac
+```
+
+```bash
+python -Xutf8 .\manage.py dumpdata --indent 2 catalog -o .\fixtures\"your file".json      #windows
+```
+
+to load data
+
+```bash
+python manage.py load fixtures/"your file".json
+```
+
+to load example data base
+
+```bash
+python manage.py load fixtures/data.json
+```
+
+### project data base structure
+![data base ER diogram](ER.jpg)
+
+## 7. creation of super user
+
+```bash
+python manage.py createsuperuser
+```
+
+## 7. run server
 
 
 ```bash
@@ -101,7 +149,19 @@ you can download it for windows [here](https://mlocati.github.io/articles/gettex
 
 for mac/linux you can get it by yor package manager
 
-To create or update translations, run:
+
+## Compile translations for use with:
+
+```bash
+
+python django-admin compilemessages
+
+```
+
+Restart the server after compiling translations.
+
+## To create or update translations, run:
+
 
 for specific language
 
@@ -121,45 +181,4 @@ python django-admin makemessages -a
 
 Then edit the translation files located in the `locale/` directory.
 
-Compile translations for use with:
 
-```bash
-
-python django-admin compilemessages
-
-```
-
-Restart the server after compiling translations.
-
-# data base
-
-## migrations 
-to make a migration run commands
-
-```bash
-python manage.py makemigration
-```
-
-```bash
-python manage.py migrate
-```
-
-## fixtures
-
-to make fixtures
-```bash
-python manage.py dumpdata --indent 2 >> .\fixtures\"your file".json     #linux/mac
-```
-
-```bash
-python -Xutf8 .\manage.py dumpdata --indent 2 catalog -o .\fixtures\"your file".json      #windows
-```
-
-to load data
-
-```bash
-python manage.py load fixtures/"your file".json
-```
-
-## project data base structure
-![data base ER diogram](ER.jpg)
