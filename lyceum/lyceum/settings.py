@@ -36,8 +36,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'django_cleanup.apps.CleanupConfig',
     'sorl.thumbnail',
+    'django_cleanup.apps.CleanupConfig',
     # user apps
     'about.apps.AboutConfig',
     'catalog.apps.CatalogConfig',
@@ -115,22 +115,21 @@ AUTH_PASSWORD_VALIDATORS = [
 USE_I18N = True
 
 LANGUAGES = [
-    ('ru', _('Русский')),
+    ('ru-RU', _('Русский')),
     ('en', _('English')),
 ]
 
-LANGUAGE_CODE = 'ru'
+LANGUAGE_CODE = 'ru-RU'
+
 
 LOCALE_PATHS = [
     BASE_DIR / 'locale',  # путь к папке с переводами
 ]
-
 TIME_ZONE = 'UTC'
-
 USE_TZ = True
 
-STATIC_URL = 'static/'
 
+STATIC_URL = 'static/'
 STATICFILES_DIRS = [
     BASE_DIR / 'static_dev',
 ]
