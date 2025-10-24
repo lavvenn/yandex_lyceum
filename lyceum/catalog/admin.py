@@ -25,7 +25,7 @@ class ItemAdmin(admin.ModelAdmin):
         models.Item.image_tmb,
     )
 
-    inlines = [MainImageInline, ImagesInline]
+    inlines = (MainImageInline, ImagesInline)
 
     list_editable = (models.Item.is_published.field.name,)
 
