@@ -2,7 +2,6 @@ from django.db import models
 
 
 class BaseModel(models.Model):
-
     name = models.CharField(
         'название',
         max_length=150,

@@ -38,7 +38,6 @@ def normalize_name(name: str) -> str:
 
 
 class Tag(BaseModel):
-
     slug = models.SlugField(
         'слаг',
         help_text='только цифры, буквы латиницы и символы - и _'
@@ -75,7 +74,6 @@ class Tag(BaseModel):
 
 
 class Category(BaseModel):
-
     slug = models.SlugField(
         'слаг',
         help_text='только цифры, буквы латиницы и символы - и _'
@@ -118,7 +116,6 @@ class Category(BaseModel):
 
 
 class Item(BaseModel):
-
     text = CKEditor5Field(
         'Текст',
         validators=[

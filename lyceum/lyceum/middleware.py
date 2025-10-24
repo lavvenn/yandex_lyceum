@@ -4,18 +4,16 @@ from django.conf import settings
 
 
 class ReverseEatch10RuWordsMiddleware:
-
     requests_counter = 0
 
     def __init__(self, get_response):
-
         self.get_response = get_response
         self.russian_re = re.compile(r'([а-яА-ЯёЁ]+)', re.UNICODE)
 
     def __call__(self, request):
-
         if not settings.ALLOW_REVERSE:
             return self.get_response(request)
+
         ReverseEatch10RuWordsMiddleware.requests_counter += 1
         counter = ReverseEatch10RuWordsMiddleware.requests_counter
 

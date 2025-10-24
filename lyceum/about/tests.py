@@ -6,8 +6,7 @@ from django.urls import reverse
 
 class StaticURLTests(test.TestCase):
     def test_about_endpoint(self):
-        url = reverse('about:about')
-        response = self.client.get(url)
+        response = self.client.get(reverse('about:about'))
         self.assertEqual(response.status_code, HTTPStatus.OK)
 
 
