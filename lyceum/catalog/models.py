@@ -71,9 +71,6 @@ class Tag(BaseModel):
         verbose_name = 'тег'
         verbose_name_plural = 'теги'
 
-    def __str__(self):
-        return self.name[:15]
-
 
 class Category(BaseModel):
     slug = models.SlugField(
@@ -112,9 +109,6 @@ class Category(BaseModel):
     class Meta:
         verbose_name = 'категория'
         verbose_name_plural = 'категории'
-
-    def __str__(self):
-        return self.name[:15]
 
 
 class Item(BaseModel):
@@ -169,9 +163,6 @@ class Item(BaseModel):
     class Meta:
         verbose_name = 'товар'
         verbose_name_plural = 'товары'
-
-    def __str__(self):
-        return self.name[:15]
 
 
 class MainImage(models.Model):

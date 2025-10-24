@@ -1,9 +1,6 @@
-from django.urls import path, register_converter
+from django.urls import path
 
-from catalog import converters
 import catalog.views
-
-register_converter(converters.PositiveIntConverter, 'posint')
 
 app_name = 'catalog'
 
