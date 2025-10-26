@@ -30,6 +30,32 @@ class NormalizedNameMixin:
             raise ValidationError('Модель должна иметь поле name')
 
 
+class ItemManager(models.Manager):
+    def published(self):
+        return (
+            self.get_queryset()
+            .filter(is_published=True)
+            .select_related('category')
+            .select_related('main_image')
+            .prefetch_related(
+                models.Prefetch(
+                    'tags',
+                    queryset=Tag.objects.filter(is_published=True).only(
+                        'name',
+                    ),
+                ),
+            )
+            .only(
+                'pk',
+                'name',
+                'category__name',
+                'text',
+                'main_image__image',
+                'tags',
+            )
+        )
+
+
 class Tag(BaseModel):
     slug = models.SlugField(
         'слаг',
@@ -105,6 +131,9 @@ class Category(BaseModel):
 
 
 class Item(BaseModel):
+
+    objects = ItemManager()
+
     text = CKEditor5Field(
         'Текст',
         validators=[
@@ -123,6 +152,8 @@ class Item(BaseModel):
     )
 
     tags = models.ManyToManyField(Tag, verbose_name='теги')
+
+    is_on_main = models.BooleanField('на главной', default=False)
 
     main_image = models.OneToOneField(
         'MainImage',
