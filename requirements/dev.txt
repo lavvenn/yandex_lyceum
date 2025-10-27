@@ -1,5 +1,4 @@
 -r prod.txt
 -r test.txt
 
-django-debug-toolbar~=6.0.0
 black==25.9.0

@@ -1,3 +1,5 @@
+__all__ = ()
+
 import re
 
 
@@ -20,5 +22,5 @@ def normalize_name(name: str) -> str:
     }
 
     replaced_chars = ''.join(normalize_dict.get(ch, ch) for ch in name.lower())
-    normalized = re.sub(r'[^а-я0-9]', '', replaced_chars, flags=re.UNICODE)
-    return normalized
+
+    return re.sub(r'[^а-я0-9]', '', replaced_chars, flags=re.UNICODE)

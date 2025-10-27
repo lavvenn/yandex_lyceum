@@ -1,5 +1,6 @@
 __all__ = ()
 
+
 from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
@@ -8,6 +9,7 @@ from django.db import models
 from django.utils.safestring import mark_safe
 from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail
+
 
 from catalog.validators import ValidateMustContain
 from core.models import BaseModel, NormalizedNameMixin
@@ -112,9 +114,16 @@ class Item(BaseModel):
         verbose_name='категория',
         to=Category,
         on_delete=models.CASCADE,
+        related_name='items',
+        related_query_name='item',
     )
 
-    tags = models.ManyToManyField(Tag, verbose_name='теги')
+    tags = models.ManyToManyField(
+        Tag,
+        verbose_name='теги',
+        related_name='items',
+        related_query_name='item_tag',
+    )
 
     main_image = models.OneToOneField(
         'MainImage',
@@ -132,6 +141,7 @@ class Item(BaseModel):
                 '300x300',
                 crop='center',
             )
+        return None
 
     def image_tmb(self):
         if self.main_image:

@@ -9,12 +9,8 @@
     ассортимент и отличный сервис для каждого клиента.</p>
   <p class="lead" id='choose item'>Выберите один из наших товаров ниже:</p>
 
-
   <div class="row">
-    {% for item in items %}
-        {% include "includes/item_card.html" with title=item.name description=item.text category=item.category tags=item.tags.all image=item.main_image.image.url pk=item.pk %}
-    {% endfor %}
+    {% include "includes/item_card.html" with items=items %}
   </div>
 </div>
-
 {% endblock %}
