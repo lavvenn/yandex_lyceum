@@ -12,7 +12,7 @@ def home(request):
 
     template = 'homepage/home.html'
 
-    items = Item.objects.published().filter(is_on_main=True).order_by('name')
+    items = Item.objects.on_main().order_by('name')
     context = {'items': items}
 
     return render(request, template, context)
