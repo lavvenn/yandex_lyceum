@@ -1,13 +1,49 @@
 {% extends "base.html" %}
 {% load static %}
 
-{% block title %}Страница товара{% endblock %}
-
 {% block content %}
 <div class="container my-5">
-  <div class="row">
+    <div class="row">
+        {% comment %} <div class="col-md-6">
+                <img src="{% if item.main_image.image.url %}{{ item.main_image.image.url }}{% else %}{% static 'img/sad_cat.jpg' %}{% endif %}" class="card-img-top img-fluid" alt="{{ item.name }}">
+        </div> {% endcomment %}
     <div class="col-md-6">
-      <img src="{% static 'img/happy_cat.jpg'%}" class="img-fluid" alt="Товар {{ pk }}">
+        <div id="productCarousel" class="carousel slide w-50 mx-auto" data-bs-ride="carousel">
+            <div class="carousel-inner">
+              <div class="carousel-item active">
+                <img src="{{ item.main_image.image.url }}" class="d-block w-100 img-fluid" alt="Главное изображение">
+              </div>
+              {% for img in item.images.all %}
+              <div class="carousel-item">
+                <img src="{{ img.image.url }}" class="d-block w-100 img-fluid" alt="">
+              </div>
+              {% endfor %}
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#productCarousel" data-bs-slide="prev">
+              <span class="carousel-control-prev-icon"></span>
+              <span class="visually-hidden">Предыдущий</span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#productCarousel" data-bs-slide="next">
+              <span class="carousel-control-next-icon"></span>
+              <span class="visually-hidden">Следующий</span>
+            </button>
+        </div>
+
+    </div>
+
+        <div class="col-md-6">
+            <h2>{{ item.name }}</h2>
+            <h3 class="text-body-secondary">{{ item.category }}</h3>
+            {% for tag in item.tags.all %}
+                <div class="d-flex gap-2 flex-wrap">
+                  <span class="px-3 py-1 mt-1 bg-info  text-white rounded small me-2">{{ tag}}</span>
+                </div>
+            {% endfor %}
+            <p>{{item.text  |safe}}</p>
+            <a href="{% url 'catalog:item_list' %}" class="btn btn-secondary">Вернуться к списку товаров</a>
+        </div>
     </div>
     <div class="col-md-6">
       <h2>Товар {{ pk }}</h2>

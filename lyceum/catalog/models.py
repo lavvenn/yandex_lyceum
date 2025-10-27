@@ -13,6 +13,32 @@ from catalog.validators import ValidateMustContain
 from core.models import BaseModel, NormalizedNameMixin
 
 
+class ItemManager(models.Manager):
+    def published(self):
+        return (
+            self.get_queryset()
+            .filter(is_published=True)
+            .select_related('category')
+            .select_related('main_image')
+            .prefetch_related(
+                models.Prefetch(
+                    'tags',
+                    queryset=Tag.objects.filter(is_published=True).only(
+                        'name',
+                    ),
+                ),
+            )
+            .only(
+                'pk',
+                'name',
+                'category__name',
+                'text',
+                'main_image__image',
+                'tags',
+            )
+        )
+
+
 class Tag(NormalizedNameMixin, BaseModel):
     slug = models.SlugField(
         'слаг',
@@ -66,6 +92,9 @@ class Category(NormalizedNameMixin, BaseModel):
 
 
 class Item(BaseModel):
+
+    objects = ItemManager()
+
     text = CKEditor5Field(
         'Текст',
         validators=[
