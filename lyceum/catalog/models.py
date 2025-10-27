@@ -5,32 +5,15 @@ from django.core.validators import (
     MinValueValidator,
 )
 from django.db import models
-from django.forms import ValidationError
 from django.utils.safestring import mark_safe
 from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail
 
-from catalog.utils import normalize_name
 from catalog.validators import ValidateMustContain
-from core.models import BaseModel
+from core.models import BaseModel, NormalizedNameMixin
 
 
-class NormalizedNameMixin:
-    def clean(self):
-        super().clean()
-        if hasattr(self, 'name'):
-            normalized = normalize_name(self.name)
-            self.normalized_name = normalized
-            qs = self.__class__.objects.filter(normalized_name=normalized)
-            if self.pk:
-                qs = qs.exclude(pk=self.pk)
-            if qs.exists():
-                raise ValidationError('Объект с таким именем уже существует!')
-        else:
-            raise ValidationError('Модель должна иметь поле name')
-
-
-class Tag(BaseModel):
+class Tag(NormalizedNameMixin, BaseModel):
     slug = models.SlugField(
         'слаг',
         help_text='только цифры, буквы латиницы и символы - и _'
@@ -48,26 +31,15 @@ class Tag(BaseModel):
         self.clean()
         super().save(*args, **kwargs)
 
-    def clean(self):
-        super().clean()
-        normalized = normalize_name(self.name)
-        self.normalized_name = normalize_name(normalized)
-        if (
-            self.__class__.objects.filter(normalized_name=normalized)
-            .exclude(pk=self.pk)
-            .exists()
-        ):
-            raise ValidationError('объект с похожим именем уже существует!')
-
     class Meta:
         verbose_name = 'тег'
         verbose_name_plural = 'теги'
 
 
-class Category(BaseModel):
+class Category(NormalizedNameMixin, BaseModel):
     slug = models.SlugField(
         'слаг',
-        help_text='Только цифры, буквы латиницы и символы - и _'
+        help_text='только цифры, буквы латиницы и символы - и _'
         ', Максимальная длина - 200 символов',
         unique=True,
     )
@@ -87,17 +59,6 @@ class Category(BaseModel):
     def save(self, *args, **kwargs):
         self.clean()
         super().save(*args, **kwargs)
-
-    def clean(self):
-        super().clean()
-        normalized = normalize_name(self.name)
-        self.normalized_name = normalize_name(normalized)
-        if (
-            self.__class__.objects.filter(normalized_name=normalized)
-            .exclude(pk=self.pk)
-            .exists()
-        ):
-            raise ValidationError('объект с похожим именем уже существует!')
 
     class Meta:
         verbose_name = 'категория'

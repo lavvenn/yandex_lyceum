@@ -3,11 +3,11 @@
 <html lang="ru">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
-    <title>Django Shop</title>
-    <link rel="icon" href="{% static 'img/favicon.ico' %}'" type="image/x-icon">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
+  <title>Django Shop</title>
+  <link rel="icon" href="{% static 'img/favicon.ico' %}'" type="image/x-icon">
 
 </head>
 
@@ -16,16 +16,17 @@
   {% include "includes/header.html" %}
 
 
-    <div class="container my-5">
-        {% block content %}
+  <div class="container my-5">
+    {% block content %}
 
-        <h1>контента нет(</h1>
+    <h1>контента нет(</h1>
 
-        <img src="{% static " img/sad_cat.jpg" %}" alt="кота тоже нет(" class="img-fluid w-45">
+    <img src="{% static " img/sad_cat.jpg" %}" alt="кота тоже нет(" class="img-fluid w-45">
 
-        {% endblock %}
-    </div>
-    {% include "includes/footer.html" %}
+    {% endblock %}
+  </div>
+
+  {% include "includes/footer.html" %}
 
 </body>
 

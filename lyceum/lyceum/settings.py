@@ -37,12 +37,13 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'sorl.thumbnail',
-    'django_cleanup.apps.CleanupConfig',
     # user apps
     'about.apps.AboutConfig',
     'catalog.apps.CatalogConfig',
     'core.apps.CoreConfig',
     'homepage.apps.HomepageConfig',
+    # other
+    'django_cleanup.apps.CleanupConfig',
 ]
 
 MIDDLEWARE = [
