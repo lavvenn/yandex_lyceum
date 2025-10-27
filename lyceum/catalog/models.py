@@ -106,6 +106,8 @@ class Item(BaseModel):
         help_text='Обязательно содержится слово превосходно или роскошно',
     )
 
+    is_on_main = models.BooleanField('на главной', default=False)
+
     category = models.ForeignKey(
         verbose_name='категория',
         to=Category,
