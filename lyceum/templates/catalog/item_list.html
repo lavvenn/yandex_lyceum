@@ -2,14 +2,12 @@
 {% load i18n %}
 
 {% block content %}
-<div>
-    {% regroup items by category.name as grouped_items %}
-    
-    {% for group in grouped_items %}
-        <h2>{{ group.grouper }}</h2>
-        <div class="row">
-            {% include "includes/item_card.html" with items=group.list %}
-        </div>
+  <div class="container">
+    {% for category in categories %}
+      <h2 class="mt-4">{{ category.name }}</h2>
+      <div class="row">
+        {% include "includes/item_card.html" with items=category.products %}
+      </div>
     {% endfor %}
-</div>
+  </div>
 {% endblock %}

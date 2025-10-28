@@ -8,13 +8,23 @@ from catalog.models import Images, Item, Tag
 
 
 def item_list(request):
-
     template = 'catalog/item_list.html'
 
     items = Item.objects.published().order_by('category__name', 'name')
 
-    context = {'items': items}
+    categories = {}
+    for item in items:
+        cat = item.category
+        if cat not in categories:
+            categories[cat] = []
+        categories[cat].append(item)
 
+    categories_list = [
+        {'name': cat.name, 'products': products}
+        for cat, products in categories.items()
+    ]
+
+    context = {'categories': categories_list}
     return render(request, template, context)
 
 
