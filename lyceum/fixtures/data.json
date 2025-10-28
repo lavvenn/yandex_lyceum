@@ -5,8 +5,7 @@
     "fields": {
       "name": "Новинка",
       "is_published": true,
-      "slug": "novinka",
-      "normalized_name": "новинка"
+      "slug": "novinka"
     }
   },
   {
@@ -15,8 +14,7 @@
     "fields": {
       "name": "Распродажа",
       "is_published": true,
-      "slug": "rasprodazha",
-      "normalized_name": "распродажа"
+      "slug": "rasprodazha"
     }
   },
   {
@@ -25,8 +23,7 @@
     "fields": {
       "name": "Популярное",
       "is_published": true,
-      "slug": "populyarnoe",
-      "normalized_name": "популярное"
+      "slug": "populyarnoe"
     }
   },
   {
@@ -35,8 +32,7 @@
     "fields": {
       "name": "Лимитированная серия",
       "is_published": true,
-      "slug": "limitirivannaya-seriya",
-      "normalized_name": "лимитированнаясерия"
+      "slug": "limitirivannaya-seriya"
     }
   },
   {
@@ -45,8 +41,7 @@
     "fields": {
       "name": "Скидка",
       "is_published": true,
-      "slug": "skidka",
-      "normalized_name": "скидка"
+      "slug": "skidka"
     }
   },
   {
@@ -56,8 +51,7 @@
       "name": "Электроника",
       "is_published": true,
       "slug": "elektronika",
-      "weight": 10,
-      "normalized_name": "электроника"
+      "weight": 10
     }
   },
   {
@@ -67,8 +61,7 @@
       "name": "Одежда",
       "is_published": true,
       "slug": "odezhda",
-      "weight": 5,
-      "normalized_name": "одежда"
+      "weight": 5
     }
   },
   {

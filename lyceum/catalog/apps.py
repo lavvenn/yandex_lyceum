@@ -17,3 +17,4 @@ class CatalogConfig(AppConfig):
 
     def ready(self):
         cleanup_pre_delete.connect(sorl_delete)
+        import catalog.signal  # noqa
