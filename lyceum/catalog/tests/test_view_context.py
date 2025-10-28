@@ -111,3 +111,15 @@ class TestViewsContext(TestCase):
         response = self.client.get(reverse('catalog:item_list'))
 
         self.assertIsInstance(response.context['items'], QuerySet)
+
+    def test_published_items_prefetch_related(self):
+        response = self.client.get(reverse('catalog:item_list'))
+        items = response.context['items']
+
+        for item in items:
+            self.assertIn(
+                'tags', getattr(item, '_prefetched_objects_cache', {}),
+            )
+
+            for tag in item.tags.all():
+                self.assertTrue(tag.is_published)
