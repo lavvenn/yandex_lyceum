@@ -1,12 +1,12 @@
 __all__ = ()
 
-from django import test
 from django.core.validators import ValidationError
+from django.test import TestCase
 
 from catalog import models
 
 
-class ModelsTest(test.TestCase):
+class ModelsTest(TestCase):
     fixtures = ['fixtures/data.json']
 
     @classmethod
