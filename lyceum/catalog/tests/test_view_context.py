@@ -1,5 +1,6 @@
 __all__ = ()
 
+from django.db.models import Count
 from django.db.models.query import QuerySet
 from django.test import TestCase
 from django.urls import reverse
@@ -16,7 +17,9 @@ class TestViewsContext(TestCase):
         cls.categories = models.Category.objects.all()
         cls.tags = models.Tag.objects.all()
 
-        cls.on_start_count = len(models.Item.objects.all())
+        cls.on_start_count = models.Item.objects.filter(
+            is_published=True,
+        ).aggregate(count=Count('pk'))['count']
 
         cls.unpublished_item = models.Item(
             name='Тестовый не опубликованый ',
