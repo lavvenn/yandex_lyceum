@@ -1,6 +1,5 @@
 __all__ = ()
 
-from django.db.models.query import QuerySet
 from django.test import TestCase
 from django.urls import reverse
 
