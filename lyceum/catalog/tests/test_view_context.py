@@ -104,10 +104,7 @@ class TestViewsContext(TestCase):
     def test_element_count(self):
         response = self.client.get(reverse('catalog:item_list'))
 
-        self.assertEqual(
-            list(response.context['items']).__len__(),
-            5 + 3,
-        )
+        self.assertEqual(len(list(response.context['items'])), 8)
 
     def test_context_type(self):
         response = self.client.get(reverse('catalog:item_list'))
