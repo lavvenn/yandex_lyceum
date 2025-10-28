@@ -11,7 +11,7 @@ def item_list(request):
 
     template = 'catalog/catalog.html'
 
-    items = Item.objects.published().order_by('category__name')
+    items = Item.objects.published().order_by('category__name', 'name')
 
     context = {'items': items}
 
