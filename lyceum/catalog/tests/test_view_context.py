@@ -112,4 +112,4 @@ class TestViewsContext(TestCase):
     def test_context_type(self):
         response = self.client.get(reverse('catalog:item_list'))
 
-        self.assertIsInstance(response.context['items'], QuerySet)
+        self.assertIsInstance(response.context['items'], list)
