@@ -10,7 +10,7 @@ from catalog.models import Images, Item, Tag
 def item_list(request):
     template = 'catalog/item_list.html'
 
-    items = Item.objects.published().order_by('category__name', 'name')
+    items = Item.objects.published().order_by('category__name')
 
     categories = {}
     for item in items:
