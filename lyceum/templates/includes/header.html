@@ -11,11 +11,10 @@
       <a href="{% url 'homepage:home' %}" class="nav-link {% if view_name == 'homepage:home' %}active{% endif %}"aria-current="page">{% trans "На главную" %}</a>
     </li>
     <li class="nav-item">
-      <a href="{% url 'catalog:item_list' %}"
-        class="nav-link {% if view_name == 'catalog:item_list' %}active{% endif %}">{% trans "Список товаров" %}</a>
+      <a href="{% url 'catalog:item_list' %}" class="nav-link {% if view_name == 'catalog:item_list' %}active{% endif %}">{% trans "Список товаров" %}</a>
     </li>
     <li class="nav-item">
-      <a href="{% url 'about:about' %}" class="nav-link {% if view_name == 'about:about' %}active{% endif %}">{% trans "О проекте" %}</a>
+      <a href="{% url 'about:about' %}" class="nav-link {% if view_name == 'about:about' %}active{% endif %}">{%trans "О проекте" %}</a>
     </li>
   </ul>
 </header>

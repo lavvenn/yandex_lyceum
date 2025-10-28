@@ -41,6 +41,31 @@ class ItemManager(models.Manager):
             )
         )
 
+    def on_main(self):
+        return (
+            self.get_queryset()
+            .filter(is_published=True)
+            .filter(is_on_main=True)
+            .select_related('category')
+            .select_related('main_image')
+            .prefetch_related(
+                models.Prefetch(
+                    'tags',
+                    queryset=Tag.objects.filter(is_published=True).only(
+                        'name',
+                    ),
+                ),
+            )
+            .only(
+                'pk',
+                'name',
+                'category__name',
+                'text',
+                'main_image__image',
+                'tags',
+            )
+        )
+
 
 class Tag(NormalizedNameMixin, BaseModel):
     slug = models.SlugField(

@@ -1,10 +1,17 @@
 {% extends "base.html" %}
-{% load static %}
-
-{% block title %}Список товаров{% endblock %}
+{% load i18n %}
 
 {% block content %}
-  <div class="row">
-    {% include "includes/item_card.html" with items=items %}
-  </div>
+<div>
+    {% regroup items by category.name as grouped_items %}
+    
+    {% for group in grouped_items %}
+        <h2>{{ group.grouper }}</h2>
+        <div class="row">
+        {% for item in group.list %}
+                {% include "includes/item_card.html" with title=item.name description=item.text category=item.category tags=item.tags.all image=item.main_image.image.url pk=item.pk %}
+        {% endfor %}
+          </div>
+    {% endfor %}
+</div>
 {% endblock %}
