@@ -118,7 +118,8 @@ class TestViewsContext(TestCase):
 
         for item in items:
             self.assertIn(
-                'tags', getattr(item, '_prefetched_objects_cache', {}),
+                'tags',
+                getattr(item, '_prefetched_objects_cache', {}),
             )
 
             for tag in item.tags.all():
