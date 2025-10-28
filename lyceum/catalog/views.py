@@ -3,17 +3,22 @@ __all__ = ()
 from django.db import models
 from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
+from django.utils.text import Truncator
 
 from catalog.models import Images, Item, Tag
 
 
 def item_list(request):
-
     template = 'catalog/catalog.html'
-
     items = Item.objects.published().order_by('category__name')
-    context = {'items': items}
 
+    truncated_items = []
+    for item in items:
+        truncated_text = Truncator(item.text).words(10, truncate='...')
+        item.text = truncated_text
+        truncated_items.append(item)
+
+    context = {'items': truncated_items}
     return render(request, template, context)
 
 

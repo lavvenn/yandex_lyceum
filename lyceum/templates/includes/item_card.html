@@ -8,7 +8,7 @@
       <h5 class="card-title">{{ item.name }}</h5>
       <h6 class="card-subtitle mb-2 text-body-secondary">{{ item.category }}</h6>
 
-      <p class="card-text">{{ item.text | truncatewords:10 | safe }}</p>
+      <p class="card-text">{{ item.text | safe }}</p>
 
       {% for tag in item.tags.all %}
         <div class="d-flex gap-2 flex-wrap">
