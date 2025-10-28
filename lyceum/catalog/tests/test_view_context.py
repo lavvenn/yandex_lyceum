@@ -13,14 +13,40 @@ class TestViewsContext(TestCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.categories = models.Category.objects.all()
-        cls.tags = models.Tag.objects.all()
+
+        cls.published_tag = models.Tag(
+            name='тестовый опубликованый',
+            is_published=True,
+            slug='testovi opublikovany',
+        )
+        cls.published_tag.save()
+
+        cls.unpublished_tag = models.Tag(
+            name='тестовый не опубликованый',
+            is_published=False,
+            slug='testovi ne opublikovany',
+        )
+        cls.unpublished_tag.save()
+
+        cls.published_category = models.Category(
+            name='тестовя опубликованая',
+            is_published=True,
+            slug='testovi opublikovany',
+        )
+        cls.published_category.save()
+
+        cls.unpublished_category = models.Category(
+            name='тестовя не опубликованая',
+            is_published=False,
+            slug='testovi ne opublikovany',
+        )
+        cls.unpublished_category.save()
 
         cls.unpublished_item = models.Item(
             name='Тестовый не опубликованый ',
             is_published=False,
             text='просто превосходно тестовый товар',
-            category=cls.categories[1],
+            category=cls.published_category,
         )
 
         cls.unpublished_item.save()
@@ -28,7 +54,7 @@ class TestViewsContext(TestCase):
             name='Тестовый опубликованый ',
             is_published=True,
             text='просто превосходно тестовый товар',
-            category=cls.categories[1],
+            category=cls.published_category,
         )
         cls.published_item.save()
 
@@ -37,7 +63,7 @@ class TestViewsContext(TestCase):
             is_published=True,
             is_on_main=True,
             text='просто превосходно тестовый товар',
-            category=cls.categories[1],
+            category=cls.published_category,
         )
 
         cls.on_main_item.save()
@@ -46,15 +72,21 @@ class TestViewsContext(TestCase):
             is_published=True,
             is_on_main=False,
             text='просто превосходно тестовый товар',
-            category=cls.categories[1],
+            category=cls.published_category,
         )
 
         cls.not_on_main_item.save()
 
     @classmethod
     def tearDownClass(cls):
-        cls.categories.delete()
-        cls.tags.delete()
+        cls.published_category.delete()
+        cls.unpublished_category.delete()
+        cls.published_tag.delete()
+        cls.unpublished_tag.delete()
+        cls.published_item.delete()
+        cls.unpublished_item.delete()
+        cls.on_main_item.delete()
+        cls.not_on_main_item.delete()
         super().tearDownClass()
 
     def test_published_view(self):
