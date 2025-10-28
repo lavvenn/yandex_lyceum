@@ -1,6 +1,5 @@
 {% load static %}
 
-{% for item in items %}
 <div class="col-12 col-md-4 mb-4">
   <div class="card h-100">
     <img src="{% if item.main_image %}{{ item.main_image.image.url }}{% else %}{% static 'img/sad_cat.jpg' %}{% endif %}" class="card-img-top img-fluid" style="object-fit: cover; height: 300px; width: 100%;" alt="{{ item.name }}">
@@ -20,4 +19,3 @@
     </div>
   </div>
 </div>
-{% endfor %}
