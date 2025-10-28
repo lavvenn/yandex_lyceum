@@ -1,5 +1,6 @@
 __all__ = ()
 
+from django.db.models.query import QuerySet
 from django.test import TestCase
 from django.urls import reverse
 
@@ -111,4 +112,4 @@ class TestViewsContext(TestCase):
     def test_context_type(self):
         response = self.client.get(reverse('catalog:item_list'))
 
-        self.assertIsInstance(response.context['items'], list)
+        self.assertIsInstance(response.context['items'], QuerySet)
