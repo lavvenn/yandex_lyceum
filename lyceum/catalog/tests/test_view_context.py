@@ -104,7 +104,7 @@ class TestViewsContext(TestCase):
         response = self.client.get(reverse('catalog:item_list'))
 
         self.assertEqual(
-            len(response.context['items']),
+            list(response.context['items']).__len__(),
             5 + 3,
         )
 
