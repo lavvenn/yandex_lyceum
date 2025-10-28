@@ -20,6 +20,7 @@ class ItemManager(models.Manager):
         return (
             self.get_queryset()
             .filter(is_published=True)
+            .filter(category__is_published=True)
             .select_related('category')
             .select_related('main_image')
             .prefetch_related(
