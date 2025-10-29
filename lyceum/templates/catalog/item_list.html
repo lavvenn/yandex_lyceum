@@ -2,18 +2,9 @@
 {% load i18n %}
 
 {% block content %}
-<div class="container">
-  {% for item in items %}
-    {% ifchanged item.category %}
-      {% if not forloop.first %}
-        </div>
-      {% endif %}
-      <h2 class="mt-4">{{ item.category.name }}</h2>
-      <div class="row">
-    {% endifchanged %}
-
-    {% include "includes/item_card.html" with item=item %}
-  {% endfor %}
+  <div class="row">
+    {% for item in items %}
+      {% include "includes/item_card.html" with item=item %}
+    {% endfor %}
   </div>
-</div>
 {% endblock %}

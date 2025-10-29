@@ -2,7 +2,6 @@ __all__ = ()
 
 from datetime import timedelta
 import os
-import random
 from urllib.parse import unquote
 
 from django.conf import settings
@@ -21,46 +20,39 @@ def download_media(request, path):
         raise Http404('Файл не найден')
     filename = os.path.basename(file_path)
     response = FileResponse(
-        open(file_path, 'rb'), as_attachment=True, filename=filename,
+        open(file_path, 'rb'),
+        as_attachment=True,
+        filename=filename,
     )
     return response
 
 
 def new_items(request):
-    week_ago = timezone.now() - timedelta(days=7)
-    items = list(Item.objects.filter(created_at__gte=week_ago))
-    items = random.sample(items, min(len(items), 5))
-    return render(
-        request,
-        'catalog/item_list.html',
-        {'items': items, 'title': 'Новинки'},
-    )
+    one_week_ago = timezone.now() - timedelta(days=7)
+    items = Item.objects.filter(created_at__gte=one_week_ago).order_by('?')[:5]
+    context = {'items': items}
+    return render(request, 'catalog/item_list.html', context)
 
 
 def friday_items(request):
-    items = Item.objects.filter(
-        updated_at__week_day=6,
-    ).order_by(
+    items = Item.objects.filter(updated_at__week_day=6).order_by(
         '-updated_at',
     )[:5]
-    return render(
-        request,
-        'catalog/item_list.html',
-        {'items': items, 'title': 'Пятница'},
-    )
+    context = {'items': items}
+    return render(request, 'catalog/item_list.html', context)
 
 
 def unverified_items(request):
-    items = Item.objects.filter(created_at=models.F('updated_at'))
-    return render(
-        request,
-        'catalog/item_list.html',
-        {'items': items, 'title': 'Непроверенное'},
-    )
+    items = Item.objects.annotate(
+        created_sec=models.functions.TruncSecond('created_at'),
+        updated_sec=models.functions.TruncSecond('updated_at'),
+    ).filter(created_sec=models.F('updated_sec'))
+    context = {'items': items}
+    return render(request, 'catalog/item_list.html', context)
 
 
 def item_list(request):
-    template = 'catalog/item_list.html'
+    template = 'catalog/item_list categoryes.html'
 
     items = (
         Item.objects.published()
