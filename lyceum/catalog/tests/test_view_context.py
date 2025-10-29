@@ -1,8 +1,12 @@
 __all__ = ()
 
+from datetime import datetime
+
 from django.db.models.query import QuerySet
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
+
 
 from catalog import models
 
@@ -50,6 +54,7 @@ class TestViewsContext(TestCase):
         )
 
         cls.unpublished_item.save()
+
         cls.published_item = models.Item(
             name='Тестовый опубликованый ',
             is_published=True,
@@ -124,3 +129,54 @@ class TestViewsContext(TestCase):
 
             for tag in item.tags.all():
                 self.assertTrue(tag.is_published)
+
+    def test_friday_context(self):
+
+        firiday_item = models.Item(
+            name='Тестовый пятница ',
+            is_published=True,
+            text='просто превосходно тестовый пятница',
+            category=self.published_category,
+        )
+        firiday_item.save()
+
+        aware_date = timezone.make_aware(datetime(2002, 10, 4))
+
+        models.Item.objects.filter(pk=firiday_item.pk).update(
+            created_at=aware_date,
+            updated_at=aware_date,
+        )
+        firiday_item.refresh_from_db()
+
+        response = self.client.get(reverse('catalog:friday_items'))
+
+        self.assertIn(firiday_item, response.context['items'])
+        firiday_item.delete()
+
+    def test_unverified_context(self):
+
+        unverified_item = models.Item(
+            name='тестовый нетронутый',
+            text='просто превосходно тестовый нетронутый',
+            category=self.published_category,
+        )
+
+        unverified_item.save()
+
+        upadted_item = models.Item(
+            name='тестовый пока не тронутый',
+            text='просто превосходно тестовый нетронутый',
+            category=self.published_category,
+        )
+
+        upadted_item.save()
+
+        models.Item.objects.filter(pk=upadted_item.pk).update(
+            updated_at=timezone.make_aware(datetime.now()),
+        )
+        upadted_item.refresh_from_db()
+
+        response = self.client.get(reverse('catalog:unverified_items'))
+
+        self.assertIn(unverified_item, response.context['items'])
+        self.assertNotIn(upadted_item, response.context['items'])

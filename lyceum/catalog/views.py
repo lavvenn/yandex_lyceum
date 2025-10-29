@@ -13,7 +13,7 @@ from catalog.models import Images, Item, Tag
 def new_items(request):
     one_week_ago = timezone.now() - timedelta(days=7)
     items = Item.objects.filter(created_at__gte=one_week_ago).order_by('?')[:5]
-    context = {'items': items}
+    context = {'items': items, 'title': 'Новинки'}
     return render(request, 'catalog/item_list.html', context)
 
 
@@ -21,7 +21,7 @@ def friday_items(request):
     items = Item.objects.filter(updated_at__week_day=6).order_by(
         '-updated_at',
     )[:5]
-    context = {'items': items}
+    context = {'items': items, 'title': 'Пятница'}
     return render(request, 'catalog/item_list.html', context)
 
 
@@ -30,7 +30,7 @@ def unverified_items(request):
         created_sec=models.functions.TruncSecond('created_at'),
         updated_sec=models.functions.TruncSecond('updated_at'),
     ).filter(created_sec=models.F('updated_sec'))
-    context = {'items': items}
+    context = {'items': items, 'title': 'Непроверенное'}
     return render(request, 'catalog/item_list.html', context)
 
 
