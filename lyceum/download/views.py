@@ -1,3 +1,5 @@
+__all__ = ()
+
 from urllib.parse import unquote
 
 from django.conf import settings

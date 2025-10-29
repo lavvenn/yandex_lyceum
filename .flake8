@@ -1,6 +1,8 @@
 [flake8]
 max-line-length = 79
 
+per-file-ignores = manage.py: DALL000
+
 import-order-style = google
 application-import-names = about, core, catalog, homepage, lyceum, download
 
