@@ -10,14 +10,14 @@
               <div class="carousel-item active">
                 <img src="{{ item.main_image.image.url }}" class="d-block w-100 img-fluid" alt="Главное изображение">
                 {% if item.main_image.image.url %}
-                  <a href="{% url 'download_media' path=item.main_image.image.url|slice:'7:' %}" class="btn btn-primary mt-2">Скачать</a>
+                  <a href="{% url 'download:download_media' path=item.main_image.image.url|slice:'7:' %}" class="btn btn-primary mt-2">Скачать</a>
                 {% endif %}
               </div>
               {% for img in item.images.all %}
               <div class="carousel-item">
                 <img src="{{ img.image.url }}" class="d-block w-100 img-fluid" alt="">
                 {% if img.image.url %}
-                <a href="{% url 'download_media' path=img.image.url|slice:'7:' %}" class="btn btn-primary mt-2">Скачать</a>
+                <a href="{% url 'download:download_media' path=img.image.url|slice:'7:' %}" class="btn btn-primary mt-2">Скачать</a>
                 {% endif %}
               </div>
               {% endfor %}

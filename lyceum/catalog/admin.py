@@ -19,6 +19,8 @@ class ImagesInline(AdminImageMixin, admin.TabularInline):
 
 @admin.register(models.Item)
 class ItemAdmin(admin.ModelAdmin):
+    readonly_fields = ['created_at', 'updated_at']
+
     list_display = (
         models.Item.name.field.name,
         models.Item.is_published.field.name,

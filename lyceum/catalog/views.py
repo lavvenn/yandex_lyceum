@@ -1,30 +1,13 @@
 __all__ = ()
 
 from datetime import timedelta
-import os
-from urllib.parse import unquote
 
-from django.conf import settings
 from django.db import models
-from django.http import FileResponse, Http404, HttpResponse
+from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
 from catalog.models import Images, Item, Tag
-
-
-def download_media(request, path):
-    decoded_path = unquote(path)
-    file_path = os.path.join(settings.MEDIA_ROOT, decoded_path)
-    if not os.path.exists(file_path):
-        raise Http404('Файл не найден')
-    filename = os.path.basename(file_path)
-    response = FileResponse(
-        open(file_path, 'rb'),
-        as_attachment=True,
-        filename=filename,
-    )
-    return response
 
 
 def new_items(request):

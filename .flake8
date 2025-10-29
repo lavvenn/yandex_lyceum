@@ -2,7 +2,7 @@
 max-line-length = 79
 
 import-order-style = google
-application-import-names = about, core, catalog, homepage, lyceum
+application-import-names = about, core, catalog, homepage, lyceum, download
 
 exclude =
     */migrations/
