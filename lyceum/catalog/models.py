@@ -7,6 +7,7 @@ from django.core.validators import (
 )
 from django.db import models
 from django.utils.safestring import mark_safe
+from django.utils.timezone import now
 from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail
 
@@ -123,6 +124,9 @@ class Item(BaseModel):
 
     objects = ItemManager()
 
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
     text = CKEditor5Field(
         'Текст',
         validators=[
@@ -180,6 +184,12 @@ class Item(BaseModel):
 
     image_tmb.short_description = 'превью'
     image_tmb.allow_tags = True
+
+    def save(self, *args, **kwargs):
+        if not self.pk:  # если новый объект
+            self.created_at = now()
+        self.updated_at = now()
+        super().save(*args, **kwargs)
 
     class Meta:
         verbose_name = 'товар'

@@ -1,10 +1,60 @@
 __all__ = ()
 
+from datetime import timedelta
+import os
+import random
+
+from django.conf import settings
 from django.db import models
-from django.http import HttpResponse
+from django.http import FileResponse, Http404, HttpResponse
 from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
 
 from catalog.models import Images, Item, Tag
+
+
+def download_media(request, path):
+    # Полный путь к файлу медиа
+    file_path = os.path.join(settings.MEDIA_ROOT, path)
+    if not os.path.exists(file_path):
+        raise Http404('Файл не найден')
+    response = FileResponse(open(file_path, 'rb'))
+    filename = os.path.basename(file_path)
+    response['Content-Disposition'] = f'attachment; filename="{filename}"'
+    return response
+
+
+def new_items(request):
+    week_ago = timezone.now() - timedelta(days=7)
+    items = list(Item.objects.filter(created_at__gte=week_ago))
+    items = random.sample(items, min(len(items), 5))
+    return render(
+        request,
+        'catalog/item_list.html',
+        {'items': items, 'title': 'Новинки'},
+    )
+
+
+def friday_items(request):
+    items = Item.objects.filter(
+        updated_at__week_day=6,
+    ).order_by(
+        '-updated_at',
+    )[:5]
+    return render(
+        request,
+        'catalog/item_list.html',
+        {'items': items, 'title': 'Пятница'},
+    )
+
+
+def unverified_items(request):
+    items = Item.objects.filter(created_at=models.F('updated_at'))
+    return render(
+        request,
+        'catalog/item_list.html',
+        {'items': items, 'title': 'Непроверенное'},
+    )
 
 
 def item_list(request):
