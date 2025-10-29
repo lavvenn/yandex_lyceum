@@ -3,6 +3,7 @@ __all__ = ()
 from datetime import timedelta
 import os
 import random
+from urllib.parse import unquote
 
 from django.conf import settings
 from django.db import models
@@ -14,13 +15,14 @@ from catalog.models import Images, Item, Tag
 
 
 def download_media(request, path):
-    # Полный путь к файлу медиа
-    file_path = os.path.join(settings.MEDIA_ROOT, path)
+    decoded_path = unquote(path)
+    file_path = os.path.join(settings.MEDIA_ROOT, decoded_path)
     if not os.path.exists(file_path):
         raise Http404('Файл не найден')
-    response = FileResponse(open(file_path, 'rb'))
     filename = os.path.basename(file_path)
-    response['Content-Disposition'] = f'attachment; filename="{filename}"'
+    response = FileResponse(
+        open(file_path, 'rb'), as_attachment=True, filename=filename,
+    )
     return response
 
 
