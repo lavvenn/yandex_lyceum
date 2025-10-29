@@ -47,6 +47,7 @@ class ItemManager(models.Manager):
             self.get_queryset()
             .filter(is_published=True)
             .filter(is_on_main=True)
+            .filter(category__is_published=True)
             .select_related('category')
             .select_related('main_image')
             .prefetch_related(
