@@ -1,6 +1,6 @@
 __all__ = ()
 
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from django.db.models.query import QuerySet
 from django.test import TestCase
@@ -172,7 +172,7 @@ class TestViewsContext(TestCase):
         upadted_item.save()
 
         models.Item.objects.filter(pk=upadted_item.pk).update(
-            updated_at=timezone.make_aware(datetime.now()),
+            updated_at=timezone.make_aware(datetime.now() + timedelta(days=1)),
         )
         upadted_item.refresh_from_db()
 
