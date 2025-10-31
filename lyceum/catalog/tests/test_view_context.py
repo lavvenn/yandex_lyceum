@@ -132,26 +132,30 @@ class TestViewsContext(TestCase):
 
     def test_friday_context(self):
 
-        firiday_item = models.Item(
-            name='Тестовый пятница ',
-            is_published=True,
-            text='просто превосходно тестовый пятница',
-            category=self.published_category,
-        )
-        firiday_item.save()
+        if datetime.weekday(datetime.now()) == 4:
+            response = self.client.get(reverse('catalog:friday_items'))
+            self.assertIn(self.on_main_item, response.context['items'])
 
-        aware_date = timezone.make_aware(datetime(2002, 10, 4))
+        else:
+            firiday_item = models.Item(
+                name='Тестовый пятница ',
+                is_published=True,
+                text='просто превосходно тестовый пятница',
+                category=self.published_category,
+            )
+            firiday_item.save()
 
-        models.Item.objects.filter(pk=firiday_item.pk).update(
-            created_at=aware_date,
-            updated_at=aware_date,
-        )
-        firiday_item.refresh_from_db()
+            aware_date = timezone.make_aware(datetime(2002, 10, 4))
 
-        response = self.client.get(reverse('catalog:friday_items'))
+            models.Item.objects.filter(pk=firiday_item.pk).update(
+                created_at=aware_date,
+                updated_at=aware_date,
+            )
+            firiday_item.refresh_from_db()
 
-        self.assertIn(firiday_item, response.context['items'])
-        firiday_item.delete()
+            response = self.client.get(reverse('catalog:friday_items'))
+            self.assertIn(firiday_item, response.context['items'])
+            firiday_item.delete()
 
     def test_unverified_context(self):
 

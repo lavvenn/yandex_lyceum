@@ -9,13 +9,13 @@
 
       <p class="card-text">{{ item.text | truncatewords_html:10 | safe }}</p>
 
-      {% for tag in item.tags.all %}
-        <div class="d-flex gap-2 flex-wrap">
-          <span class="px-3 py-1 mt-1 bg-info text-white rounded small me-2">{{ tag }}</span>
-        </div>
-      {% endfor %}
+     <div class="d-flex flex-wrap gap-2 mb-3">
+        {% for tag in item.tags.all %}
+          <span class="px-3 py-1 bg-info text-white rounded small">{{ tag }}</span>
+        {% endfor %}
+      </div>
 
-      <a href="{% url 'catalog:item' item.pk %}" class="btn btn-primary mt-2">Подробнее</a>
+      <a href="{% url 'catalog:item' item.pk %}" class="btn btn-primary mt-auto">Подробнее</a>
     </div>
   </div>
 </div>
