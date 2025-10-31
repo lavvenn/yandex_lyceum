@@ -9,6 +9,8 @@ from django.utils import timezone
 
 from catalog.models import Images, Item, Tag
 
+NUMBER_OF_FRIDAY_ITEMS = 5
+
 
 def new_items(request):
     one_week_ago = timezone.now() - timedelta(days=7)
@@ -20,7 +22,7 @@ def new_items(request):
 def friday_items(request):
     items = Item.objects.filter(updated_at__week_day=6).order_by(
         '-updated_at',
-    )[:5]
+    )[:NUMBER_OF_FRIDAY_ITEMS]
     context = {'items': items, 'title': 'Пятница'}
     return render(request, 'catalog/item_list.html', context)
 
