@@ -3,6 +3,17 @@
 
 {% block content %}
 <div class="container">
+  <ul class="list-group list-group-horizontal list-unstyled">
+    <li>
+      <a href="{% url 'catalog:new_items' %}"class="btn btn-secondary me-3" aria-current="page">Новинки</a>
+    </li>
+    <li>
+      <a href="{% url 'catalog:friday_items' %}"class="btn btn-secondary me-3" aria-current="page">Пятница</a>
+    </li>
+    <li>
+      <a href="{% url 'catalog:unverified_items' %}"class="btn btn-secondary me-3" aria-current="page">Непроверенное</a>
+    </li>
+  </ul>
   {% for item in items %}
     {% ifchanged item.category %}
       {% if not forloop.first %}
