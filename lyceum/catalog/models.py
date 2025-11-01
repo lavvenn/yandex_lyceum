@@ -12,61 +12,9 @@ from django_ckeditor_5.fields import CKEditor5Field
 from sorl.thumbnail import get_thumbnail
 
 
+from catalog.manager import ItemManager
 from catalog.validators import ValidateMustContain
 from core.models import BaseModel, NormalizedNameMixin
-
-
-class ItemManager(models.Manager):
-    def published(self):
-        return (
-            self.get_queryset()
-            .filter(is_published=True)
-            .filter(category__is_published=True)
-            .select_related('category')
-            .select_related('main_image')
-            .prefetch_related(
-                models.Prefetch(
-                    'tags',
-                    queryset=Tag.objects.filter(is_published=True).only(
-                        'name',
-                    ),
-                ),
-            )
-            .only(
-                'pk',
-                'name',
-                'category__name',
-                'text',
-                'main_image__image',
-                'tags',
-            )
-        )
-
-    def on_main(self):
-        return (
-            self.get_queryset()
-            .filter(is_published=True)
-            .filter(is_on_main=True)
-            .filter(category__is_published=True)
-            .select_related('category')
-            .select_related('main_image')
-            .prefetch_related(
-                models.Prefetch(
-                    'tags',
-                    queryset=Tag.objects.filter(is_published=True).only(
-                        'name',
-                    ),
-                ),
-            )
-            .only(
-                'pk',
-                'name',
-                'category__name',
-                'text',
-                'main_image__image',
-                'tags',
-            )
-        )
 
 
 class Tag(NormalizedNameMixin, BaseModel):
