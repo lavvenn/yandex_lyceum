@@ -42,6 +42,7 @@ INSTALLED_APPS = [
     'catalog.apps.CatalogConfig',
     'core.apps.CoreConfig',
     'download.apps.DownloadConfig',
+    'feedback.apps.FeedbackConfig',
     'homepage.apps.HomepageConfig',
     # other
     'django_cleanup.apps.CleanupConfig',
@@ -112,6 +113,9 @@ AUTH_PASSWORD_VALIDATORS = [
         '.NumericPasswordValidator',
     },
 ]
+
+EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
+EMAIL_FILE_PATH = BASE_DIR / 'sent_emails'
 
 
 USE_I18N = True
