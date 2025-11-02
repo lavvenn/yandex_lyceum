@@ -20,7 +20,7 @@ def feedback(request):
         )
 
         messages.info(request, 'ваше сообщение отправлено')
-        return redirect('feedback:feedback_form')
+        return redirect('feedback:feedback')
 
     template = 'feedback/feedback.html'
 

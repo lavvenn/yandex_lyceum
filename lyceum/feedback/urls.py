@@ -5,5 +5,5 @@ from feedback import views
 app_name = 'feedback'
 
 urlpatterns = [
-    path('', views.feedback, name='feedback_form'),
+    path('', views.feedback, name='feedback'),
 ]

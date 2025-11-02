@@ -5,8 +5,14 @@ from http import HTTPStatus
 from django import test
 from django.urls import reverse
 
+from lyceum.middleware import ReverseEatch10RuWordsMiddleware
+
 
 class StaticURLTests(test.TestCase):
+
+    def setUp(self):
+        ReverseEatch10RuWordsMiddleware.requests_counter = 0
+
     def test_homepage_endpoint(self):
         url = reverse('homepage:home')
         response = self.client.get(url)
