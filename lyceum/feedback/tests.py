@@ -30,7 +30,8 @@ class TestFeedbackForm(TestCase):
             'email': 'ivan@example.com',
         }
         response = self.client.post(
-            reverse('feedback:feedback'), data=form_data,
+            reverse('feedback:feedback'),
+            data=form_data,
         )
         self.assertEqual(response.status_code, 302)
         self.assertEqual(response.url, reverse('feedback:feedback'))
