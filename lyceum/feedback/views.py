@@ -19,9 +19,8 @@ def feedback(request):
             [request.POST['email']],
         )
 
-        messages.info(request,'ваше сообщение отправлено')
+        messages.info(request, 'ваше сообщение отправлено')
         return redirect('feedback:feedback_form')
-        
 
     template = 'feedback/feedback.html'
 
