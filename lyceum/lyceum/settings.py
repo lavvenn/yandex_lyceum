@@ -117,6 +117,11 @@ AUTH_PASSWORD_VALIDATORS = [
 EMAIL_BACKEND = 'django.core.mail.backends.filebased.EmailBackend'
 EMAIL_FILE_PATH = BASE_DIR / 'sent_emails'
 
+SENDER_EMAIL_ADRESS = os.getenv(
+    'DJANGO_SENDER_EMAIL_ADRESS',
+    'fake_email@django.com',
+)
+
 
 USE_I18N = True
 
@@ -129,7 +134,7 @@ LANGUAGE_CODE = 'ru-ru'
 
 
 LOCALE_PATHS = [
-    BASE_DIR / 'locale',  # путь к папке с переводами
+    BASE_DIR / 'locale',
 ]
 TIME_ZONE = 'UTC'
 USE_TZ = True

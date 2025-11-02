@@ -1,5 +1,6 @@
 __all__ = ()
 
+from django.conf import settings
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 
@@ -11,9 +12,9 @@ def feedback(request):
 
     if request.method == 'POST' and form.is_valid():
         send_mail(
-            'user',
+            'Feedback',
             request.POST['text'],
-            'test_email@django.com',
+            settings.SENDER_EMAIL_ADRESS,
             [request.POST['email']],
         )
 
