@@ -24,16 +24,18 @@ def coffee(request):
 
 
 def echo_form(request):
+    if request.method == 'GET':
+        form = EchoForm(request.POST or None)
 
-    form = EchoForm(request.POST or None)
+        context = {
+            'form': form,
+        }
 
-    context = {
-        'form': form,
-    }
+        template = 'homepage/echo.html'
 
-    template = 'homepage/echo.html'
+        return render(request, template, context)
 
-    return render(request, template, context)
+    return HttpResponseNotAllowed(['GET'])
 
 
 def echo_submit(request):

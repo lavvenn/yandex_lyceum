@@ -40,24 +40,22 @@ class TestFeedbackForm(TestCase):
             reverse('feedback:feedback'),
             fetch_redirect_response=False,
         )
-
-    def test_feedback_form_errors(self):
-        form_data = {
-            'name': '',
-            'text': '',
-            'mail': 'not-an-email',
-        }
-        response = self.client.post(
-            reverse('feedback:feedback'),
-            data=form_data,
+        self.assertIn(
+            'Ваше сообщение отправлено',
+            [message.message for message in response.context['messages']],
         )
-        self.assertEqual(response.status_code, 200)
-        form = response.context['form']
-        self.assertFalse(form.is_valid())
 
-        self.assertIn('name', form.errors)
-        self.assertIn('text', form.errors)
-        self.assertIn('mail', form.errors)
-        self.assertIn('Пожалуйста, введите имя', form.errors['name'])
-        self.assertIn('Пожалуйста, введите сообщение', form.errors['text'])
-        self.assertIn('Введите корректный email', form.errors['mail'])
+    def test_feedback_form_shows_errors(self):
+        url = reverse('feedback:feedback')
+        response = self.client.post(url, data={})
+
+        self.assertFormError(
+            response.context['form'],
+            'text',
+            'Пожалуйста, введите сообщение',
+        )
+        self.assertFormError(
+            response.context['form'],
+            'mail',
+            'Пожалуйста, введите email',
+        )

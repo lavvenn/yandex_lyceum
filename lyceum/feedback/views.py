@@ -9,27 +9,22 @@ from feedback import forms
 
 
 def feedback(request):
-    form = forms.FeedbackForm(request.POST or None)
+    if request.method == 'POST':
+        form = forms.FeedbackForm(request.POST)
+        if form.is_valid():
+            text = form.cleaned_data['text']
+            mail = form.cleaned_data['mail']
 
-    if request.method == 'POST' and form.is_valid():
+            send_mail(
+                'Feedback',
+                text,
+                settings.MAIL,
+                [mail],
+            )
 
-        text = form.cleaned_data['text']
-        mail = form.cleaned_data['mail']
+            messages.success(request, 'Ваше сообщение отправлено')
+            return redirect('feedback:feedback')
+    else:
+        form = forms.FeedbackForm()
 
-        send_mail(
-            'Feedback',
-            text,
-            settings.MAIL,
-            [mail],
-        )
-
-        messages.info(request, 'ваше сообщение отправлено')
-        return redirect('feedback:feedback')
-
-    template = 'feedback/feedback.html'
-
-    context = {
-        'form': form,
-    }
-
-    return render(request, template, context)
+    return render(request, 'feedback/feedback.html', {'form': form})
