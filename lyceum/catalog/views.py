@@ -7,7 +7,7 @@ from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
-from catalog.models import Images, Item, Tag
+from catalog.models import Category, Images, Item, Tag
 
 NUMBER_OF_FRIDAY_ITEMS = 5
 
@@ -41,8 +41,11 @@ def item_list(request):
 
     items = (
         Item.objects.published()
-        .select_related('category')
-        .order_by('category__name', 'name')
+        .select_related(Item.category.field.name)
+        .order_by(
+            f'{Item.category.field.name}__{Category.name.field.name}',
+            Item.name.field.name,
+        )
     )
 
     context = {'items': items}
@@ -53,19 +56,24 @@ def item_detail(request, pk):
     template = 'catalog/item.html'
 
     base_qs = Item.objects.filter(is_published=True)
-    selected_qs = base_qs.select_related('category', 'main_image')
+    selected_qs = base_qs.select_related(
+        Item.category.field.name,
+        Item.main_image.field.name,
+    )
     prefetch_qs = selected_qs.prefetch_related(
         models.Prefetch(
-            'tags',
-            queryset=Tag.objects.filter(is_published=True).only('name'),
+            Item.tags.field.name,
+            queryset=Tag.objects.filter(is_published=True).only(
+                Tag.name.field.name,
+            ),
         ),
     )
     final_qs = prefetch_qs.only(
-        'name',
-        'category__name',
-        'text',
-        'main_image__image',
-        'tags',
+        Item.name.field.name,
+        f'{Item.category.field.name}__{Category.name.field.name}',
+        Item.text.field.name,
+        Item.main_image.field.name,
+        Item.tags.field.name,
     )
 
     item = get_object_or_404(final_qs, pk=pk)
