@@ -23,3 +23,16 @@ class FeedbackForm(forms.ModelForm):
                 attrs={'class': 'form-control'},
             ),
         }
+
+        error_messages = {
+            models.Feedback.name.field.name: {
+                'required': 'Пожалуйста, введите имя',
+            },
+            models.Feedback.text.field.name: {
+                'required': 'Пожалуйста, введите сообщение',
+            },
+            models.Feedback.mail.field.name: {
+                'required': 'Пожалуйста, введите email',
+                'invalid': 'Введите корректный email',
+            },
+        }
