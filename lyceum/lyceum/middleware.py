@@ -18,13 +18,8 @@ class ReverseEatch10RuWordsMiddleware:
 
         ReverseEatch10RuWordsMiddleware.requests_counter += 1
         counter = ReverseEatch10RuWordsMiddleware.requests_counter
-
         response = self.get_response(request)
-        if counter % 10 == 0 and (
-            request.path.startswith('/ru/coffee/')
-            or request.path.startswith('/en/coffee/')
-            or request.path.startswith('/coffee/')
-        ):
+        if counter % 10 == 0:
             content = response.content.decode(response.charset)
             result = self.russian_re.sub(lambda m: m.group(0)[::-1], content)
             response.content = result.encode(response.charset)
