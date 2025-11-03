@@ -64,6 +64,7 @@ class ModelsTest(TestCase):
             )
             new_item.full_clean()
             new_item.save()
+
         self.assertEqual(models.Item.objects.count(), items_count)
 
     def test_validator_positive(self):
@@ -77,6 +78,7 @@ class ModelsTest(TestCase):
             new_item.full_clean()
         except ValidationError:
             self.fail(ValidationError)
+
         new_item.save()
         self.assertEqual(models.Item.objects.count(), items_count + 1)
         new_item.delete()
@@ -89,6 +91,7 @@ class ModelsTest(TestCase):
             new_item.full_clean()
         except ValidationError:
             self.fail(ValidationError)
+
         new_item.save()
         self.assertEqual(models.Item.objects.count(), items_count + 1)
         new_item.delete()
@@ -109,6 +112,7 @@ class ModelsTest(TestCase):
 
         with self.assertRaises(ValidationError) as cm:
             tag2.full_clean()
+
         self.assertIn(
             'Объект с таким именем уже существует!',
             str(cm.exception),

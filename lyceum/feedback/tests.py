@@ -15,19 +15,19 @@ class TestFeedbackForm(TestCase):
         form = self.client.get(reverse('feedback:feedback')).context['form']
         self.assertEqual(form.fields['name'].label, 'Имя')
         self.assertEqual(form.fields['text'].label, 'Текстовое поле')
-        self.assertEqual(form.fields['email'].label, 'Почта')
+        self.assertEqual(form.fields['mail'].label, 'Почта')
 
     def test_form_help_texts(self):
         form = self.client.get(reverse('feedback:feedback')).context['form']
         self.assertEqual(form.fields['name'].help_text, 'введите ваше имя')
         self.assertEqual(form.fields['text'].help_text, 'введите сообщение')
-        self.assertEqual(form.fields['email'].help_text, 'введите вашу почту')
+        self.assertEqual(form.fields['mail'].help_text, 'введите вашу почту')
 
     def test_feedback_form_redirect(self):
         form_data = {
             'name': 'Ivan',
             'text': 'Test message',
-            'email': 'ivan@example.com',
+            'mail': 'ivan@example.com',
         }
         response = self.client.post(
             reverse('feedback:feedback'),

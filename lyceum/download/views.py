@@ -11,6 +11,7 @@ def download_media(request, path):
     file_path = settings.MEDIA_ROOT / decoded_path
     if not file_path.exists():
         raise Http404('Файл не найден')
+
     filename = file_path.name
 
     return FileResponse(
@@ -23,9 +24,9 @@ def download_media(request, path):
 def download_static(request, path):
     decoded_path = unquote(path)
     file_path = settings.STATICFILES_DIRS[0] / decoded_path
-    print(file_path)
     if not file_path.exists():
         raise Http404('Файл не найден')
+
     filename = file_path.name
 
     return FileResponse(

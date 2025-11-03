@@ -50,32 +50,25 @@ def item_list(request):
 
 
 def item_detail(request, pk):
-
     template = 'catalog/item.html'
 
-    item = get_object_or_404(
-        (
-            Item.objects.filter(is_published=True)
-            .select_related('category')
-            .select_related('main_image')
-            .prefetch_related(
-                models.Prefetch(
-                    'tags',
-                    queryset=Tag.objects.filter(is_published=True).only(
-                        'name',
-                    ),
-                ),
-            )
-            .only(
-                'name',
-                'category__name',
-                'text',
-                'main_image__image',
-                'tags',
-            )
+    base_qs = Item.objects.filter(is_published=True)
+    selected_qs = base_qs.select_related('category', 'main_image')
+    prefetch_qs = selected_qs.prefetch_related(
+        models.Prefetch(
+            'tags',
+            queryset=Tag.objects.filter(is_published=True).only('name'),
         ),
-        pk=pk,
     )
+    final_qs = prefetch_qs.only(
+        'name',
+        'category__name',
+        'text',
+        'main_image__image',
+        'tags',
+    )
+
+    item = get_object_or_404(final_qs, pk=pk)
 
     images = Images.objects.filter(item_id=pk)
 

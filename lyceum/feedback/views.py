@@ -15,8 +15,8 @@ def feedback(request):
         send_mail(
             'Feedback',
             request.POST['text'],
-            settings.SENDER_EMAIL_ADRESS,
-            [request.POST['email']],
+            settings.MAIL,
+            [request.POST['mail']],
         )
 
         messages.info(request, 'ваше сообщение отправлено')

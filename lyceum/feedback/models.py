@@ -15,4 +15,4 @@ class Feedback(models.Model):
         verbose_name='создано',
     )
 
-    email = models.EmailField('почта', help_text='введите вашу почту')
+    mail = models.EmailField('почта', help_text='введите вашу почту')

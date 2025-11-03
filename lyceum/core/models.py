@@ -16,6 +16,7 @@ class NormalizedNameMixin:
             qs = self.__class__.objects.filter(normalized_name=normalized)
             if self.pk:
                 qs = qs.exclude(pk=self.pk)
+
             if qs.exists():
                 raise ValidationError('Объект с таким именем уже существует!')
         else:

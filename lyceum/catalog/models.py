@@ -123,6 +123,7 @@ class Item(BaseModel):
                 '300x300',
                 crop='center',
             )
+
         return None
 
     def image_tmb(self):
@@ -132,6 +133,7 @@ class Item(BaseModel):
                 return mark_safe(
                     f'<img src="{thumb.url}" width="50" height="50" />',
                 )
+
         return 'нет изображения'
 
     image_tmb.short_description = 'превью'
@@ -140,6 +142,7 @@ class Item(BaseModel):
     def save(self, *args, **kwargs):
         if not self.pk:  # если новый объект
             self.created_at = now()
+
         self.updated_at = now()
         super().save(*args, **kwargs)
 

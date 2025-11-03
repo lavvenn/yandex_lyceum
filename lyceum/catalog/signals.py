@@ -24,4 +24,5 @@ def update_tag_normalized_name(sender, instance, created, **kwargs):
 def set_created_updated_dates(sender, instance, **kwargs):
     if not instance.created_at:
         instance.created_at = now()
+
     instance.updated_at = now()
