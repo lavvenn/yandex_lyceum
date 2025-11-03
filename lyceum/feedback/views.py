@@ -12,11 +12,15 @@ def feedback(request):
     form = forms.FeedbackForm(request.POST or None)
 
     if request.method == 'POST' and form.is_valid():
+
+        text = form.cleaned_data['text']
+        mail = form.cleaned_data['mail']
+
         send_mail(
             'Feedback',
-            request.POST['text'],
+            text,
             settings.MAIL,
-            [request.POST['mail']],
+            [mail],
         )
 
         messages.info(request, 'ваше сообщение отправлено')

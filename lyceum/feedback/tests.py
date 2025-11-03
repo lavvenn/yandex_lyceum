@@ -32,6 +32,11 @@ class TestFeedbackForm(TestCase):
         response = self.client.post(
             reverse('feedback:feedback'),
             data=form_data,
+            follow=True,
         )
-        self.assertEqual(response.status_code, 302)
-        self.assertEqual(response.url, reverse('feedback:feedback'))
+
+        self.assertRedirects(
+            response,
+            reverse('feedback:feedback'),
+            fetch_redirect_response=False,
+        )
