@@ -10,7 +10,7 @@ class Feedback(models.Model):
         help_text='введите сообщение',
     )
 
-    created_at = models.DateTimeField(
+    created = models.DateTimeField(
         auto_now_add=True,
         verbose_name='создано',
     )
