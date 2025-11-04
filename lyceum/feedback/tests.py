@@ -3,6 +3,8 @@ __all__ = ()
 from django.test import TestCase
 from django.urls import reverse
 
+from feedback.models import Feedback
+
 
 class TestFeedbackForm(TestCase):
 
@@ -62,3 +64,14 @@ class TestFeedbackForm(TestCase):
             'mail',
             'Пожалуйста, введите email',
         )
+
+    def test_feedback_creation_on_valid_form(self):
+        data = {
+            'name': 'Иван',
+            'mail': 'ivan@example.com',
+            'text': 'Тестовое сообщение',
+            'status': 'received',
+        }
+
+        self.client.post(reverse('feedback:feedback'), data)
+        self.assertEqual(Feedback.objects.count(), 1)

@@ -43,5 +43,11 @@ class StatusLog(models.Model):
     )
     timestamp = models.DateTimeField(auto_now_add=True)
     feedback = models.ForeignKey(Feedback, on_delete=models.CASCADE)
-    from_status = models.CharField(choices=Feedback.STATUS_CHOICES)
-    to_status = models.CharField(choices=Feedback.STATUS_CHOICES)
+    from_status = models.CharField(
+        choices=Feedback.STATUS_CHOICES,
+        db_column='from',
+    )
+    to_status = models.CharField(
+        choices=Feedback.STATUS_CHOICES,
+        db_column='to',
+    )
