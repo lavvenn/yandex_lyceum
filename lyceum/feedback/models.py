@@ -19,7 +19,9 @@ class Feedback(models.Model):
     )
 
     status = models.CharField(
-        'статус', choices=STATUS_CHOICES, default='received',
+        'статус',
+        choices=STATUS_CHOICES,
+        default='received',
     )
 
     created_on = models.DateTimeField(
