@@ -10,7 +10,10 @@ class FeedbackForm(forms.ModelForm):
     class Meta:
         model = models.Feedback
 
-        exclude = (models.Feedback.created_on.field.name,)
+        exclude = (
+            models.Feedback.created_on.field.name,
+            models.Feedback.status.field.name,
+        )
 
         widgets = {
             models.Feedback.name.field.name: forms.TextInput(),

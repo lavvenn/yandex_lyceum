@@ -23,6 +23,8 @@ def feedback(request):
                 [mail],
             )
 
+            form.save()
+
             messages.success(request, 'Ваше сообщение отправлено')
             return redirect('feedback:feedback')
 
