@@ -47,7 +47,6 @@ class StatusLog(models.Model):
         choices=Feedback.STATUS_CHOICES,
         db_column='from',
     )
-    to_status = models.CharField(
+    to = models.CharField(
         choices=Feedback.STATUS_CHOICES,
-        db_column='to',
     )
