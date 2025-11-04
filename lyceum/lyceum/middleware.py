@@ -10,7 +10,7 @@ class ReverseEatch10RuWordsMiddleware:
 
     def __init__(self, get_response):
         self.get_response = get_response
-        self.russian_re = re.compile(r'([а-яА-ЯёЁ]+)', re.UNICODE)
+        self.russian_re = re.compile(r'\b[а-яА-ЯЁё]+\b', re.UNICODE)
 
     def __call__(self, request):
         if not settings.ALLOW_REVERSE:
