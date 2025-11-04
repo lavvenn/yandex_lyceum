@@ -13,15 +13,9 @@ class FeedbackForm(forms.ModelForm):
         exclude = (models.Feedback.created_on.field.name,)
 
         widgets = {
-            models.Feedback.name.field.name: forms.TextInput(
-                attrs={'class': 'form-control'},
-            ),
-            models.Feedback.text.field.name: forms.Textarea(
-                attrs={'class': 'form-control'},
-            ),
-            models.Feedback.mail.field.name: forms.EmailInput(
-                attrs={'class': 'form-control'},
-            ),
+            models.Feedback.name.field.name: forms.TextInput(),
+            models.Feedback.text.field.name: forms.Textarea(),
+            models.Feedback.mail.field.name: forms.EmailInput(),
         }
 
         error_messages = {
@@ -33,3 +27,8 @@ class FeedbackForm(forms.ModelForm):
                 'invalid': 'Введите корректный email',
             },
         }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.visible_fields():
+            field.field.widget.attrs.update({'class': 'form-control'})
