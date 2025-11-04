@@ -9,8 +9,9 @@ from feedback import forms
 
 
 def feedback(request):
+    form = forms.FeedbackForm(request.POST or None)
+
     if request.method == 'POST':
-        form = forms.FeedbackForm(request.POST)
         if form.is_valid():
             text = form.cleaned_data['text']
             mail = form.cleaned_data['mail']
@@ -24,7 +25,5 @@ def feedback(request):
 
             messages.success(request, 'Ваше сообщение отправлено')
             return redirect('feedback:feedback')
-    else:
-        form = forms.FeedbackForm()
 
     return render(request, 'feedback/feedback.html', {'form': form})

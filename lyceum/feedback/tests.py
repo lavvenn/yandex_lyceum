@@ -46,9 +46,12 @@ class TestFeedbackForm(TestCase):
         )
 
     def test_feedback_form_shows_errors(self):
-        url = reverse('feedback:feedback')
-        response = self.client.post(url, data={})
-
+        response = self.client.post(
+            reverse('feedback:feedback'),
+            data={
+                'name': 'test name',
+            },
+        )
         self.assertFormError(
             response.context['form'],
             'text',

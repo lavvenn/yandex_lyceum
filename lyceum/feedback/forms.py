@@ -10,7 +10,7 @@ class FeedbackForm(forms.ModelForm):
     class Meta:
         model = models.Feedback
 
-        exclude = (models.Feedback.created.field.name,)
+        exclude = (models.Feedback.created_on.field.name,)
 
         widgets = {
             models.Feedback.name.field.name: forms.TextInput(
@@ -25,9 +25,6 @@ class FeedbackForm(forms.ModelForm):
         }
 
         error_messages = {
-            models.Feedback.name.field.name: {
-                'required': 'Пожалуйста, введите имя',
-            },
             models.Feedback.text.field.name: {
                 'required': 'Пожалуйста, введите сообщение',
             },
