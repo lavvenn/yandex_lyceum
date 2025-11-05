@@ -9,19 +9,6 @@ class MultipleFileInput(forms.ClearableFileInput):
     allow_multiple_selected = True
 
 
-class MultipleFileField(forms.FileField):
-    def __init__(self, *args, **kwargs):
-        kwargs.setdefault('widget', MultipleFileInput())
-        super().__init__(*args, **kwargs)
-
-    def clean(self, data, initial=None):
-        single_file_clean = super().clean
-        if isinstance(data, (list, tuple)):
-            return [single_file_clean(d, initial) for d in data]
-
-        return [single_file_clean(data, initial)]
-
-
 class FeedbackForm(forms.ModelForm):
 
     name = forms.CharField(
@@ -38,7 +25,6 @@ class FeedbackForm(forms.ModelForm):
             'invalid': 'Введите корректный email',
         },
     )
-    file_field = MultipleFileField(required=False)
 
     class Meta:
         model = models.Feedback
@@ -46,7 +32,7 @@ class FeedbackForm(forms.ModelForm):
         exclude = (
             models.Feedback.created_on.field.name,
             models.Feedback.status.field.name,
-            models.Feedback.personal_data.field.name,
+            models.Feedback.author.field.name,
         )
 
         widgets = {
@@ -63,6 +49,25 @@ class FeedbackForm(forms.ModelForm):
                 'required': 'Пожалуйста, введите email',
                 'invalid': 'Введите корректный email',
             },
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.visible_fields():
+            field.field.widget.attrs.update({'class': 'form-control'})
+
+
+class FileForm(forms.ModelForm):
+
+    class Meta:
+        model = models.Files
+
+        exclude = (models.Files.feedback.field.name,)
+
+        widgets = {
+            models.Files.file.field.name: MultipleFileInput(
+                attrs={'multiple': True},
+            ),
         }
 
     def __init__(self, *args, **kwargs):

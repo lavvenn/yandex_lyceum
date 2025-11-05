@@ -4,13 +4,13 @@ from django.conf import settings
 from django.db import models
 
 
-class PersonalData(models.Model):
+class Author(models.Model):
     name = models.CharField('имя', max_length=255, blank=True)
     mail = models.EmailField('почта', blank=False)
 
     class Meta:
-        verbose_name = 'персональные данные'
-        verbose_name_plural = 'персональные данные'
+        verbose_name = 'авторы'
+        verbose_name_plural = 'автор'
 
     def __str__(self):
         return self.name[:15]
@@ -24,11 +24,11 @@ class Feedback(models.Model):
         ('answered', 'ответ дан'),
     ]
 
-    personal_data = models.ForeignKey(
-        PersonalData,
+    author = models.OneToOneField(
+        Author,
         on_delete=models.CASCADE,
         related_name='feedbacks',
-        verbose_name='персональные данные',
+        verbose_name='автор',
         null=True,
     )
 
@@ -53,11 +53,11 @@ class Feedback(models.Model):
         verbose_name_plural = 'обратная связь'
 
     def __str__(self):
-        return f'Обратная связь: {self.personal_data.name[:15]}'
+        return f'Обратная связь: {self.author.name[:15]}'
 
 
 class StatusLog(models.Model):
-    user = models.ForeignKey(
+    user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
     )
@@ -85,6 +85,8 @@ class Files(models.Model):
     file = models.FileField(
         upload_to=get_upload_path,
         verbose_name='файлы',
+        null=True,
+        blank=True,
     )
 
     class Meta:

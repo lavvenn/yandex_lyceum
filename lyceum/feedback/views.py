@@ -3,40 +3,45 @@ __all__ = ()
 from django.conf import settings
 from django.contrib import messages
 from django.core.mail import send_mail
-from django.urls import reverse_lazy
-from django.views.generic.edit import FormView
+from django.shortcuts import redirect, render
 
-from feedback.forms import FeedbackForm
-from feedback.models import Files, PersonalData
+from feedback.forms import FeedbackForm, FileForm
+from feedback.models import Author, Files
 
 
-class FeedbackFormView(FormView):
-    form_class = FeedbackForm
-    template_name = 'feedback/feedback.html'
-    success_url = reverse_lazy('feedback:feedback')
+def feedback(request):
+    content = FeedbackForm(request.POST or None)
+    files = FileForm(request.POST or None)
 
-    def form_valid(self, form):
-        text = form.cleaned_data['text']
-        mail = form.cleaned_data['mail']
+    if request.method == 'POST':
+        if content.is_valid():
+            text = content.cleaned_data['text']
+            mail = content.cleaned_data['mail']
 
-        personal_data = PersonalData.objects.create(
-            name=form.cleaned_data['name'],
-            mail=form.cleaned_data['mail'],
-        )
-        feedback = form.save(commit=False)
-        feedback.personal_data = personal_data
+            personal_data = Author.objects.create(
+                name=content.cleaned_data['name'],
+                mail=content.cleaned_data['mail'],
+            )
+            feedback = content.save(commit=False)
+            feedback.author = personal_data
 
-        send_mail(
-            'Feedback',
-            text,
-            settings.MAIL,
-            [mail],
-        )
+            send_mail(
+                'Feedback',
+                text,
+                settings.MAIL,
+                [mail],
+            )
 
-        feedback = form.save()
-        files = self.request.FILES.getlist('file_field')
-        for f in files:
-            Files.objects.create(feedback=feedback, file=f)
+            feedback = content.save()
+            uploded_files = request.FILES.getlist('file')
+            for f in uploded_files:
+                Files.objects.create(feedback=feedback, file=f)
 
-        messages.success(self.request, 'Ваше сообщение отправлено')
-        return super().form_valid(form)
+            messages.success(request, 'Ваше сообщение отправлено')
+            return redirect('feedback:feedback')
+
+    return render(
+        request,
+        'feedback/feedback.html',
+        {'content': content, 'files': files},
+    )
