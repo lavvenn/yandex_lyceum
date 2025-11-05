@@ -1,9 +1,10 @@
 __all__ = ()
 
+from django.core.files.uploadedfile import SimpleUploadedFile
 from django.test import TestCase
 from django.urls import reverse
 
-from feedback.models import Feedback
+from feedback.models import Feedback, Files
 
 
 class TestFeedbackForm(TestCase):
@@ -75,3 +76,21 @@ class TestFeedbackForm(TestCase):
 
         self.client.post(reverse('feedback:feedback'), data)
         self.assertEqual(Feedback.objects.count(), 1)
+
+    def test_files_creation_on_valid_form(self):
+        test_file = SimpleUploadedFile(
+            'file1.jpg',
+            b'file_content',
+            content_type='image/jpeg',
+        )
+        data = {
+            'name': 'Иван',
+            'mail': 'ivan@example.com',
+            'text': 'Тестовое сообщение',
+            'status': 'received',
+            'file_field': test_file,
+        }
+
+        self.client.post(reverse('feedback:feedback'), data)
+
+        self.assertEqual(Files.objects.count(), 1)

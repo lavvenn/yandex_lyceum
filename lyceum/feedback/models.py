@@ -4,6 +4,18 @@ from django.conf import settings
 from django.db import models
 
 
+class PersonalData(models.Model):
+    name = models.CharField('имя', max_length=255, blank=True)
+    mail = models.EmailField('почта', blank=False)
+
+    class Meta:
+        verbose_name = 'персональные данные'
+        verbose_name_plural = 'персональные данные'
+
+    def __str__(self):
+        return self.name[:15]
+
+
 class Feedback(models.Model):
 
     STATUS_CHOICES = [
@@ -12,7 +24,14 @@ class Feedback(models.Model):
         ('answered', 'ответ дан'),
     ]
 
-    name = models.CharField('имя', help_text='введите ваше имя', blank=True)
+    personal_data = models.ForeignKey(
+        PersonalData,
+        on_delete=models.CASCADE,
+        related_name='feedbacks',
+        verbose_name='персональные данные',
+        null=True,
+    )
+
     text = models.CharField(
         'текстовое поле',
         help_text='введите сообщение',
@@ -29,11 +48,12 @@ class Feedback(models.Model):
         verbose_name='создано',
     )
 
-    mail = models.EmailField('почта', help_text='введите вашу почту')
-
     class Meta:
         verbose_name = 'обратная связь'
         verbose_name_plural = 'обратная связь'
+
+    def __str__(self):
+        return f'Обратная связь: {self.personal_data.name[:15]}'
 
 
 class StatusLog(models.Model):
@@ -50,3 +70,23 @@ class StatusLog(models.Model):
     to = models.CharField(
         choices=Feedback.STATUS_CHOICES,
     )
+
+
+class Files(models.Model):
+
+    def get_upload_path(self, filename):
+        return f'uploads/{self.feedback_id}/{filename}'
+
+    feedback = models.ForeignKey(
+        Feedback,
+        related_name='images',
+        on_delete=models.CASCADE,
+    )
+    file = models.FileField(
+        upload_to=get_upload_path,
+        verbose_name='файлы',
+    )
+
+    class Meta:
+        verbose_name = 'файл'
+        verbose_name_plural = 'файлы'

@@ -7,7 +7,7 @@ from feedback.models import Feedback, StatusLog
 
 @admin.register(Feedback)
 class FeedbackAdmin(admin.ModelAdmin):
-    readonly_fields = ('name', 'created_on', 'text', 'mail')
+    readonly_fields = ('created_on', 'text', 'personal_data')
 
     def save_model(self, request, obj, form, change):
         if change:
@@ -16,7 +16,7 @@ class FeedbackAdmin(admin.ModelAdmin):
                 StatusLog.objects.create(
                     user=request.user,
                     from_status=old_obj.status,
-                    to_status=obj.status,
+                    to=obj.status,
                     feedback=obj,
                 )
 
