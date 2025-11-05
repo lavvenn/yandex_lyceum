@@ -11,21 +11,6 @@ class MultipleFileInput(forms.ClearableFileInput):
 
 class FeedbackForm(forms.ModelForm):
 
-    name = forms.CharField(
-        required=False,
-        label='Имя',
-        help_text='введите ваше имя',
-    )
-    mail = forms.EmailField(
-        required=True,
-        label='Почта',
-        help_text='введите вашу почту',
-        error_messages={
-            'required': 'Пожалуйста, введите email',
-            'invalid': 'Введите корректный email',
-        },
-    )
-
     class Meta:
         model = models.Feedback
 
@@ -44,10 +29,6 @@ class FeedbackForm(forms.ModelForm):
         error_messages = {
             models.Feedback.text.field.name: {
                 'required': 'Пожалуйста, введите сообщение',
-            },
-            'mail': {
-                'required': 'Пожалуйста, введите email',
-                'invalid': 'Введите корректный email',
             },
         }
 
@@ -68,6 +49,22 @@ class FileForm(forms.ModelForm):
             models.Files.file.field.name: MultipleFileInput(
                 attrs={'multiple': True},
             ),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.visible_fields():
+            field.field.widget.attrs.update({'class': 'form-control'})
+
+
+class AuthorForm(forms.ModelForm):
+    class Meta:
+        model = models.Author
+        fields = '__all__'
+
+        widgets = {
+            'name': forms.TextInput(),
+            'mail': forms.EmailInput(),
         }
 
     def __init__(self, *args, **kwargs):

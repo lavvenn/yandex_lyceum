@@ -5,23 +5,21 @@ from django.contrib import messages
 from django.core.mail import send_mail
 from django.shortcuts import redirect, render
 
-from feedback.forms import FeedbackForm, FileForm
-from feedback.models import Author, Files
+from feedback.forms import AuthorForm, FeedbackForm, FileForm
+from feedback.models import Files
 
 
 def feedback(request):
     content = FeedbackForm(request.POST or None)
     files = FileForm(request.POST or None)
+    author = AuthorForm(request.POST or None)
 
     if request.method == 'POST':
-        if content.is_valid():
+        if content.is_valid() and author.is_valid() and files.is_valid():
             text = content.cleaned_data['text']
-            mail = content.cleaned_data['mail']
+            mail = author.cleaned_data['mail']
 
-            personal_data = Author.objects.create(
-                name=content.cleaned_data['name'],
-                mail=content.cleaned_data['mail'],
-            )
+            personal_data = author.save()
             feedback = content.save(commit=False)
             feedback.author = personal_data
 
@@ -43,5 +41,5 @@ def feedback(request):
     return render(
         request,
         'feedback/feedback.html',
-        {'content': content, 'files': files},
+        {'content': content, 'files': files, 'author': author},
     )

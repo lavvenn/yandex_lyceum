@@ -5,8 +5,21 @@ from django.db import models
 
 
 class Author(models.Model):
-    name = models.CharField('имя', max_length=255, blank=True)
-    mail = models.EmailField('почта', blank=False)
+    name = models.CharField(
+        'имя',
+        max_length=255,
+        blank=True,
+        help_text='введите ваше имя',
+    )
+    mail = models.EmailField(
+        'почта',
+        blank=False,
+        help_text='введите вашу почту',
+        error_messages={
+            'required': 'Пожалуйста, введите email',
+            'invalid': 'Введите корректный email',
+        },
+    )
 
     class Meta:
         verbose_name = 'авторы'
