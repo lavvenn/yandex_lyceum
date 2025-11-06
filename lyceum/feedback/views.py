@@ -19,9 +19,9 @@ def feedback(request):
             text = content.cleaned_data['text']
             mail = author.cleaned_data['mail']
 
-            personal_data = author.save()
-            feedback = content.save(commit=False)
-            feedback.author = personal_data
+            feedback = content.save()
+            author = author.save(commit=False)
+            author.feedback = feedback
 
             send_mail(
                 'Feedback',
@@ -30,7 +30,7 @@ def feedback(request):
                 [mail],
             )
 
-            feedback = content.save()
+            author.save()
             uploded_files = request.FILES.getlist('file')
             for f in uploded_files:
                 Files.objects.create(feedback=feedback, file=f)

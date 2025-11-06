@@ -4,31 +4,6 @@ from django.conf import settings
 from django.db import models
 
 
-class Author(models.Model):
-    name = models.CharField(
-        'имя',
-        max_length=255,
-        blank=True,
-        help_text='введите ваше имя',
-    )
-    mail = models.EmailField(
-        'почта',
-        blank=False,
-        help_text='введите вашу почту',
-        error_messages={
-            'required': 'Пожалуйста, введите email',
-            'invalid': 'Введите корректный email',
-        },
-    )
-
-    class Meta:
-        verbose_name = 'авторы'
-        verbose_name_plural = 'автор'
-
-    def __str__(self):
-        return self.name[:15]
-
-
 class Feedback(models.Model):
 
     STATUS_CHOICES = [
@@ -36,14 +11,6 @@ class Feedback(models.Model):
         ('processing', 'в обработке'),
         ('answered', 'ответ дан'),
     ]
-
-    author = models.OneToOneField(
-        Author,
-        on_delete=models.CASCADE,
-        related_name='feedbacks',
-        verbose_name='автор',
-        null=True,
-    )
 
     text = models.CharField(
         'текстовое поле',
@@ -83,6 +50,39 @@ class StatusLog(models.Model):
     to = models.CharField(
         choices=Feedback.STATUS_CHOICES,
     )
+
+
+class Author(models.Model):
+    name = models.CharField(
+        'имя',
+        max_length=255,
+        blank=True,
+        help_text='введите ваше имя',
+    )
+    mail = models.EmailField(
+        'почта',
+        blank=False,
+        help_text='введите вашу почту',
+        error_messages={
+            'required': 'Пожалуйста, введите email',
+            'invalid': 'Введите корректный email',
+        },
+    )
+
+    feedback = models.OneToOneField(
+        Feedback,
+        on_delete=models.SET_NULL,
+        related_name='author',
+        verbose_name='обратная связь',
+        null=True,
+    )
+
+    class Meta:
+        verbose_name = 'автор'
+        verbose_name_plural = 'автор'
+
+    def __str__(self):
+        return self.name
 
 
 class Files(models.Model):

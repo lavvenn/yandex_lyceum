@@ -17,7 +17,6 @@ class FeedbackForm(forms.ModelForm):
         exclude = (
             models.Feedback.created_on.field.name,
             models.Feedback.status.field.name,
-            models.Feedback.author.field.name,
         )
 
         widgets = {
@@ -61,6 +60,8 @@ class AuthorForm(forms.ModelForm):
     class Meta:
         model = models.Author
         fields = '__all__'
+
+        exclude = (models.Author.feedback.field.name,)
 
         widgets = {
             'name': forms.TextInput(),
