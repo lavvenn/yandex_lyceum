@@ -1,12 +1,13 @@
 __all__ = ()
 
 from django.core.files.uploadedfile import SimpleUploadedFile
-from django.test import TestCase
+from django.test import override_settings, TestCase
 from django.urls import reverse
 
 from feedback.models import Feedback, Files
 
 
+@override_settings(MEDIA_ROOT='/tmp/test_media/')
 class TestFeedbackForm(TestCase):
 
     def test_form_in_context(self):
