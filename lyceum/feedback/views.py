@@ -19,21 +19,19 @@ def feedback(request):
         author = AuthorForm(request.POST or None)
 
         if content.is_valid() and author.is_valid() and files.is_valid():
-            text = content.cleaned_data['text']
-            mail = author.cleaned_data['mail']
 
-            feedback = content.save()
-            author = author.save(commit=False)
-            author.feedback = feedback
-
+            feedback = content.save(commit=False)
+            author_instance = author.save(commit=False)
+            author_instance.feedback = feedback
+            author_instance.save()
+            feedback.save()
             send_mail(
                 'Feedback',
-                text,
+                feedback.text,
                 settings.MAIL,
-                [mail],
+                [author_instance.mail],
             )
 
-            author.save()
             uploded_files = files.cleaned_data.get('files', [])
             for f in uploded_files:
                 Files.objects.create(feedback=feedback, file=f)
