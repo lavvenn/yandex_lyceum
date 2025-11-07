@@ -106,7 +106,7 @@ class TestFeedbackForm(TestCase):
             'mail': 'ivan@example.com',
             'text': 'Тестовое сообщение',
             'status': 'received',
-            'file': file_data,
+            'files': file_data,
         }
         self.client.post(
             reverse('feedback:feedback'),

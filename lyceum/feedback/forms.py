@@ -5,8 +5,21 @@ from django import forms
 from feedback import models
 
 
-class MultipleFileInput(forms.ClearableFileInput):
+class MultipleFileInput(forms.FileInput):
     allow_multiple_selected = True
+
+
+class MultipleFileField(forms.FileField):
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault('widget', MultipleFileInput())
+        super().__init__(*args, **kwargs)
+
+    def clean(self, data, initial=None):
+        single_file_clean = super().clean
+        if isinstance(data, (list, tuple)):
+            return [single_file_clean(d, initial) for d in data]
+
+        return [single_file_clean(data, initial)]
 
 
 class FeedbackForm(forms.ModelForm):
@@ -37,23 +50,16 @@ class FeedbackForm(forms.ModelForm):
             field.field.widget.attrs.update({'class': 'form-control'})
 
 
-class FileForm(forms.ModelForm):
+class FileForm(forms.Form):
+    files = MultipleFileField(
+        required=False,
+        widget=MultipleFileInput(attrs={'class': 'form-control'}),
+        label='Прикрепить файлы',
+        help_text='Можно выбрать несколько файлов',
+    )
 
     class Meta:
-        model = models.Files
-
-        exclude = (models.Files.feedback.field.name,)
-
-        widgets = {
-            models.Files.file.field.name: MultipleFileInput(
-                attrs={'multiple': True},
-            ),
-        }
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field in self.visible_fields():
-            field.field.widget.attrs.update({'class': 'form-control'})
+        exclude = ['feedback']
 
 
 class AuthorForm(forms.ModelForm):
