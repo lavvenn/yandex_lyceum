@@ -23,8 +23,8 @@ def feedback(request):
             feedback = content.save(commit=False)
             author_instance = author.save(commit=False)
             author_instance.feedback = feedback
-            author_instance.save()
             feedback.save()
+            author_instance.save()
             send_mail(
                 'Feedback',
                 feedback.text,
