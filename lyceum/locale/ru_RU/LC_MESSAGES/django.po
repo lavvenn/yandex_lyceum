@@ -101,14 +101,14 @@ msgstr "Обратная связь"
 msgid "admin panel"
 msgstr "Админка"
 
-#: .\templates\catalog\item_list categoryes.html:8
+#: .\templates\catalog\item_list_categories.html:8
 msgid "new"
 msgstr "новинки"
 
-#: .\templates\catalog\item_list categoryes.html:11
+#: .\templates\catalog\item_list_categories.html:11
 msgid "friday"
 msgstr "пятница"
 
-#: .\templates\catalog\item_list categoryes.html:14
+#: .\templates\catalog\item_list_categories.html:14
 msgid "unverified"
 msgstr "не проверено"

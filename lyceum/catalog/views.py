@@ -3,7 +3,6 @@ __all__ = ()
 from datetime import timedelta
 
 from django.db import models
-from django.http import HttpResponse
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
@@ -37,7 +36,7 @@ def unverified_items(request):
 
 
 def item_list(request):
-    template = 'catalog/item_list categoryes.html'
+    template = 'catalog/item_list_categories.html'
 
     items = (
         Item.objects.published()
@@ -83,7 +82,3 @@ def item_detail(request, pk):
     context = {'item': item, 'images': images}
 
     return render(request, template, context)
-
-
-def item_re(request, number):
-    return HttpResponse(f'<body>{int(number)}</body>')

@@ -101,15 +101,15 @@ msgstr "Feedback"
 msgid "admin panel"
 msgstr "Admin panel"
 
-#: .\templates\catalog\item_list categoryes.html:8
+#: .\templates\catalog\item_list_categories.html:8
 msgid "new"
 msgstr "new"
 
-#: .\templates\catalog\item_list categoryes.html:11
+#: .\templates\catalog\item_list_categories.html:11
 msgid "friday"
 msgstr "friday"
 
-#: .\templates\catalog\item_list categoryes.html:14
+#: .\templates\catalog\item_list_categories.html:14
 msgid "unverified"
 msgstr "unverified"
 

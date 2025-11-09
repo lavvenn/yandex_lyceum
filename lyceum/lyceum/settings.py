@@ -2,7 +2,6 @@ __all__ = ()
 
 import os
 from pathlib import Path
-import sys
 
 from django.utils.translation import gettext_lazy as _
 from dotenv import load_dotenv
@@ -155,5 +154,3 @@ CKEDITOR_5_CONFIGS = MY_CONFIG_CKEDITOR
 CKEDITOR_5_CUSTOM_CSS = 'css/ckeditor5/admin_dark_mode_fix.css'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
-
-TESTING = 'test' in sys.argv or 'PYTEST_VERSION' in os.environ
