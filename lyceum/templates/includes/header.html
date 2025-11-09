@@ -8,20 +8,20 @@
   </a>
   <ul class="nav nav-pills">
     <li class="nav-item">
-      <a href="{% url 'homepage:home' %}" class="nav-link {% if view_name == 'homepage:home' %}active{% endif %}"aria-current="page">{% trans "На главную" %}</a>
+      <a href="{% url 'homepage:home' %}" class="nav-link {% if view_name == 'homepage:home' %}active{% endif %}"aria-current="page">{% trans "Main" %}</a>
     </li>
     <li class="nav-item">
-      <a href="{% url 'catalog:item_list' %}" class="nav-link {% if view_name == 'catalog:item_list' %}active{% endif %}">{% trans "Список товаров" %}</a>
+      <a href="{% url 'catalog:item_list' %}" class="nav-link {% if view_name == 'catalog:item_list' %}active{% endif %}">{% trans "Catalog" %}</a>
     </li>
     <li class="nav-item">
-      <a href="{% url 'about:about' %}" class="nav-link {% if view_name == 'about:about' %}active{% endif %}">{%trans "О проекте" %}</a>
+      <a href="{% url 'about:about' %}" class="nav-link {% if view_name == 'about:about' %}active{% endif %}">{%trans "about us" %}</a>
     </li>
     <li class="nav-item">
-      <a href="{% url 'feedback:feedback' %}" class="nav-link {% if view_name == 'feedback:feedback' %}active{% endif %}">Обратная связь</a>
+      <a href="{% url 'feedback:feedback' %}" class="nav-link {% if view_name == 'feedback:feedback' %}active{% endif %}">{%trans "feedback" %}</a>
     </li>
       {% if request.user.is_authenticated and request.user.is_staff %}
     <li class="nav-item">
-      <a class="nav-link" href="{% url 'admin:index' %}">Админка</a>
+      <a class="nav-link" href="{% url 'admin:index' %}">{%trans "admin panel" %}</a>
     </li>
       {% endif %}
   </ul>

@@ -148,6 +148,9 @@ STATICFILES_DIRS = [
 MEDIA_URL = 'media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
+if DEBUG:
+    MEDIA_ROOT = 'dev_media/'
+
 CKEDITOR_5_CONFIGS = MY_CONFIG_CKEDITOR
 CKEDITOR_5_CUSTOM_CSS = 'css/ckeditor5/admin_dark_mode_fix.css'
 

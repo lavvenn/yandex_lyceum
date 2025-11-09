@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-10-24 19:09+0300\n"
+"POT-Creation-Date: 2025-11-09 16:09+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,30 +17,98 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: .\lyceum\settings.py:118
+#: .\lyceum\settings.py:129
 msgid "Русский"
 msgstr "Русский"
 
-#: .\lyceum\settings.py:119
+#: .\lyceum\settings.py:130
 msgid "English"
 msgstr "Английский"
 
 #: .\templates\about\about.html:9
-msgid "О нашем магазине"
-msgstr "О нашем магазине"
+msgid "about_us"
+msgstr "О нас"
+
+#: .\templates\about\about.html:11
+msgid "about_us_wellcome"
+msgstr "Добро пожаловать в наш интернет-магазин! Мы рады предложить вам широкий ассортимент качественных товаров по доступным ценам."
+
+#: .\templates\about\about.html:14
+msgid "about_us_our_company"
+msgstr "Наша команда профессионалов работает, чтобы обеспечить высокий уровень сервиса и помочь каждому клиенту сделать правильный выбор. Мы постоянно обновляем наш каталог, добавляя новинки и лучшие предложения."
+
+#: .\templates\about\about.html:16
+msgid "about_us_advantages"
+msgstr "Наши преимущества"
+
+#: .\templates\about\about.html:18
+msgid "about_us_assortment"
+msgstr "Большой ассортимент товаров на любой вкус"
+
+#: .\templates\about\about.html:19
+msgid "about_us_delivery"
+msgstr "Быстрая доставка и удобные способы оплаты"
+
+#: .\templates\about\about.html:20
+msgid "about_us_support"
+msgstr "Поддержка клиентов 24/7"
+
+#: .\templates\about\about.html:21
+msgid "about_us_guarantee"
+msgstr "Гарантия качества и возврат товара"
+
+#: .\templates\about\about.html:23
+msgid "about_us_contact_information_header"
+msgstr "Контактная информация"
+
+#: .\templates\about\about.html:24
+msgid "about_us_contact_information"
+msgstr "Вы можете связаться с нами по телефону, электронной почте или через форму обратной связи на сайте."
+
+#: .\templates\homepage\home.html:6
+msgid "main_page_wellcome"
+msgstr "Добро пожаловать в наш магазин!"
 
 #: .\templates\homepage\home.html:7
-msgid "Главная страница"
+msgid "main_page"
 msgstr "Главная страница"
 
+#: .\templates\homepage\home.html:8
+msgid "main_page_about_us"
+msgstr "У нас вы найдете лучшие товары по доступным ценам. Мы предлагаем качественный ассортимент и отличный сервис для каждого клиента."
+
+#: .\templates\homepage\home.html:9
+msgid "main_page_choose_item"
+msgstr "Выберите один из наших товаров ниже:"
+
 #: .\templates\includes\header.html:11
-msgid "На главную"
-msgstr "На главную"
+msgid "Main"
+msgstr "Главная"
 
 #: .\templates\includes\header.html:14
-msgid "Список товаров"
+msgid "Catalog"
 msgstr "Список товаров"
 
 #: .\templates\includes\header.html:17
-msgid "О проекте"
+msgid "about us"
 msgstr "О проекте"
+
+#: .\templates\includes\header.html:20
+msgid "feedback"
+msgstr "Обратная связь"
+
+#: .\templates\includes\header.html:24
+msgid "admin panel"
+msgstr "Админка"
+
+#: .\templates\catalog\item_list categoryes.html:8
+msgid "new"
+msgstr "новинки"
+
+#: .\templates\catalog\item_list categoryes.html:11
+msgid "friday"
+msgstr "пятница"
+
+#: .\templates\catalog\item_list categoryes.html:14
+msgid "unverified"
+msgstr "не проверено"

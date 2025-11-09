@@ -5,13 +5,13 @@
 <div class="container">
   <ul class="list-group list-group-horizontal list-unstyled">
     <li>
-      <a href="{% url 'catalog:new_items' %}"class="btn btn-secondary me-3" aria-current="page">Новинки</a>
+      <a href="{% url 'catalog:new_items' %}"class="btn btn-secondary me-3" aria-current="page">{%trans "new" %}</a>
     </li>
     <li>
-      <a href="{% url 'catalog:friday_items' %}"class="btn btn-secondary me-3" aria-current="page">Пятница</a>
+      <a href="{% url 'catalog:friday_items' %}"class="btn btn-secondary me-3" aria-current="page">{%trans "friday" %}</a>
     </li>
     <li>
-      <a href="{% url 'catalog:unverified_items' %}"class="btn btn-secondary me-3" aria-current="page">Непроверенное</a>
+      <a href="{% url 'catalog:unverified_items' %}"class="btn btn-secondary me-3" aria-current="page">{%trans "unverified" %}</a>
     </li>
   </ul>
   {% for item in items %}

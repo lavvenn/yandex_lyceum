@@ -3,12 +3,10 @@
 
 {% block content %}
 <div>
-  <h1 class="mb-4">Добро пожаловать в наш магазин!</h1>
-  <h1 class="mb-4">{% trans "Главная страница" %}</h1>
-  <p class="lead mb-4" id="About us">У нас вы найдете лучшие товары по доступным ценам. Мы предлагаем качественный
-    ассортимент и отличный сервис для каждого клиента.</p>
-  <p class="lead mb-4">для улучшения качества обслуживания можете заполнить <a href="{%url "feedback:feedback"%}">форму обратной связи</a></p>
-  <p class="lead" id='choose item'>Выберите один из наших товаров ниже:</p>
+  <h1 class="mb-4">{% trans "main_page_wellcome" %}</h1>
+  <h1 class="mb-4">{% trans "main_page" %}</h1>
+  <p class="lead mb-4" id="About us">{% trans "main_page_about_us" %}</p>
+  <p class="lead" id='choose item'>{% trans "main_page_choose_item" %}</p>
   
   <div class="row">
     {% for item in items %}
