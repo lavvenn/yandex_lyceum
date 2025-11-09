@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     'download.apps.DownloadConfig',
     'feedback.apps.FeedbackConfig',
     'homepage.apps.HomepageConfig',
+    'users.apps.UsersConfig',
     # other
     'django_cleanup.apps.CleanupConfig',
 ]
