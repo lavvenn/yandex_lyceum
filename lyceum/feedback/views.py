@@ -22,8 +22,8 @@ def feedback(request):
             and author_form.is_valid()
             and file_form.is_valid()
         ):
-            feedback_instance = feedback_form.save(commit=False)
             author_instance = author_form.save(commit=False)
+            feedback_instance = feedback_form.save(commit=False)
             author_instance.feedback = feedback_instance
             feedback_instance.save()
             author_instance.save()
