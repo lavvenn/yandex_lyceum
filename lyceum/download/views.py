@@ -13,6 +13,7 @@ def download_media(request, path):
 
     if not str(file_path).startswith(str(settings.MEDIA_ROOT.resolve())):
         raise Http404('Доступ к файлу запрещён')
+
     if not file_path.exists():
         raise Http404('Файл не найден')
 
