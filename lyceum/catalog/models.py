@@ -1,6 +1,7 @@
 __all__ = ()
 
 
+from django.contrib import admin
 from django.core.validators import (
     MaxValueValidator,
     MinValueValidator,
@@ -126,6 +127,7 @@ class Item(BaseModel):
 
         return None
 
+    @admin.display(description='превью')
     def image_tmb(self):
         if self.main_image:
             thumb = self.get_image_300x300()
@@ -135,9 +137,6 @@ class Item(BaseModel):
                 )
 
         return 'нет изображения'
-
-    image_tmb.short_description = 'превью'
-    image_tmb.allow_tags = True
 
     def save(self, *args, **kwargs):
         if not self.pk:  # если новый объект
