@@ -31,13 +31,13 @@ class Tag(NormalizedNameMixin, BaseModel):
         editable=False,
     )
 
-    def save(self, *args, **kwargs):
-        self.clean()
-        super().save(*args, **kwargs)
-
     class Meta:
         verbose_name = 'тег'
         verbose_name_plural = 'теги'
+
+    def save(self, *args, **kwargs):
+        self.clean()
+        super().save(*args, **kwargs)
 
 
 class Category(NormalizedNameMixin, BaseModel):
@@ -60,13 +60,13 @@ class Category(NormalizedNameMixin, BaseModel):
         editable=False,
     )
 
-    def save(self, *args, **kwargs):
-        self.clean()
-        super().save(*args, **kwargs)
-
     class Meta:
         verbose_name = 'категория'
         verbose_name_plural = 'категории'
+
+    def save(self, *args, **kwargs):
+        self.clean()
+        super().save(*args, **kwargs)
 
 
 class Item(BaseModel):
@@ -116,6 +116,10 @@ class Item(BaseModel):
         editable=False,
     )
 
+    class Meta:
+        verbose_name = 'товар'
+        verbose_name_plural = 'товары'
+
     def get_image_300x300(self):
         if self.main_image:
             return get_thumbnail(
@@ -137,10 +141,6 @@ class Item(BaseModel):
 
         return 'нет изображения'
 
-    class Meta:
-        verbose_name = 'товар'
-        verbose_name_plural = 'товары'
-
 
 class MainImage(models.Model):
     item = models.ForeignKey(
@@ -155,18 +155,18 @@ class MainImage(models.Model):
         verbose_name='главное Изображение',
     )
 
-    def save(self, *args, **kwargs):
-        super().save(*args, **kwargs)
-        if self.item and self.item.main_image != self:
-            self.item.main_image = self
-            self.item.save(update_fields=['main_image'])
-
     class Meta:
         verbose_name = 'главное изображение'
         verbose_name_plural = 'главные изображения'
 
     def __str__(self):
         return f"Image for {self.item.name if self.item else 'None'}"
+
+    def save(self, *args, **kwargs):
+        super().save(*args, **kwargs)
+        if self.item and self.item.main_image != self:
+            self.item.main_image = self
+            self.item.save(update_fields=['main_image'])
 
 
 class Images(models.Model):
