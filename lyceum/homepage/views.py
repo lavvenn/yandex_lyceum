@@ -25,7 +25,7 @@ def coffee(request):
 
 def echo_form(request):
     if request.method == 'GET':
-        form = EchoForm(request.POST or None)
+        form = EchoForm()
 
         context = {
             'form': form,
