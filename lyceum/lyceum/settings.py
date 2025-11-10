@@ -158,3 +158,8 @@ CKEDITOR_5_CUSTOM_CSS = 'css/ckeditor5/admin_dark_mode_fix.css'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 TESTING = 'test' in sys.argv or 'PYTEST_VERSION' in os.environ
+
+
+LOGIN_URL = 'auth/login'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = 'auth/logout'
