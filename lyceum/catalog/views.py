@@ -1,34 +1,37 @@
 __all__ = ()
 
+from datetime import timedelta
+
+from django.db import models
 from django.shortcuts import get_object_or_404, render
+from django.utils import timezone
 
 from catalog.models import Category, Images, Item
 
+NUMBER_OF_FRIDAY_ITEMS = 5
+
 
 def new_items(request):
-
-    context = {'items': Item.objects.new_five_items(), 'title': 'Новинки'}
-
+    one_week_ago = timezone.now() - timedelta(days=7)
+    items = Item.objects.filter(created_at__gte=one_week_ago).order_by('?')[:5]
+    context = {'items': items, 'title': 'Новинки'}
     return render(request, 'catalog/item_list.html', context)
 
 
 def friday_items(request):
-
-    context = {
-        'items': Item.objects.friday_updated_items(),
-        'title': 'Пятница',
-    }
-
+    items = Item.objects.filter(updated_at__week_day=6).order_by(
+        '-updated_at',
+    )[:NUMBER_OF_FRIDAY_ITEMS]
+    context = {'items': items, 'title': 'Пятница'}
     return render(request, 'catalog/item_list.html', context)
 
 
 def unverified_items(request):
-
-    context = {
-        'items': Item.objects.unverified_items(),
-        'title': 'Непроверенное',
-    }
-
+    items = Item.objects.annotate(
+        created_sec=models.functions.TruncSecond('created_at'),
+        updated_sec=models.functions.TruncSecond('updated_at'),
+    ).filter(created_sec=models.F('updated_sec'))
+    context = {'items': items, 'title': 'Непроверенное'}
     return render(request, 'catalog/item_list.html', context)
 
 
