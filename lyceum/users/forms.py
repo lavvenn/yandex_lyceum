@@ -14,14 +14,9 @@ from users.models import Profile
 
 class SingUpForm(UserCreationForm):
 
-    class Meta:
+    class Meta(UserCreationForm.Meta):
         model = User
-        fields = (
-            'username',
-            'email',
-            'first_name',
-            'last_name',
-        )
+        fields = UserCreationForm.Meta.fields
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -39,7 +34,7 @@ class SingUpForm(UserCreationForm):
 class UserForm(UserChangeForm):
     password = None
 
-    class Meta:
+    class Meta(UserChangeForm.Meta):
         model = User
         fields = ['email', 'first_name']
         exclude = ['password']
@@ -78,7 +73,7 @@ class ProfileForm(forms.ModelForm):
 class LoginForm(AuthenticationForm):
     class Meta:
         model = User
-        fields = ['username', 'password']
+        fields = fields = ['username', 'password']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
