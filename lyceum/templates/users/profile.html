@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Мой профиль</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ user_form.as_p }}
+    {{ profile_form.as_p }}
+
+    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+</form>
+
+<hr>
+<a href="{% url 'homepage:coffee' %}" class="btn btn-success">Выпить кофе</a>
+{% endblock %}

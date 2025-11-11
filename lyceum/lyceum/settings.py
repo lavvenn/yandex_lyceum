@@ -163,3 +163,13 @@ TESTING = 'test' in sys.argv or 'PYTEST_VERSION' in os.environ
 LOGIN_URL = 'auth/login'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = 'auth/logout'
+
+if DEBUG:
+    DEFAULT_USER_IS_ACTIVE = True
+else:
+    DEFAULT_USER_IS_ACTIVE = is_true(
+        os.getenv(
+            'DJANGO_DEFAULT_USER_IS_ACTIVE',
+            'false',
+        ),
+    )

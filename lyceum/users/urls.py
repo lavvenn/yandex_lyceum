@@ -2,6 +2,8 @@ from django.conf import settings
 from django.contrib.auth import views
 from django.urls import path
 
+import users.views
+
 app_names = 'users'
 
 urlpatterns = [
@@ -59,4 +61,21 @@ urlpatterns = [
         ),
         name='password_reset_complete',
     ),
+    path(
+        'singup/',
+        users.views.register,
+        name='registration',
+    ),
+    path(
+        'activate/<str:username>/',
+        users.views.activate_user,
+        name='activate_user',
+    ),
+    path(
+        'users_list/',
+        users.views.users_list,
+        name='lists_users',
+    ),
+    path('users/<int:pk>/', users.views.user_detail, name='user-detail'),
+    path('profile/', users.views.profile, name='user-profile'),
 ]
