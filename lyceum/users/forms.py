@@ -1,6 +1,7 @@
 __all__ = ()
 
 from django import forms
+from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
 from django.contrib.auth.models import User
 
 from users.models import Profile
@@ -52,9 +53,26 @@ class ProfileForm(forms.ModelForm):
         fields = ['birthday', 'image']
 
         widgets = {
-            'birthday': forms.DateInput(attrs={'type': 'date'}),
+            'birthday': forms.DateInput(
+                format='%Y-%m-%d',
+                attrs={'type': 'date'},
+            ),
         }
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.visible_fields():
+            field.field.widget.attrs.update({'class': 'form-control'})
+
+
+class LoginForm(AuthenticationForm):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for field in self.visible_fields():
+            field.field.widget.attrs.update({'class': 'form-control'})
+
+
+class ChangePasswordForm(PasswordChangeForm):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.visible_fields():

@@ -20,7 +20,11 @@ def register(request):
             user.set_password(form.cleaned_data['password'])
             user.is_active = settings.DEFAULT_USER_IS_ACTIVE
             user.save()
-            return redirect('homepage:home')
+            messages.success(
+                request,
+                'Профиль успешно создан, можете войти в него.',
+            )
+            return redirect('users:login')
 
     else:
         form = SingUpForm()
@@ -47,7 +51,7 @@ def activate_user(request, username):
 
 
 def users_list(request):
-    users = User.objects.filter(is_active=True).select_related('user_profile')
+    users = User.objects.filter(is_active=True).select_related('profile')
     return render(request, 'users/user_list.html', {'users': users})
 
 
@@ -70,8 +74,7 @@ def profile(request):
             user_form.save()
             profile_form.save()
             messages.success(request, 'Профиль успешно обновлен.')
-            return redirect('homepage:home')
-
+            return redirect('users:profile')
     else:
         user_form = UserForm(instance=request.user)
         profile_form = ProfileForm(instance=request.user.profile)

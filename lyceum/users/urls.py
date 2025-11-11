@@ -2,14 +2,18 @@ from django.conf import settings
 from django.contrib.auth import views
 from django.urls import path
 
+import users.forms
 import users.views
 
-app_names = 'users'
+app_name = 'users'
 
 urlpatterns = [
     path(
         'login/',
-        views.LoginView.as_view(template_name='users/login.html'),
+        views.LoginView.as_view(
+            template_name='users/login.html',
+            form_class=users.forms.LoginForm,
+        ),
         name='login',
     ),
     path(
@@ -21,6 +25,7 @@ urlpatterns = [
         'password_change/',
         views.PasswordChangeView.as_view(
             template_name='users/change_password.html',
+            form_class=users.forms.ChangePasswordForm,
         ),
         name='change_password',
     ),
@@ -62,9 +67,9 @@ urlpatterns = [
         name='password_reset_complete',
     ),
     path(
-        'singup/',
+        'signup/',
         users.views.register,
-        name='registration',
+        name='signup',
     ),
     path(
         'activate/<str:username>/',
@@ -76,6 +81,6 @@ urlpatterns = [
         users.views.users_list,
         name='lists_users',
     ),
-    path('users/<int:pk>/', users.views.user_detail, name='user-detail'),
-    path('profile/', users.views.profile, name='user-profile'),
+    path('user/<int:pk>/', users.views.user_detail, name='user-detail'),
+    path('profile/', users.views.profile, name='profile'),
 ]

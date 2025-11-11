@@ -160,12 +160,12 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 TESTING = 'test' in sys.argv or 'PYTEST_VERSION' in os.environ
 
 
-LOGIN_URL = 'auth/login'
-LOGIN_REDIRECT_URL = '/'
-LOGOUT_REDIRECT_URL = 'auth/logout'
+LOGIN_URL = 'users:login'
+LOGIN_REDIRECT_URL = 'users:profile'
+LOGOUT_REDIRECT_URL = ''
 
 if DEBUG:
-    DEFAULT_USER_IS_ACTIVE = True
+    DEFAULT_USER_IS_ACTIVE = False
 else:
     DEFAULT_USER_IS_ACTIVE = is_true(
         os.getenv(

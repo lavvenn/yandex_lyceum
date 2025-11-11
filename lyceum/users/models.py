@@ -17,8 +17,21 @@ class Profile(models.Model):
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,
-        related_name='user_profile',
+        related_name='profile',
     )
-    birthday = models.DateField(blank=True, null=True)
-    image = models.ImageField(upload_to=image_path, blank=True)
-    coffee_count = models.IntegerField(default=0, null=False, blank=False)
+    birthday = models.DateField(
+        blank=True,
+        null=True,
+        verbose_name='дата рождения',
+    )
+    image = models.ImageField(
+        upload_to=image_path,
+        blank=True,
+        verbose_name='фото профиля',
+    )
+    coffee_count = models.IntegerField(
+        default=0,
+        null=False,
+        blank=False,
+        verbose_name='кофейный счётчик',
+    )
