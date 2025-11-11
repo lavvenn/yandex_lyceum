@@ -130,6 +130,8 @@ class Item(BaseModel):
 
         return None
 
+    get_image_300x300.short_description = 'получить фото 300х300'
+
     @admin.display(description='превью')
     def image_tmb(self):
         if self.main_image:
@@ -140,6 +142,8 @@ class Item(BaseModel):
                 )
 
         return 'нет изображения'
+
+    image_tmb.short_description = 'превью'
 
 
 class MainImage(models.Model):

@@ -11,10 +11,7 @@ class ItemManager(models.Manager):
             is_published=True,
             category__is_published=True,
         )
-        return base_qs.select_related(
-            Item.category.field.name,
-            Item.main_image.field.name,
-        )
+        return base_qs
 
     def on_main(self):
         from catalog.models import Category, Item, Tag

@@ -90,6 +90,8 @@ class Files(models.Model):
     def get_upload_path(self, filename):
         return f'uploads/{self.feedback_id}/{filename}'
 
+    get_upload_path.short_description = 'путь к файлам'
+
     feedback = models.ForeignKey(
         Feedback,
         related_name='images',

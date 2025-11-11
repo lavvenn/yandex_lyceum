@@ -38,7 +38,10 @@ def unverified_items(request):
 def item_list(request):
     template = 'catalog/item_list_categories.html'
 
-    qs = Item.objects.published()
+    qs = Item.objects.published().select_related(
+        Item.category.field.name,
+        Item.main_image.field.name,
+    )
 
     prefetch = models.Prefetch(
         Item.tags.field.name,
