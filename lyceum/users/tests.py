@@ -10,7 +10,7 @@ from users.models import User
 class TestUserRegister(TestCase):
     def test_user_creation(self):
         form_data = {
-            'username': 'testse',
+            'username': 'testse1',
             'password1': '12345678Aa',
             'password2': '12345678Aa',
         }
@@ -23,7 +23,7 @@ class TestUserRegister(TestCase):
     @override_settings(DEFAULT_USER_IS_ACTIVE=False)
     def test_activation(self):
         form_data = {
-            'username': 'testse',
+            'username': 'testse2',
             'password1': '12345678Aa',
             'password2': '12345678Aa',
         }
@@ -44,7 +44,7 @@ class TestUserRegister(TestCase):
     @freeze_time('2025-01-01 12:00:00')
     def test_after12_activation(self):
         form_data = {
-            'username': 'testse',
+            'username': 'testse3',
             'password1': '12345678Aa',
             'password2': '12345678Aa',
         }
