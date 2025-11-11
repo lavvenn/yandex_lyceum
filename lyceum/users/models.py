@@ -16,6 +16,8 @@ class Profile(models.Model):
     def image_path(self, filename):
         return f'uploads/{self.user.id}/{filename}'
 
+    image_path.short_description = 'путь к фото'
+
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,

@@ -65,7 +65,7 @@ class ProfileForm(forms.ModelForm):
                 attrs={'type': 'date'},
             ),
             Profile.coffee_count.field.name: forms.NumberInput(
-                attrs={'readonly': True},
+                attrs={'readonly': True, 'disabled': 'disabled'},
             ),
         }
 
@@ -76,6 +76,10 @@ class ProfileForm(forms.ModelForm):
 
 
 class LoginForm(AuthenticationForm):
+    class Meta:
+        model = User
+        fields = ['username', 'password']
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.visible_fields():
@@ -83,6 +87,10 @@ class LoginForm(AuthenticationForm):
 
 
 class ChangePasswordForm(PasswordChangeForm):
+    class Meta:
+        model = User
+        fields = ['old_password', 'new_password1', 'new_password2']
+
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
         for field in self.visible_fields():
