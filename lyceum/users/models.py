@@ -39,5 +39,9 @@ class Profile(models.Model):
         validators=[MinValueValidator(0)],
     )
 
+    class Meta:
+        verbose_name = 'профили'
+        verbose_name_plural = 'профиль'
+
     def __str__(self):
         return f'прфиль: {self.user}'
