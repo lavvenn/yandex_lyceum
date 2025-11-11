@@ -53,7 +53,7 @@ def feedback(request):
         request,
         template,
         {
-            'content': feedback_form,
+            'form': feedback_form,
             'author': author_form,
             'files': file_form,
         },

@@ -13,11 +13,11 @@ class TestFeedbackForm(TestCase):
     def test_form_in_context(self):
         response = self.client.get(reverse('feedback:feedback'))
 
-        self.assertIn('content', response.context)
+        self.assertIn('form', response.context)
 
     def test_form_labels(self):
         content_form = self.client.get(reverse('feedback:feedback')).context[
-            'content'
+            'form'
         ]
         author_form = self.client.get(reverse('feedback:feedback')).context[
             'author'
@@ -29,7 +29,7 @@ class TestFeedbackForm(TestCase):
 
     def test_form_help_texts(self):
         content_form = self.client.get(reverse('feedback:feedback')).context[
-            'content'
+            'form'
         ]
         author_form = self.client.get(reverse('feedback:feedback')).context[
             'author'
@@ -78,7 +78,7 @@ class TestFeedbackForm(TestCase):
             },
         )
         self.assertFormError(
-            response.context['content'],
+            response.context['form'],
             'text',
             'Пожалуйста, введите сообщение',
         )

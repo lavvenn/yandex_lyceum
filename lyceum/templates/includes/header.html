@@ -19,22 +19,6 @@
     <li class="nav-item">
       <a href="{% url 'feedback:feedback' %}" class="nav-link {% if view_name == 'feedback:feedback' %}active{% endif %}">{% trans "feedback" %}</a>
     </li>
-      {% if request.user.is_authenticated and request.user.is_staff %}
-    <li class="nav-item">
-      <a class="nav-link" href="{% url 'admin:index' %}">{%trans "admin" %}</a>
-    </li>
-      {% endif %}
-<li class="nav-item dropdown">
-      <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-        {% get_current_language as LANGUAGE_CODE %}
-        {{ LANGUAGE_CODE |slice:":2" }}
-      </a>
-      <ul class="dropdown-menu" aria-labelledby="languageDropdown">
-        <li><a class="dropdown-item" href="/">Русский</a></li>
-        <li><a class="dropdown-item" href="/en">English</a></li>
-      </ul>
-    </li>
-
     {% if request.user.is_authenticated %}
       <li class="nav-item">
         <a href="{% url 'users:profile' %}" class="nav-link">{% trans "Профиль" %}</a>
@@ -52,6 +36,16 @@
         <a class="nav-link" href="{% url 'admin:index' %}">{% trans "admin panel" %}</a>
       </li>
     {% endif %}
+    <li class="nav-item dropdown">
+      <a class="nav-link dropdown-toggle" href="#" id="languageDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        {% get_current_language as LANGUAGE_CODE %}
+        {{ LANGUAGE_CODE |slice:":2" }}
+      </a>
+      <ul class="dropdown-menu" aria-labelledby="languageDropdown">
+        <li><a class="dropdown-item" href="/">Русский</a></li>
+        <li><a class="dropdown-item" href="/en">English</a></li>
+      </ul>
+    </li>
   </ul>
 </header>
 {% endwith %}

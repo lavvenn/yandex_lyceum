@@ -8,6 +8,8 @@ from users.models import Profile
 class ProfileInline(admin.StackedInline):
     model = Profile
 
+    readonly_fields = (Profile.coffee_count.field.name,)
+
     can_delete = False
 
 
