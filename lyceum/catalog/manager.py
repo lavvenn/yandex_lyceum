@@ -5,13 +5,10 @@ from django.db import models
 
 class ItemManager(models.Manager):
     def published(self):
-        from catalog.models import Item
-
-        base_qs = self.get_queryset().filter(
+        return self.get_queryset().filter(
             is_published=True,
             category__is_published=True,
         )
-        return base_qs
 
     def on_main(self):
         from catalog.models import Category, Item, Tag
