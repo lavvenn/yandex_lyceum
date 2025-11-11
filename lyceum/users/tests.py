@@ -11,8 +11,8 @@ class TestUserRegister(TestCase):
     def test_user_creation(self):
         form_data = {
             'username': 'testse',
-            'password': '12344',
-            'password2': '12344',
+            'password1': '12345678Aa',
+            'password2': '12345678Aa',
         }
         self.client.post(
             reverse('users:signup'),
@@ -24,8 +24,8 @@ class TestUserRegister(TestCase):
     def test_activation(self):
         form_data = {
             'username': 'testse',
-            'password': '12344',
-            'password2': '12344',
+            'password1': '12345678Aa',
+            'password2': '12345678Aa',
         }
         self.client.post(
             reverse('users:signup'),
@@ -45,8 +45,8 @@ class TestUserRegister(TestCase):
     def test_after12_activation(self):
         form_data = {
             'username': 'testse',
-            'password': '12344',
-            'password2': '12344',
+            'password1': '12345678Aa',
+            'password2': '12345678Aa',
         }
         self.client.post(
             reverse('users:signup'),

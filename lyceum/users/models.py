@@ -35,3 +35,6 @@ class Profile(models.Model):
         blank=False,
         verbose_name='кофейный счётчик',
     )
+
+    def __str__(self):
+        return f'прфиль: {self.user}'
