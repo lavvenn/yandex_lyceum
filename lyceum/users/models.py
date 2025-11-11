@@ -33,12 +33,11 @@ class Profile(models.Model):
         blank=True,
         verbose_name='фото профиля',
     )
-    coffee_count = models.IntegerField(
+    coffee_count = models.PositiveIntegerField(
         default=0,
         null=False,
         blank=False,
         verbose_name='кофейный счётчик',
-        validators=[MinValueValidator(0)],
     )
 
     class Meta:
