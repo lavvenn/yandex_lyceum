@@ -6,7 +6,7 @@ from django.db import models
 from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
 
-from catalog.models import Category, Images, Item
+from catalog.models import Category, Images, Item, Tag
 
 NUMBER_OF_FRIDAY_ITEMS = 5
 
@@ -38,17 +38,33 @@ def unverified_items(request):
 def item_list(request):
     template = 'catalog/item_list_categories.html'
 
+    qs = Item.objects.published()
+
+    prefetch = models.Prefetch(
+        Item.tags.field.name,
+        queryset=Tag.objects.filter(is_published=True).only(
+            Tag.name.field.name,
+        ),
+    )
+
+    only_fields = [
+        Item.name.field.name,
+        f'{Item.category.field.name}__{Category.name.field.name}',
+        Item.text.field.name,
+        Item.main_image.field.name,
+        f'{Item.tags.field.name}__{Tag.name.field.name}',
+    ]
+
     items = (
-        Item.objects.published()
-        .select_related(Item.category.field.name)
+        qs.prefetch_related(prefetch)
+        .only(*only_fields)
         .order_by(
             f'{Item.category.field.name}__{Category.name.field.name}',
             Item.name.field.name,
         )
     )
 
-    context = {'items': items}
-    return render(request, template, context)
+    return render(request, template, {'items': items})
 
 
 def item_detail(request, pk):
