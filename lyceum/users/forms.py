@@ -1,23 +1,23 @@
 __all__ = ()
 
 from django import forms
-from django.contrib.auth.forms import AuthenticationForm, PasswordChangeForm
+from django.contrib.auth.forms import (
+    AuthenticationForm,
+    PasswordChangeForm,
+    UserChangeForm,
+    UserCreationForm,
+)
 from django.contrib.auth.models import User
 
 from users.models import Profile
 
 
-class SingUpForm(forms.ModelForm):
-    password2 = forms.CharField(
-        label='Пароль',
-    )
+class SingUpForm(UserCreationForm):
 
     class Meta:
         model = User
         fields = (
             'username',
-            'password',
-            'password2',
             'email',
             'first_name',
             'last_name',
@@ -30,16 +30,19 @@ class SingUpForm(forms.ModelForm):
 
     def clean_password2(self):
         cleaned_data = self.cleaned_data
-        if cleaned_data['password'] != cleaned_data['password2']:
+        if cleaned_data['password1'] != cleaned_data['password2']:
             raise forms.ValidationError('Пароли не совпадают')
 
-        return cleaned_data['password']
+        return cleaned_data['password1']
 
 
-class UserForm(forms.ModelForm):
+class UserForm(UserChangeForm):
+    password = None
+
     class Meta:
         model = User
         fields = ['email', 'first_name']
+        exclude = ['password']
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
@@ -50,12 +53,19 @@ class UserForm(forms.ModelForm):
 class ProfileForm(forms.ModelForm):
     class Meta:
         model = Profile
-        fields = ['birthday', 'image']
+        fields = [
+            Profile.birthday.field.name,
+            Profile.image.field.name,
+            Profile.coffee_count.field.name,
+        ]
 
         widgets = {
-            'birthday': forms.DateInput(
+            Profile.birthday.field.name: forms.DateInput(
                 format='%Y-%m-%d',
                 attrs={'type': 'date'},
+            ),
+            Profile.coffee_count.field.name: forms.NumberInput(
+                attrs={'readonly': True},
             ),
         }
 

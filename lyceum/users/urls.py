@@ -24,20 +24,20 @@ urlpatterns = [
     path(
         'password_change/',
         views.PasswordChangeView.as_view(
-            template_name='users/change_password.html',
+            template_name='users/password_change.html',
             form_class=users.forms.ChangePasswordForm,
         ),
         name='change_password',
     ),
     path(
-        'password_change/done/',
+        'password/done/',
         views.PasswordChangeDoneView.as_view(
-            template_name='users/change_password_done.html',
+            template_name='users/password_change_done.html',
         ),
         name='change_password_done',
     ),
     path(
-        'password_reset/',
+        'password/',
         views.PasswordResetView.as_view(
             template_name='users/password_reset.html',
             from_email=settings.MAIL,

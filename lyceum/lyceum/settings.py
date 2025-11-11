@@ -165,7 +165,7 @@ LOGIN_REDIRECT_URL = 'users:profile'
 LOGOUT_REDIRECT_URL = ''
 
 if DEBUG:
-    DEFAULT_USER_IS_ACTIVE = False
+    DEFAULT_USER_IS_ACTIVE = True
 else:
     DEFAULT_USER_IS_ACTIVE = is_true(
         os.getenv(

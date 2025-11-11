@@ -2,7 +2,6 @@ __all__ = ()
 
 from datetime import timedelta
 
-from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from django.shortcuts import get_object_or_404, redirect, render
@@ -16,10 +15,7 @@ def register(request):
     if request.method == 'POST':
         form = SingUpForm(request.POST or None)
         if form.is_valid():
-            user = form.save(commit=False)
-            user.set_password(form.cleaned_data['password'])
-            user.is_active = settings.DEFAULT_USER_IS_ACTIVE
-            user.save()
+            form.save()
             messages.success(
                 request,
                 'Профиль успешно создан, можете войти в него.',
@@ -29,7 +25,7 @@ def register(request):
     else:
         form = SingUpForm()
 
-    return render(request, 'users/singup.html', {'form': form})
+    return render(request, 'users/signup.html', {'form': form})
 
 
 def activate_user(request, username):
