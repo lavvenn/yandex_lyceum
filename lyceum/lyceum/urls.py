@@ -9,6 +9,8 @@ urlpatterns = [] + i18n_patterns(
     path('', include('homepage.urls')),
     path('about/', include('about.urls')),
     path('admin/', admin.site.urls),
+    path('users/', include('users.urls')),
+    path('users/', include('django.contrib.auth.urls')),
     path('catalog/', include('catalog.urls')),
     path('ckeditor5/', include('django_ckeditor_5.urls')),
     path('download/', include('download.urls')),

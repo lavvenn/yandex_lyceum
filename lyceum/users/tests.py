@@ -1,0 +1,64 @@
+__all__ = ()
+
+from django.test import override_settings, TestCase
+from django.urls import reverse
+from freezegun import freeze_time
+
+from users.models import User
+
+
+class TestUserRegister(TestCase):
+    def test_user_creation(self):
+        form_data = {
+            'username': 'testse',
+            'password': '12344',
+            'password2': '12344',
+        }
+        self.client.post(
+            reverse('users:signup'),
+            data=form_data,
+        )
+        self.assertEqual(User.objects.count(), 1)
+
+    @override_settings(DEFAULT_USER_IS_ACTIVE=False)
+    def test_activation(self):
+        form_data = {
+            'username': 'testse',
+            'password': '12344',
+            'password2': '12344',
+        }
+        self.client.post(
+            reverse('users:signup'),
+            data=form_data,
+        )
+        self.assertFalse(User.objects.filter(is_active=True))
+        self.client.get(
+            reverse(
+                'users:activate_user',
+                kwargs={'username': form_data['username']},
+            ),
+        )
+        self.assertTrue(User.objects.filter(is_active=True))
+
+    @override_settings(DEFAULT_USER_IS_ACTIVE=False)
+    @freeze_time('2025-01-01 12:00:00')
+    def test_after12_activation(self):
+        form_data = {
+            'username': 'testse',
+            'password': '12344',
+            'password2': '12344',
+        }
+        self.client.post(
+            reverse('users:signup'),
+            data=form_data,
+        )
+        self.assertFalse(User.objects.filter(is_active=True))
+
+        with freeze_time('2025-04-01 00:00:00'):
+            self.client.get(
+                reverse(
+                    'users:activate_user',
+                    kwargs={'username': form_data['username']},
+                ),
+            )
+            self.assertFalse(User.objects.filter(is_active=True))

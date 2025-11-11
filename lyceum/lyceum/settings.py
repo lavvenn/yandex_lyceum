@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     'download.apps.DownloadConfig',
     'feedback.apps.FeedbackConfig',
     'homepage.apps.HomepageConfig',
+    'users.apps.UsersConfig',
     # other
     'django_cleanup.apps.CleanupConfig',
 ]
@@ -155,3 +156,17 @@ CKEDITOR_5_CONFIGS = MY_CONFIG_CKEDITOR
 CKEDITOR_5_CUSTOM_CSS = 'css/ckeditor5/admin_dark_mode_fix.css'
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+LOGIN_URL = 'users:login'
+LOGIN_REDIRECT_URL = 'users:profile'
+LOGOUT_REDIRECT_URL = ''
+
+if DEBUG:
+    DEFAULT_USER_IS_ACTIVE = False
+else:
+    DEFAULT_USER_IS_ACTIVE = is_true(
+        os.getenv(
+            'DJANGO_DEFAULT_USER_IS_ACTIVE',
+            'false',
+        ),
+    )

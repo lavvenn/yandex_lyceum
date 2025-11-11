@@ -1,0 +1,37 @@
+__all__ = ()
+
+from django.contrib.auth.models import User
+from django.db import models
+
+
+class User(User):
+    class Meta:
+        proxy = True
+
+
+class Profile(models.Model):
+
+    def image_path(self, filename):
+        return f'uploads/{self.user.id}/{filename}'
+
+    user = models.OneToOneField(
+        User,
+        on_delete=models.CASCADE,
+        related_name='profile',
+    )
+    birthday = models.DateField(
+        blank=True,
+        null=True,
+        verbose_name='дата рождения',
+    )
+    image = models.ImageField(
+        upload_to=image_path,
+        blank=True,
+        verbose_name='фото профиля',
+    )
+    coffee_count = models.IntegerField(
+        default=0,
+        null=False,
+        blank=False,
+        verbose_name='кофейный счётчик',
+    )
