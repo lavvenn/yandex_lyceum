@@ -65,6 +65,7 @@ class TestUserRegister(TestCase):
 
 
 class TestUserLogIn(TestCase):
+    @override_settings(DEFAULT_USER_IS_ACTIVE=True)
     def setUp(self):
         form_data_signup = {
             'username': 'testse1',
@@ -88,7 +89,7 @@ class TestUserLogIn(TestCase):
             follow=True,
         )
 
-    @override_settings(DEFAULT_USER_IS_ACTIVE=False)
+    @override_settings(DEFAULT_USER_IS_ACTIVE=True)
     def test_login(self):
         form_data = {
             'username': 'testse1',
@@ -105,7 +106,7 @@ class TestUserLogIn(TestCase):
             fetch_redirect_response=False,
         )
 
-    @override_settings(DEFAULT_USER_IS_ACTIVE=False)
+    @override_settings(DEFAULT_USER_IS_ACTIVE=True)
     def test_login_with_email(self):
 
         user = User.objects.get(
