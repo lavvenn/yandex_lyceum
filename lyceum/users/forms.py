@@ -69,6 +69,8 @@ class ProfileForm(forms.ModelForm):
         for field in self.visible_fields():
             field.field.widget.attrs.update({'class': 'form-control'})
 
+        self.fields[Profile.coffee_count.field.name].required = False
+
 
 class LoginForm(AuthenticationForm):
     class Meta:
