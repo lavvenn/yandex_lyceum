@@ -4,6 +4,8 @@ import re
 
 from django.conf import settings
 
+from users.models import User
+
 
 class ReverseEatch10RuWordsMiddleware:
     requests_counter = 0
@@ -25,3 +27,15 @@ class ReverseEatch10RuWordsMiddleware:
             response.content = result.encode(response.charset)
 
         return response
+
+
+class UserProxyMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        if hasattr(request, 'user') and request.user.is_authenticated:
+            user_id = request.user.id
+            request.user = User.objects.get(id=user_id)
+
+        return self.get_response(request)

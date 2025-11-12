@@ -7,10 +7,9 @@ from django.contrib.auth.forms import (
     UserChangeForm,
     UserCreationForm,
 )
-from django.contrib.auth.models import User
 from django.db.models import Q
 
-from users.models import Profile
+from users.models import Profile, User
 
 
 class SingUpForm(UserCreationForm):
@@ -44,15 +43,6 @@ class UserForm(UserChangeForm):
         super().__init__(*args, **kwargs)
         for field in self.visible_fields():
             field.field.widget.attrs.update({'class': 'form-control'})
-
-    def clean_email(self):
-        email = self.cleaned_data.get('email')
-        if User.objects.filter(email=email).exists():
-            raise forms.ValidationError(
-                'Пользователь с таким email уже существует',
-            )
-
-        return email
 
 
 class ProfileForm(forms.ModelForm):

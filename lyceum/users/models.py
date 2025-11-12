@@ -1,13 +1,32 @@
 __all__ = ()
 
+from sys import argv
 
-from django.contrib.auth.models import User
+
+import django.contrib.auth.models
 from django.db import models
 
 
-class User(User):
+class UserManager(django.contrib.auth.models.BaseUserManager):
+
+    def active(self):
+        return super().get_queryset().filter(is_active=True)
+
+    def by_mail(self, email):
+        return super().get_queryset().get(profile__email=email)
+
+
+class User(django.contrib.auth.models.User):
+
+    objects = UserManager()
+
     class Meta:
         proxy = True
+        verbose_name = 'Пользователь'
+        verbose_name_plural = 'Пользователи'
+
+    def __str__(self):
+        return self.username
 
 
 class Profile(models.Model):
@@ -45,3 +64,7 @@ class Profile(models.Model):
 
     def __str__(self):
         return f'прфиль: {self.user}'
+
+
+if 'makemigrations' not in argv and 'migrate' not in argv:
+    User._meta.get_field('email')._unique = True

@@ -62,3 +62,63 @@ class TestUserRegister(TestCase):
                 ),
             )
             self.assertFalse(User.objects.filter(is_active=True))
+
+
+class TestUserLogIn(TestCase):
+    def setUp(self):
+        form_data_signup = {
+            'username': 'testse1',
+            'password1': '12345678Aa',
+            'password2': '12345678Aa',
+        }
+        self.client.post(
+            reverse('users:signup'),
+            data=form_data_signup,
+            follow=True,
+        )
+
+        form_data_login = {
+            'username': 'testse1',
+            'password': '12345678Aa',
+        }
+
+        self.client.post(
+            reverse('users:login'),
+            data=form_data_login,
+            follow=True,
+        )
+
+    def test_login(self):
+        form_data = {
+            'username': 'testse1',
+            'password': '12345678Aa',
+        }
+        response = self.client.post(
+            reverse('users:login'),
+            data=form_data,
+            follow=True,
+        )
+        self.assertRedirects(
+            response,
+            reverse('users:profile'),
+            fetch_redirect_response=False,
+        )
+
+    def test_login_with_email(self):
+
+        user = User.objects.get(
+            username='testse1',
+        )
+        user.email = 'testse1@example.com'
+        user.save()
+
+        form_data = {
+            'username': 'testse1@example.com',
+            'password': '12345678Aa',
+        }
+        response = self.client.post(
+            reverse('users:login'),
+            data=form_data,
+            follow=True,
+        )
+        self.assertRedirects(response, reverse('users:profile'))

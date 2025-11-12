@@ -50,7 +50,7 @@ def activate_user(request, username):
 
 
 def users_list(request):
-    users = User.objects.filter(is_active=True).select_related('profile')
+    users = User.objects.active()
     return render(request, 'users/user_list.html', {'users': users})
 
 
