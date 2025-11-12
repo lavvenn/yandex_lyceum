@@ -8,6 +8,7 @@ from django.contrib.auth.forms import (
     UserCreationForm,
 )
 from django.contrib.auth.models import User
+from django.db.models import Q
 
 from users.models import Profile
 
@@ -73,14 +74,36 @@ class ProfileForm(forms.ModelForm):
 
 
 class LoginForm(AuthenticationForm):
-    class Meta:
-        model = User
-        fields = fields = ['username', 'password']
+    username = forms.CharField(label='Email или имя пользователя')
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for field in self.visible_fields():
-            field.field.widget.attrs.update({'class': 'form-control'})
+        # Добавляем class="form-control" всем полям
+        for field in self.fields.values():
+            field.widget.attrs.update({'class': 'form-control'})
+
+    def clean(self):
+        username = self.cleaned_data.get('username')
+        password = self.cleaned_data.get('password')
+
+        if username and password:
+            # Поиск пользователя по username или email
+            user_qs = User.objects.filter(
+                Q(username=username) | Q(email=username),
+            )
+            if not user_qs.exists():
+                raise forms.ValidationError('Пользователь не найден')
+
+            user = user_qs.first()
+            if not user.check_password(password):
+                raise forms.ValidationError('Неверный пароль')
+
+            if not user.is_active:
+                raise forms.ValidationError('Пользователь не активен')
+
+            self.user_cache = user
+
+        return self.cleaned_data
 
 
 class ChangePasswordForm(PasswordChangeForm):
