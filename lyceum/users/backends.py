@@ -49,12 +49,11 @@ class EmailAuthBackend(ModelBackend):
             profile.save()
             return user
 
-        # Увеличиваем счетчик и обновляем время попытки
         profile.attempts_count += 1
         profile.last_attempt = timezone.now()
         if profile.attempts_count >= settings.MAX_AUTH_ATTEMPTS:
             user.is_active = False
-            # Можно здесь триггерить отправку письма с активацией
+
         user.save()
         profile.save()
         return None
