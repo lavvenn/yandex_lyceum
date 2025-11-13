@@ -21,14 +21,14 @@
     </li>
     {% if request.user.is_authenticated %}
       <li class="nav-item">
-        <a href="{% url 'users:profile' %}" class="nav-link">{% trans "Профиль" %}</a>
+        <a href="{% url 'users:profile' %}" class="nav-link{% if view_name == 'users:profile' %}active{% endif %} ">{% trans "Профиль" %}</a>
       </li>
     {% else %}
       <li class="nav-item">
-        <a href="{% url 'users:login' %}" class="nav-link">{% trans "войти" %}</a>
+        <a href="{% url 'users:login' %}" class="nav-link {% if view_name == 'users:login' %}active{% endif %}">{% trans "войти" %}</a>
       </li>
       <li class="nav-item">
-        <a href="{% url 'users:signup' %}" class="nav-link">{% trans "регистрация" %}</a>
+        <a href="{% url 'users:signup' %}" class="nav-link {% if view_name == 'users:signup' %}active{% endif %}">{% trans "регистрация" %}</a>
       </li>
     {% endif %}
     {% if request.user.is_authenticated and request.user.is_staff %}
@@ -39,8 +39,8 @@
 <form action="{% url 'set_language' %}" method="post">
   {% csrf_token %}
   <input name="next" type="hidden" value="{{ request.get_full_path }}">
-  <button name="language" value="ru-ru" type="submit">Русский</button>
-  <button name="language" value="en" type="submit">English</button>
+  <button class="btn btn-secondary ms-3" name="language" value="ru-ru" type="submit">Русский</button>
+  <button class="btn btn-secondary" name="language" value="en" type="submit">English</button>
 </form>
 </header>
 {% endwith %}
