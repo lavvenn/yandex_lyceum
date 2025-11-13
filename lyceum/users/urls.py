@@ -77,6 +77,11 @@ urlpatterns = [
         name='activate_user',
     ),
     path(
+        'activate_after_fail_attempts/<str:username>/',
+        users.views.activate_user_after_fail_attempts,
+        name='activate_user_after_fail_attempts',
+    ),
+    path(
         'users_list/',
         users.views.users_list,
         name='lists_users',

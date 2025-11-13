@@ -85,6 +85,19 @@ class Profile(models.Model):
         verbose_name='кофейный счётчик',
     )
 
+    attempts_count = models.PositiveIntegerField(
+        default=0,
+        null=False,
+        blank=False,
+        verbose_name='количество попыток входа',
+    )
+
+    last_attempt = models.DateTimeField(
+        null=True,
+        blank=True,
+        verbose_name='время последней попытки входа',
+    )
+
     class Meta:
         verbose_name = 'профили'
         verbose_name_plural = 'профиль'

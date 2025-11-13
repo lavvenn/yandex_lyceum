@@ -49,6 +49,26 @@ def activate_user(request, username):
     )
 
 
+def activate_user_after_fail_attempts(request, username):
+    user = get_object_or_404(User, username=username)
+    now = timezone.now()
+
+    if not user.is_active and (now - user.profile.last_attempt) <= timedelta(
+        hours=168,
+    ):
+        user.is_active = True
+        user.save()
+        message = 'Ваш аккаунт успешно активирован.'
+    else:
+        message = 'Срок активации истёк или пользователь уже активен.'
+
+    return render(
+        request,
+        'users/activation_result.html',
+        {'message': message},
+    )
+
+
 def users_list(request):
     users = User.objects.active()
     return render(request, 'users/user_list.html', {'users': users})

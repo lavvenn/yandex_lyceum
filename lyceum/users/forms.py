@@ -1,13 +1,13 @@
 __all__ = ()
 
 from django import forms
+from django.contrib.auth import authenticate
 from django.contrib.auth.forms import (
     AuthenticationForm,
     PasswordChangeForm,
     UserChangeForm,
     UserCreationForm,
 )
-from django.db.models import Q
 
 from users.models import Profile, User
 
@@ -77,7 +77,6 @@ class LoginForm(AuthenticationForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        # Добавляем class="form-control" всем полям
         for field in self.fields.values():
             field.widget.attrs.update({'class': 'form-control'})
 
@@ -86,20 +85,18 @@ class LoginForm(AuthenticationForm):
         password = self.cleaned_data.get('password')
 
         if username and password:
-            user_qs = User.objects.filter(
-                Q(username=username) | Q(email=username),
+            self.user_cache = authenticate(
+                self.request,
+                username=username,
+                password=password,
             )
-            if not user_qs.exists():
-                raise forms.ValidationError('Пользователь не найден')
+            if self.user_cache is None:
+                raise forms.ValidationError(
+                    'Неверное имя пользователя или пароль',
+                )
 
-            user = user_qs.first()
-            if not user.check_password(password):
-                raise forms.ValidationError('Неверный пароль')
-
-            if not user.is_active:
+            if not self.user_cache.is_active:
                 raise forms.ValidationError('Пользователь не активен')
-
-            self.user_cache = user
 
         return self.cleaned_data
 
