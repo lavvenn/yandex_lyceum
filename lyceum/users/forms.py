@@ -86,7 +86,6 @@ class LoginForm(AuthenticationForm):
         password = self.cleaned_data.get('password')
 
         if username and password:
-            # Поиск пользователя по username или email
             user_qs = User.objects.filter(
                 Q(username=username) | Q(email=username),
             )

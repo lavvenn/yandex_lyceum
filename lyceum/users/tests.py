@@ -125,3 +125,24 @@ class TestUserLogIn(TestCase):
             follow=True,
         )
         self.assertRedirects(response, reverse('users:profile'))
+
+    @override_settings(DEFAULT_USER_IS_ACTIVE=True)
+    def test_email_normalization(self):
+
+        user = User.objects.get(
+            username='testse1',
+        )
+        user.email = 'testse1@ya.ru'
+        user.save()
+
+        form_data = {
+            'username': 'testse1@yandex.ru',
+            'password': '12345678Aa',
+        }
+        response = self.client.post(
+            reverse('users:login'),
+            data=form_data,
+            follow=True,
+        )
+        self.assertRedirects(response, reverse('users:profile'))
+        self.assertEqual(User.objects.get().email, 'testse1@yandex.ru')
