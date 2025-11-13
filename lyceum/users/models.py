@@ -9,11 +9,14 @@ from django.db import models
 
 class UserManager(django.contrib.auth.models.BaseUserManager):
 
+    def get_queryset(self):
+        return super().get_queryset().select_related('profile')
+
     def active(self):
-        return super().get_queryset().filter(is_active=True)
+        return self.get_queryset().filter(is_active=True)
 
     def by_mail(self, email):
-        return super().get_queryset().get(profile__email=email)
+        return self.get_queryset().get(email=email)
 
 
 class User(django.contrib.auth.models.User):
