@@ -16,7 +16,7 @@ urlpatterns = [] + i18n_patterns(
     path('download/', include('download.urls')),
     path('feedback/', include('feedback.urls')),
     path('i18n/', include('django.conf.urls.i18n')),
-    prefix_default_language=True,
+    prefix_default_language=False,
 )
 
 
