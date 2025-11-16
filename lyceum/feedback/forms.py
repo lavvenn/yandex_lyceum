@@ -2,6 +2,7 @@ __all__ = ()
 
 from django import forms
 
+from core.forms import BootstrapFormMixin
 from feedback import models
 
 
@@ -22,7 +23,7 @@ class MultipleFileField(forms.FileField):
         return [single_file_clean(data, initial)]
 
 
-class FeedbackForm(forms.ModelForm):
+class FeedbackForm(BootstrapFormMixin, forms.ModelForm):
 
     class Meta:
         model = models.Feedback
@@ -44,11 +45,6 @@ class FeedbackForm(forms.ModelForm):
             },
         }
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field in self.visible_fields():
-            field.field.widget.attrs.update({'class': 'form-control'})
-
 
 class FileForm(forms.Form):
     files = MultipleFileField(
@@ -62,7 +58,7 @@ class FileForm(forms.Form):
         exclude = ['feedback']
 
 
-class AuthorForm(forms.ModelForm):
+class AuthorForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = models.Author
         fields = '__all__'
@@ -73,8 +69,3 @@ class AuthorForm(forms.ModelForm):
             'name': forms.TextInput(),
             'mail': forms.EmailInput(),
         }
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field in self.visible_fields():
-            field.field.widget.attrs.update({'class': 'form-control'})

@@ -9,19 +9,15 @@ from django.contrib.auth.forms import (
     UserCreationForm,
 )
 
+from core.forms import BootstrapFormMixin
 from users.models import Profile, User
 
 
-class SingUpForm(UserCreationForm):
+class SingUpForm(BootstrapFormMixin, UserCreationForm):
 
     class Meta(UserCreationForm.Meta):
         model = User
         fields = UserCreationForm.Meta.fields
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field in self.visible_fields():
-            field.field.widget.attrs.update({'class': 'form-control'})
 
     def clean_password2(self):
         cleaned_data = self.cleaned_data
@@ -31,7 +27,7 @@ class SingUpForm(UserCreationForm):
         return cleaned_data['password1']
 
 
-class UserForm(UserChangeForm):
+class UserForm(BootstrapFormMixin, UserChangeForm):
     password = None
 
     class Meta(UserChangeForm.Meta):
@@ -39,13 +35,8 @@ class UserForm(UserChangeForm):
         fields = ['email', 'first_name']
         exclude = ['password']
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field in self.visible_fields():
-            field.field.widget.attrs.update({'class': 'form-control'})
 
-
-class ProfileForm(forms.ModelForm):
+class ProfileForm(BootstrapFormMixin, forms.ModelForm):
     class Meta:
         model = Profile
         fields = [
@@ -66,19 +57,12 @@ class ProfileForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        for field in self.visible_fields():
-            field.field.widget.attrs.update({'class': 'form-control'})
 
         self.fields[Profile.coffee_count.field.name].required = False
 
 
-class LoginForm(AuthenticationForm):
+class LoginForm(BootstrapFormMixin, AuthenticationForm):
     username = forms.CharField(label='Email или имя пользователя')
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field in self.fields.values():
-            field.widget.attrs.update({'class': 'form-control'})
 
     def clean(self):
         username = self.cleaned_data.get('username')
@@ -101,12 +85,7 @@ class LoginForm(AuthenticationForm):
         return self.cleaned_data
 
 
-class ChangePasswordForm(PasswordChangeForm):
+class ChangePasswordForm(BootstrapFormMixin, PasswordChangeForm):
     class Meta:
         model = User
         fields = ['old_password', 'new_password1', 'new_password2']
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field in self.visible_fields():
-            field.field.widget.attrs.update({'class': 'form-control'})
