@@ -75,7 +75,8 @@ def item_list(request):
 def item_detail(request, pk):
     item = get_object_or_404(Item, pk=pk)
     ratings_stats = item.ratings.aggregate(
-        avg=models.Avg('value'), count=models.Count('id'),
+        avg=models.Avg('value'),
+        count=models.Count('id'),
     )
 
     user_rating = None
@@ -83,7 +84,8 @@ def item_detail(request, pk):
 
     if request.user.is_authenticated:
         user_rating = Rating.objects.filter(
-            item=item, user=request.user,
+            item=item,
+            user=request.user,
         ).first()
         if request.method == 'POST':
             rating_form = RatingForm(request.POST, instance=user_rating)
