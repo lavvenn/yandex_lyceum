@@ -3,10 +3,12 @@ __all__ = ()
 from datetime import timedelta
 
 from django.db import models
-from django.shortcuts import get_object_or_404, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 
-from catalog.models import Category, Images, Item, Tag
+from catalog.models import Category, Item, Tag
+from rating.forms import RatingForm
+from rating.models import Rating
 
 NUMBER_OF_FRIDAY_ITEMS = 5
 
@@ -71,12 +73,34 @@ def item_list(request):
 
 
 def item_detail(request, pk):
-    template = 'catalog/item.html'
+    item = get_object_or_404(Item, pk=pk)
+    ratings_stats = item.ratings.aggregate(
+        avg=models.Avg('value'), count=models.Count('id'),
+    )
 
-    item = get_object_or_404(Item.objects.item_detail(), pk=pk)
+    user_rating = None
+    rating_form = None
 
-    images = Images.objects.filter(item_id=pk)
+    if request.user.is_authenticated:
+        user_rating = Rating.objects.filter(
+            item=item, user=request.user,
+        ).first()
+        if request.method == 'POST':
+            rating_form = RatingForm(request.POST, instance=user_rating)
+            if rating_form.is_valid():
+                rating = rating_form.save(commit=False)
+                rating.user = request.user
+                rating.item = item
+                rating.save()
+                return redirect('catalog:item', pk=pk)
+        else:
+            rating_form = RatingForm(instance=user_rating)
 
-    context = {'item': item, 'images': images}
-
-    return render(request, template, context)
+    context = {
+        'item': item,
+        'avg_rating': ratings_stats['avg'],
+        'ratings_count': ratings_stats['count'],
+        'user_rating': user_rating,
+        'rating_form': rating_form,
+    }
+    return render(request, 'catalog/item.html', context)
