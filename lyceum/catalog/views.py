@@ -47,9 +47,9 @@ class UnverifiedItemsView(ListView):
     context_object_name = 'items'
 
     queryset = Item.objects.annotate(
-            created_sec=models.functions.TruncSecond('created_at'),
-            updated_sec=models.functions.TruncSecond('updated_at'),
-        ).filter(created_sec=models.F('updated_sec'))
+        created_sec=models.functions.TruncSecond('created_at'),
+        updated_sec=models.functions.TruncSecond('updated_at'),
+    ).filter(created_sec=models.F('updated_sec'))
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
