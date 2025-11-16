@@ -65,3 +65,42 @@ class ItemManager(models.Manager):
             Item.main_image.field.name,
             Item.tags.field.name,
         )
+
+    def published_with_all_related(self):
+        from catalog.models import Category, Item, Tag
+
+        qs = (
+            self.get_queryset()
+            .filter(
+                is_published=True,
+                category__is_published=True,
+            )
+            .select_related(
+                Item.category.field.name,
+                Item.main_image.field.name,
+            )
+        )
+
+        prefetch = models.Prefetch(
+            Item.tags.field.name,
+            queryset=Tag.objects.filter(is_published=True).only(
+                Tag.name.field.name,
+            ),
+        )
+
+        only_fields = [
+            Item.name.field.name,
+            f'{Item.category.field.name}__{Category.name.field.name}',
+            Item.text.field.name,
+            Item.main_image.field.name,
+            f'{Item.tags.field.name}__{Tag.name.field.name}',
+        ]
+
+        return (
+            qs.prefetch_related(prefetch)
+            .only(*only_fields)
+            .order_by(
+                f'{Item.category.field.name}__{Category.name.field.name}',
+                Item.name.field.name,
+            )
+        )

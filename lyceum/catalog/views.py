@@ -3,80 +3,75 @@ __all__ = ()
 from datetime import timedelta
 
 from django.db import models
-from django.shortcuts import get_object_or_404, render
 from django.utils import timezone
+from django.views.generic import DetailView, ListView
 
-from catalog.models import Category, Images, Item, Tag
+from catalog.models import Images, Item
 
 NUMBER_OF_FRIDAY_ITEMS = 5
 
 
-def new_items(request):
-    one_week_ago = timezone.now() - timedelta(days=7)
-    items = Item.objects.filter(created_at__gte=one_week_ago).order_by('?')[:5]
-    context = {'items': items, 'title': 'Новинки'}
-    return render(request, 'catalog/item_list.html', context)
+class NewItemsView(ListView):
+    model = Item
+    template_name = 'catalog/item_list.html'
+    context_object_name = 'items'
+
+    queryset = Item.objects.filter(
+        created_at__gte=timezone.now() - timedelta(days=7),
+    ).order_by('?')[:5]
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Новинки'
+        return context
 
 
-def friday_items(request):
-    items = Item.objects.filter(updated_at__week_day=6).order_by(
+class FridayItemsView(ListView):
+    model = Item
+    template_name = 'catalog/item_list.html'
+    context_object_name = 'items'
+
+    queryset = Item.objects.filter(updated_at__week_day=6).order_by(
         '-updated_at',
     )[:NUMBER_OF_FRIDAY_ITEMS]
-    context = {'items': items, 'title': 'Пятница'}
-    return render(request, 'catalog/item_list.html', context)
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Пятница'
+        return context
 
 
-def unverified_items(request):
-    items = Item.objects.annotate(
-        created_sec=models.functions.TruncSecond('created_at'),
-        updated_sec=models.functions.TruncSecond('updated_at'),
-    ).filter(created_sec=models.F('updated_sec'))
-    context = {'items': items, 'title': 'Непроверенное'}
-    return render(request, 'catalog/item_list.html', context)
+class UnverifiedItemsView(ListView):
+    model = Item
+    template_name = 'catalog/item_list.html'
+    context_object_name = 'items'
+
+    queryset = Item.objects.annotate(
+            created_sec=models.functions.TruncSecond('created_at'),
+            updated_sec=models.functions.TruncSecond('updated_at'),
+        ).filter(created_sec=models.F('updated_sec'))
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = 'Непроверенное'
+        return context
 
 
-def item_list(request):
-    template = 'catalog/item_list_categories.html'
+class ItemListView(ListView):
+    template_name = 'catalog/item_list_categories.html'
+    context_object_name = 'items'
 
-    qs = Item.objects.published().select_related(
-        Item.category.field.name,
-        Item.main_image.field.name,
-    )
-
-    prefetch = models.Prefetch(
-        Item.tags.field.name,
-        queryset=Tag.objects.filter(is_published=True).only(
-            Tag.name.field.name,
-        ),
-    )
-
-    only_fields = [
-        Item.name.field.name,
-        f'{Item.category.field.name}__{Category.name.field.name}',
-        Item.text.field.name,
-        Item.main_image.field.name,
-        f'{Item.tags.field.name}__{Tag.name.field.name}',
-    ]
-
-    items = (
-        qs.prefetch_related(prefetch)
-        .only(*only_fields)
-        .order_by(
-            f'{Item.category.field.name}__{Category.name.field.name}',
-            Item.name.field.name,
-        )
-    )
-
-    return render(request, template, {'items': items})
+    queryset = Item.objects.published_with_all_related()
 
 
-def item_detail(request, pk):
-    template = 'catalog/item.html'
+class ItemDetailView(DetailView):
+    model = Item
+    template_name = 'catalog/item.html'
+    context_object_name = 'item'
 
-    item = get_object_or_404(Item.objects.item_detail(), pk=pk)
+    queryset = Item.objects.item_detail()
 
-    images = Images.objects.filter(item_id=pk)
-
-    context = {'item': item, 'images': images}
-
-    return render(request, template, context)
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['images'] = Images.objects.filter(item_id=self.object.pk)
+        return context
