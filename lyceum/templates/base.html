@@ -8,6 +8,22 @@
   <link rel="stylesheet" href="{% static 'bootstrap/css/bootstrap.min.css' %}">
   <title>Django Shop</title>
   <link rel="icon" href="{% static 'img/favicon.ico' %}'" type="image/x-icon">
+  <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+            
+            document.cookie = `django_timezone=${timezone}; path=/; max-age=31536000`;
+            
+            fetch('/set-timezone/', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRFToken': '{{ csrf_token }}'
+                },
+                body: JSON.stringify({timezone: timezone})
+            });
+        });
+    </script>
 
 </head>
 
