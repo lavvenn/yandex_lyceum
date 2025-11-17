@@ -3,20 +3,13 @@ __all__ = ()
 from datetime import timedelta
 
 from django.db import models
-<<<<<<< HEAD
-from django.shortcuts import get_object_or_404, redirect, render
-=======
->>>>>>> feature/refactor_to_CBV
+from django.shortcuts import redirect
 from django.utils import timezone
 from django.views.generic import DetailView, ListView
 
-<<<<<<< HEAD
-from catalog.models import Category, Item, Tag
+from catalog.models import Item
 from rating.forms import RatingForm
 from rating.models import Rating
-=======
-from catalog.models import Images, Item
->>>>>>> feature/refactor_to_CBV
 
 NUMBER_OF_FRIDAY_ITEMS = 5
 
@@ -93,12 +86,15 @@ class ItemDetailView(DetailView):
         if user.is_authenticated:
             user_rating = Rating.objects.filter(item=item, user=user).first()
             rating_form = RatingForm(instance=user_rating)
-        context.update({
-            'avg_rating': ratings_stats['avg'],
-            'ratings_count': ratings_stats['count'],
-            'user_rating': user_rating,
-            'rating_form': rating_form,
-        })
+
+        context.update(
+            {
+                'avg_rating': ratings_stats['avg'],
+                'ratings_count': ratings_stats['count'],
+                'user_rating': user_rating,
+                'rating_form': rating_form,
+            },
+        )
         return context
 
     def post(self, request, *args, **kwargs):
@@ -107,7 +103,10 @@ class ItemDetailView(DetailView):
         if not user.is_authenticated:
             return redirect('users:login')
 
-        user_rating = Rating.objects.filter(item=self.object, user=user).first()
+        user_rating = Rating.objects.filter(
+            item=self.object,
+            user=user,
+        ).first()
         rating_form = RatingForm(request.POST, instance=user_rating)
         if rating_form.is_valid():
             rating = rating_form.save(commit=False)
