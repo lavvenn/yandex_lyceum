@@ -25,7 +25,8 @@ class RegisterView(FormView):
         user.is_active = settings.DEFAULT_USER_IS_ACTIVE
         user.save()
         messages.success(
-            self.request, 'Профиль успешно создан, можете войти в него.',
+            self.request,
+            'Профиль успешно создан, можете войти в него.',
         )
         return super().form_valid(form)
 
@@ -95,7 +96,9 @@ class ProfileView(LoginRequiredMixin, View):
     def post(self, request):
         user_form = UserForm(request.POST, instance=request.user)
         profile_form = ProfileForm(
-            request.POST, request.FILES, instance=request.user.profile,
+            request.POST,
+            request.FILES,
+            instance=request.user.profile,
         )
 
         if user_form.is_valid() and profile_form.is_valid():
