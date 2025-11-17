@@ -5,13 +5,17 @@ import catalog.views
 app_name = 'catalog'
 
 urlpatterns = [
-    path('', catalog.views.item_list, name='item_list'),
-    path('<int:pk>/', catalog.views.item_detail, name='item'),
-    path('new/', catalog.views.new_items, name='new_items'),
-    path('friday/', catalog.views.friday_items, name='friday_items'),
+    path('', catalog.views.ItemListView.as_view(), name='item_list'),
+    path('<int:pk>/', catalog.views.ItemDetailView.as_view(), name='item'),
+    path('new/', catalog.views.NewItemsView.as_view(), name='new_items'),
+    path(
+        'friday/',
+        catalog.views.FridayItemsView.as_view(),
+        name='friday_items',
+    ),
     path(
         'unverified/',
-        catalog.views.unverified_items,
+        catalog.views.UnverifiedItemsView.as_view(),
         name='unverified_items',
     ),
 ]
