@@ -60,6 +60,7 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
     'lyceum.middleware.ReverseEatch10RuWordsMiddleware',
     'users.middleware.UserProxyMiddleware',
+    'users.middleware.TimezoneMiddleware',
 ]
 
 
@@ -83,6 +84,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'users.context_processors.birthday_context',
             ],
         },
     },
