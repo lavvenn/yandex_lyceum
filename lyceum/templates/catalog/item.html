@@ -47,13 +47,14 @@
                 {% endfor %}
                 <p>{{item.text  |safe}}</p>
 
-
-                <div class="mt-4">
-                    <h4>Средняя оценка: {{ avg_rating|default:"Нет оценок" }}</h4>
-                    <p>Количество оценок: {{ ratings_count }}</p>
-                </div>
-                <p><a href="{% url 'users:user-detail' max_user.user.id %}">{{max_user.user.username}}</a> - поставил больше остальных</p>
-                <p><a href="{% url 'users:user-detail' min_user.user.id %}">{{max_user.user.username}}</a> - поставил меньше остальных</p>
+                {% if ratings_count %}
+                    <div class="mt-4">
+                        <h4>Средняя оценка: {{ avg_rating|default:"Нет оценок" }}</h4>
+                        <p>Количество оценок: {{ ratings_count }}</p>
+                    </div>
+                    <p><a href="{% url 'users:user-detail' max_user.user.id %}">{{max_user.user.username}}</a> - поставил больше остальных</p>
+                    <p><a href="{% url 'users:user-detail' min_user.user.id %}">{{max_user.user.username}}</a> - поставил меньше остальных</p>
+                {% endif %}
                 {% if user.is_authenticated %}
                     <div class="mt-3">
                         <h5>Ваша оценка:</h5>

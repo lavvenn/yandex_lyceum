@@ -53,16 +53,18 @@
         <button type="submit" class="btn btn-danger">logout</button>
     </form>
     <p><strong>Всего оценок: </strong> {{ ratings_count }}</p>
-    <p><strong>Средний рейтинг: </strong>{{ avg_rating|floatformat:2|default:"Нет оценок" }}</p>
-    <div class="btn-group" role="group">
-        <a href="{% url 'statistics:best' user.username %}" class="btn btn-outline-primary">
-            <i class="bi bi-star-fill"></i> Лучшая оценка на товар
-        </a>
-        <a href="{% url 'statistics:worst' user.username %}" class="btn btn-outline-secondary">
-            <i class="bi bi-star"></i> Худшая оценка на товар
-        </a>
-        <a href="{% url 'statistics:appreciated' %}" class="btn btn-outline-success">
-            <i class="bi bi-list-stars"></i> Все оценки
-        </a>
-    </div>
+    {% if ratings_count %}
+        <p><strong>Средний рейтинг: </strong>{{ avg_rating|floatformat:2|default:"Нет оценок" }}</p>
+        <div class="btn-group" role="group">
+            <a href="{% url 'statistics:best' user.username %}" class="btn btn-outline-primary">
+                <i class="bi bi-star-fill"></i> Лучшая оценка на товар
+            </a>
+            <a href="{% url 'statistics:worst' user.username %}" class="btn btn-outline-secondary">
+                <i class="bi bi-star"></i> Худшая оценка на товар
+            </a>
+            <a href="{% url 'statistics:appreciated' %}" class="btn btn-outline-success">
+                <i class="bi bi-list-stars"></i> Все оценки
+            </a>
+        </div>
+    {% endif %}
 {% endblock %}
