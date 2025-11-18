@@ -24,13 +24,39 @@
             });
         });
     </script>
-
 </head>
 
 <body class="container d-flex flex-column min-vh-100">
 
   {% include "includes/header.html" %}
 
+  {% if birthday_users %}
+    <div class="birthday-banner py-3">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-auto">
+                    <h5 class="text-white mb-0">
+                        <i class="fas fa-birthday-cake"></i>
+                        Сегодня день рождения у:
+                    </h5>
+                </div>
+                <div class="col">
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for user in birthday_users %}
+                        <span class="badge bg-warning text-dark p-2">
+                            <strong>{{ user.first_name }} {{ user.last_name }}</strong>
+                            <small class="ms-1">{{ user.email }}</small>
+                            {% if user.birthday %}
+                            <small class="ms-1">({{ user.birthday|date:"Y" }})</small>
+                            {% endif %}
+                        </span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  {% endif %}
 
   <div class="container my-5">
     {% block content %}
