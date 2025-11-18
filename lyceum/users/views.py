@@ -5,12 +5,14 @@ from datetime import timedelta
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth.mixins import LoginRequiredMixin
+from django.db import models
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views import View
 from django.views.generic import DetailView, FormView, ListView
 
+from rating.models import Rating
 from users.forms import ProfileForm, SingUpForm, UserForm
 from users.models import User
 
@@ -83,6 +85,23 @@ class UserDetailView(DetailView):
     template_name = 'users/user_detail.html'
     context_object_name = 'user'
 
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        user = self.object
+
+        stats = Rating.objects.filter(user=user).aggregate(
+            count=models.Count('id'),
+            avg=models.Avg('value'),
+        )
+
+        context.update(
+            {
+                'ratings_count': stats['count'],
+                'avg_rating': stats['avg'],
+            },
+        )
+        return context
+
 
 class ProfileView(LoginRequiredMixin, View):
     template_name = 'users/profile.html'
@@ -90,7 +109,16 @@ class ProfileView(LoginRequiredMixin, View):
     def get(self, request):
         user_form = UserForm(instance=request.user)
         profile_form = ProfileForm(instance=request.user.profile)
-        context = {'user_form': user_form, 'profile_form': profile_form}
+        stats = Rating.objects.filter(user=request.user).aggregate(
+            count=models.Count('id'),
+            avg=models.Avg('value'),
+        )
+        context = {
+            'user_form': user_form,
+            'profile_form': profile_form,
+            'ratings_count': stats['count'],
+            'avg_rating': stats['avg'],
+        }
         return render(request, self.template_name, context)
 
     def post(self, request):
@@ -107,5 +135,15 @@ class ProfileView(LoginRequiredMixin, View):
             messages.success(request, 'Профиль успешно обновлен.')
             return redirect('users:profile')
 
-        context = {'user_form': user_form, 'profile_form': profile_form}
+        stats = Rating.objects.filter(user=request.user).aggregate(
+            count=models.Count('id'),
+            avg=models.Avg('value'),
+        )
+
+        context = {
+            'user_form': user_form,
+            'profile_form': profile_form,
+            'ratings_count': stats['count'],
+            'avg_rating': stats['avg'],
+        }
         return render(request, self.template_name, context)

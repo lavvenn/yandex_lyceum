@@ -26,6 +26,12 @@ class Rating(models.Model):
         null=True,
         blank=True,
     )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name='создано',
+        null=True,
+        blank=True,
+    )
 
     class Meta:
         unique_together = ('user', 'item')

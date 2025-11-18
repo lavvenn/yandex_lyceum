@@ -9,13 +9,19 @@
 
       <p class="card-text">{{ item.text | truncatewords_html:10 | safe }}</p>
 
-     <div class="d-flex flex-wrap gap-2 mb-3">
+      <div class="d-flex flex-wrap gap-2 mb-3">
         {% for tag in item.tags.all %}
           <span class="px-3 py-1 bg-info text-white rounded small">{{ tag }}</span>
         {% endfor %}
       </div>
-
       <a href="{% url 'catalog:item' item.pk %}" class="btn btn-primary mt-auto">Подробнее</a>
+      <h6 class="card-subtitle mb-2">
+        {% if item.first_rating_value %}
+          <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25 px-2 py-1 rounded-pill">
+            <i class="bi bi-star-fill me-1"></i>{{ item.first_rating_value }}
+          </span>
+          </h6>
+        {% endif %}
+      </div>
     </div>
   </div>
-</div>

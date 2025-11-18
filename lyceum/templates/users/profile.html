@@ -1,55 +1,70 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h2>Мой профиль</h2>
+    <h2>Мой профиль</h2>
 
-{% if messages %}
-<ul class="list-group">
-    {% for message in messages %}
-    {% if message.tags == "success" %}<li class="list-group-item bg-success">{{ message }}</li>{% endif %}
-    {% if message.tags == "error" %}<li class="list-group-item bg-danger">{{ message }}</li>{% endif %}
-    {% endfor %}
-</ul>
-{% endif %}
-
-
-<form method="post" enctype="multipart/form-data">
-    {% csrf_token %}
-    {% for field in user_form %}
-    <div class="form-group">
-        {{ field.label_tag }}
-        {{ field }}
-        {% if field.errors %}
-            <div class="text-danger">{{ field.errors }}</div>
-        {% endif %}
-        {% if field.help_text %}
-            <small class="form-text text-muted">{{ field.help_text }}</small>
-        {% endif %}
-    </div>
-    {% endfor %}
-
-    {% for field in profile_form %}
-    <div class="form-group">
-        {{ field.label_tag }}
-        {{ field }}
-        {% if field.errors %}
-            <div class="text-danger">{{ field.errors }}</div>
-        {% endif %}
-        {% if field.help_text %}
-            <small class="form-text text-muted">{{ field.help_text }}</small>
-        {% endif %}
-    </div>
-    {% endfor %}
-
-    <button type="submit" class="btn btn-primary">Сохранить изменения</button>
-</form>
+    {% if messages %}
+        <ul class="list-group">
+            {% for message in messages %}
+                {% if message.tags == "success" %}<li class="list-group-item bg-success">{{ message }}</li>{% endif %}
+                {% if message.tags == "error" %}<li class="list-group-item bg-danger">{{ message }}</li>{% endif %}
+            {% endfor %}
+        </ul>
+    {% endif %}
 
 
-<hr>
-<a href="{% url 'homepage:coffee' %}" class="btn btn-success">Выпить кофе</a>
-<span>Кофе выпито: {% if request.user.profile %}{{ request.user.profile.coffee_count }}{% else %}0{% endif %}</span>
-<form method="post" action="{% url 'users:logout' %}">
-    {% csrf_token %}
-    <button type="submit" class="btn btn-danger">logout</button>
-</form>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in user_form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div class="text-danger">{{ field.errors }}</div>
+                {% endif %}
+                {% if field.help_text %}
+                    <small class="form-text text-muted">{{ field.help_text }}</small>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        {% for field in profile_form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+                {% if field.errors %}
+                    <div class="text-danger">{{ field.errors }}</div>
+                {% endif %}
+                {% if field.help_text %}
+                    <small class="form-text text-muted">{{ field.help_text }}</small>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary">Сохранить изменения</button>
+    </form>
+
+
+    <hr>
+    <a href="{% url 'homepage:coffee' %}" class="btn btn-success">Выпить кофе</a>
+    <span>Кофе выпито: {% if request.user.profile %}{{ request.user.profile.coffee_count }}{% else %}0{% endif %}</span>
+    <form method="post" action="{% url 'users:logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">logout</button>
+    </form>
+    <p><strong>Всего оценок: </strong> {{ ratings_count }}</p>
+    {% if ratings_count %}
+        <p><strong>Средний рейтинг: </strong>{{ avg_rating|floatformat:2|default:"Нет оценок" }}</p>
+        <div class="btn-group" role="group">
+            <a href="{% url 'statistics:best' user.username %}" class="btn btn-outline-primary">
+                <i class="bi bi-star-fill"></i> Лучшая оценка на товар
+            </a>
+            <a href="{% url 'statistics:worst' user.username %}" class="btn btn-outline-secondary">
+                <i class="bi bi-star"></i> Худшая оценка на товар
+            </a>
+            <a href="{% url 'statistics:appreciated' %}" class="btn btn-outline-success">
+                <i class="bi bi-list-stars"></i> Все оценки
+            </a>
+        </div>
+    {% endif %}
 {% endblock %}
