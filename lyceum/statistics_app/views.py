@@ -1,5 +1,6 @@
 __all__ = []
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.mixins import LoginRequiredMixin
 from django.db import models
 from django.shortcuts import get_object_or_404, redirect
 from django.utils.decorators import method_decorator
@@ -150,3 +151,19 @@ class ItemListView(ListView):
             .only(*only_fields)
             .order_by('-ratings__value')
         )
+
+
+class UserStatsListView(LoginRequiredMixin, ListView):
+    model = User
+    template_name = 'statistics/stats.html'
+    context_object_name = 'users'
+
+    def get_queryset(self):
+        base_query = User.objects.filter(
+            is_active=True,
+        ).annotate(
+            ratings_count=models.Count('ratings'),
+            avg_rating=models.Avg('ratings__value'),
+        )
+
+        return base_query.order_by('-ratings_count')

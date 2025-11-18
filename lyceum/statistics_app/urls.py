@@ -23,4 +23,9 @@ urlpatterns = [
         statistics_app.views.ItemListView.as_view(),
         name='appreciated',
     ),
+    django.urls.path(
+        'users/',
+        statistics_app.views.UserStatsListView.as_view(),
+        name='users-list',
+    ),
 ]

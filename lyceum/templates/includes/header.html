@@ -14,6 +14,9 @@
       <a href="{% url 'catalog:item_list' %}" class="nav-link {% if view_name == 'catalog:item_list' %}active{% endif %}">{% trans "Catalog" %}</a>
     </li>
     <li class="nav-item">
+      <a href="{% url 'statistics:users-list' %}" class="nav-link {% if view_name == 'statistics:users-list' %}active{% endif %}">{% trans "Статистика пользователей" %}</a>
+    </li>
+    <li class="nav-item">
       <a href="{% url 'about:about' %}" class="nav-link {% if view_name == 'about:about' %}active{% endif %}">{% trans "about us" %}</a>
     </li>
     <li class="nav-item">

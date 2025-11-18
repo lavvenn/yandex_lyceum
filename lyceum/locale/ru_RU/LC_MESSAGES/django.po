@@ -112,3 +112,6 @@ msgstr "пятница"
 #: .\templates\catalog\item_list_categories.html:14
 msgid "unverified"
 msgstr "не проверено"
+
+msgid "Статистика пользователей"
+msgstr "Статистика пользователей"

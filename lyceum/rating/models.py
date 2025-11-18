@@ -15,7 +15,11 @@ class Rating(models.Model):
         (5, 'Любовь'),
     ]
 
-    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='ratings',
+    )
     item = models.ForeignKey(
         Item,
         on_delete=models.CASCADE,
