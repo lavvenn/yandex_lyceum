@@ -153,15 +153,18 @@ class TestUserLogIn(TestCase):
         self.assertEqual(normalized_email, 'testse1@yandex.ru')
 
         auth_user = authenticate(
-            username='testse1@yandex.ru', password='12345678Aa',
+            username='testse1@yandex.ru',
+            password='12345678Aa',
         )
 
         if not auth_user:
             auth_user2 = authenticate(
-                username='testse1@ya.ru', password='12345678Aa',
+                username='testse1@ya.ru',
+                password='12345678Aa',
             )
             auth_user3 = authenticate(
-                username='testse1', password='12345678Aa',
+                username='testse1',
+                password='12345678Aa',
             )
             if auth_user2:
                 auth_user = auth_user2
