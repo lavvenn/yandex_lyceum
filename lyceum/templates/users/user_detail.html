@@ -37,6 +37,18 @@
         {% endif %}
         </p>
 
+        <p><strong>Всего оценок: </strong> {{ ratings_count }}</p>
+        <p><strong>Средний рейтинг: </strong>{{ avg_rating|floatformat:2|default:"Нет оценок" }}</p>
+
+
+        <div class="btn-group" role="group">
+    <a href="{% url 'statistics:best' user.username %}" class="btn btn-outline-primary">
+        <i class="bi bi-star-fill"></i> Лучшая оценка на товар
+    </a>
+    <a href="{% url 'statistics:worst' user.username %}" class="btn btn-outline-secondary">
+        <i class="bi bi-star"></i> Худшая оценка на товар
+    </a>
+</div>
         <p><strong>Попыток выпить кофе:</strong> {{ user.profile.coffee_attempts|default:"0" }}</p>
     </div>
 </div>

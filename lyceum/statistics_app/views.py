@@ -45,6 +45,19 @@ class ItemDetailView(DetailView):
         ratings_stats = item.ratings.aggregate(
             avg=models.Avg('value'),
             count=models.Count('id'),
+            max=models.Max('value'),
+            min=models.Min('value'),
+        )
+        max_user = (
+            Rating.objects.select_related('user')
+            .filter(value=ratings_stats['max'])
+            .latest('created_at')
+        )
+
+        min_user = (
+            Rating.objects.select_related('user')
+            .filter(value=ratings_stats['min'])
+            .latest('created_at')
         )
 
         context.update(
@@ -53,6 +66,8 @@ class ItemDetailView(DetailView):
                 'ratings_count': ratings_stats['count'],
                 'user_rating': self.get_user_rating(),
                 'rating_form': self.get_rating_form(),
+                'max_user': max_user,
+                'min_user': min_user,
             },
         )
         return context
