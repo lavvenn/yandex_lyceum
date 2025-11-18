@@ -68,24 +68,28 @@ urlpatterns = [
     ),
     path(
         'signup/',
-        users.views.register,
+        users.views.RegisterView.as_view(),
         name='signup',
     ),
     path(
         'activate/<str:username>/',
-        users.views.activate_user,
+        users.views.ActivateUserView.as_view(),
         name='activate_user',
     ),
     path(
         'activate_after_fail_attempts/<str:username>/',
-        users.views.activate_user_after_fail_attempts,
+        users.views.ActivateUserAfterFailAttemptsView.as_view(),
         name='activate_user_after_fail_attempts',
     ),
     path(
         'users_list/',
-        users.views.users_list,
+        users.views.UsersListView.as_view(),
         name='lists_users',
     ),
-    path('user/<int:pk>/', users.views.user_detail, name='user-detail'),
-    path('profile/', users.views.profile, name='profile'),
+    path(
+        'user/<int:pk>/',
+        users.views.UserDetailView.as_view(),
+        name='user-detail',
+    ),
+    path('profile/', users.views.ProfileView.as_view(), name='profile'),
 ]

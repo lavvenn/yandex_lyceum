@@ -9,12 +9,12 @@ app_name = 'download'
 urlpatterns = [
     re_path(
         r'^static/(?P<path>.+)$',
-        views.download_static,
+        views.DownloadStaticView.as_view(),
         name='download_static',
     ),
     re_path(
         r'^(?P<path>.+)$',
-        views.download_media,
+        views.DownloadMediaView.as_view(),
         name='download_media',
     ),
 ]
