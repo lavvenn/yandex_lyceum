@@ -119,7 +119,6 @@ class ItemDetailView(DetailView):
         )
         return context
 
-    @login_required(login_url='users:login')
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
         user = request.user
