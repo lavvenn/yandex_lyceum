@@ -28,4 +28,10 @@ class Rating(models.Model):
     )
 
     class Meta:
-        unique_together = ('user', 'item')
+
+        constraints = (
+            models.UniqueConstraint(
+                fields=('user', 'item'),
+                name='unique_rating',
+            ),
+        )
