@@ -2,7 +2,6 @@ __all__ = ()
 
 from datetime import timedelta
 
-from django.contrib.auth.decorators import login_required
 from django.db import models
 from django.shortcuts import redirect
 from django.utils import timezone
@@ -72,6 +71,9 @@ class ItemDetailView(DetailView):
     model = Item
     template_name = 'catalog/item.html'
     context_object_name = 'item'
+
+    def get_queryset(self):
+        return super().get_queryset().filter(is_published=True)
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
