@@ -1,19 +1,19 @@
 __all__ = ()
 
 from django.db import models
+from django.utils.translation import gettext_lazy as _
 
 from catalog.models import Item
 from users.models import User
 
 
 class Rating(models.Model):
-    RATING_CHOICES = [
-        (1, 'Ненависть'),
-        (2, 'Неприязнь'),
-        (3, 'Нейтрально'),
-        (4, 'Обожание'),
-        (5, 'Любовь'),
-    ]
+    class RatingChoices(models.IntegerChoices):
+        HATRED = 1, _('Ненависть')
+        DISLIKE = 2, _('Неприязнь')
+        NEUTRAL = 3, _('Нейтрально')
+        ADORE = 4, _('Обожание')
+        LOVE = 5, _('Любовь')
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     item = models.ForeignKey(
@@ -22,7 +22,13 @@ class Rating(models.Model):
         related_name='ratings',
     )
     value = models.PositiveSmallIntegerField(
-        choices=RATING_CHOICES,
+        choices=RatingChoices.choices,
+        null=True,
+        blank=True,
+    )
+    created_at = models.DateTimeField(
+        auto_now_add=True,
+        verbose_name=_('создано'),
         null=True,
         blank=True,
     )
