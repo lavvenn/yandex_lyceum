@@ -76,10 +76,29 @@ class ItemDetailView(DetailView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         item = self.object
-        ratings_stats = item.ratings.aggregate(
-            avg=models.Avg('value'),
-            count=models.Count('id'),
-        )
+        try:
+            ratings_stats = item.ratings.aggregate(
+                avg=models.Avg('value'),
+                count=models.Count('id'),
+                max=models.Max('value'),
+                min=models.Min('value'),
+            )
+
+            max_user = (
+                Rating.objects.select_related('user')
+                .filter(value=ratings_stats['max'])
+                .latest('created_at')
+            )
+
+            min_user = (
+                Rating.objects.select_related('user')
+                .filter(value=ratings_stats['min'])
+                .latest('created_at')
+            )
+        except Exception:
+            max_user = None
+            min_user = None
+
         user_rating = None
         rating_form = None
         user = self.request.user
@@ -94,6 +113,8 @@ class ItemDetailView(DetailView):
                 'ratings_count': ratings_stats['count'],
                 'user_rating': user_rating,
                 'rating_form': rating_form,
+                'max_user': max_user,
+                'min_user': min_user,
             },
         )
         return context
