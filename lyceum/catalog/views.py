@@ -101,7 +101,7 @@ class ItemDetailView(DetailView):
     @login_required(login_url='users:login')
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
-        user = request.user 
+        user = request.user
 
         user_rating = Rating.objects.filter(
             item=self.object,
