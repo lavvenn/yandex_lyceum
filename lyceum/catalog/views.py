@@ -2,6 +2,7 @@ __all__ = ()
 
 from datetime import timedelta
 
+from django.contrib.auth.decorators import login_required
 from django.db import models
 from django.shortcuts import redirect
 from django.utils import timezone
@@ -97,11 +98,10 @@ class ItemDetailView(DetailView):
         )
         return context
 
+    @login_required(login_url='users:login')
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
-        user = request.user
-        if not user.is_authenticated:
-            return redirect('users:login')
+        user = request.user 
 
         user_rating = Rating.objects.filter(
             item=self.object,
