@@ -27,21 +27,3 @@ class DownloadMediaView(View):
             as_attachment=True,
             filename=filename,
         )
-
-
-class DownloadStaticView(View):
-
-    def get(self, request, path):
-        decoded_path = unquote(path)
-        file_path = settings.STATICFILES_DIRS[0] / decoded_path
-
-        if not file_path.exists():
-            raise Http404('Файл не найден')
-
-        filename = file_path.name
-
-        return FileResponse(
-            open(file_path, 'rb'),
-            as_attachment=True,
-            filename=filename,
-        )
