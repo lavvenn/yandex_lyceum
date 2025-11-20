@@ -113,3 +113,5 @@ msgstr "friday"
 msgid "unverified"
 msgstr "unverified"
 
+msgid "Статистика пользователей"
+msgstr "Users stat"
