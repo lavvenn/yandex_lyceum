@@ -10,7 +10,7 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse_lazy
 from django.utils import timezone
 from django.views import View
-from django.views.generic import DetailView, FormView, ListView
+from django.views.generic import DetailView, FormView, ListView, TemplateView
 
 from rating.models import Rating
 from users.forms import ProfileForm, SingUpForm, UserForm
@@ -103,7 +103,7 @@ class UserDetailView(DetailView):
         return context
 
 
-class ProfileView(LoginRequiredMixin, View):
+class ProfileView(LoginRequiredMixin, TemplateView):
     template_name = 'users/profile.html'
 
     def get(self, request):

@@ -72,17 +72,19 @@ class ItemDetailView(DetailView):
     template_name = 'catalog/item.html'
     context_object_name = 'item'
 
+    def get_queryset(self):
+        return super().get_queryset().filter(is_published=True)
+
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         item = self.object
-        try:
-            ratings_stats = item.ratings.aggregate(
-                avg=models.Avg('value'),
-                count=models.Count('id'),
-                max=models.Max('value'),
-                min=models.Min('value'),
-            )
-
+        ratings_stats = item.ratings.aggregate(
+            avg=models.Avg('value'),
+            count=models.Count('id'),
+            max=models.Max('value'),
+            min=models.Min('value'),
+        )
+        if ratings_stats['count'] and ratings_stats['count'] > 0:
             max_user = (
                 Rating.objects.select_related('user')
                 .filter(value=ratings_stats['max'])
@@ -94,17 +96,17 @@ class ItemDetailView(DetailView):
                 .filter(value=ratings_stats['min'])
                 .latest('created_at')
             )
-        except Exception:
+        else:
             max_user = None
             min_user = None
 
-        user_rating = None
-        rating_form = None
         user = self.request.user
-
         if user.is_authenticated:
             user_rating = Rating.objects.filter(item=item, user=user).first()
             rating_form = RatingForm(instance=user_rating)
+        else:
+            user_rating = None
+            rating_form = None
 
         context.update(
             {
@@ -121,8 +123,6 @@ class ItemDetailView(DetailView):
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
         user = request.user
-        if not user.is_authenticated:
-            return redirect('users:login')
 
         user_rating = Rating.objects.filter(
             item=self.object,

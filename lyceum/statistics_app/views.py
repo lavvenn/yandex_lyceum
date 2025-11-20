@@ -106,16 +106,11 @@ class ItemDetailView(DetailView):
         return self.render_to_response(context)
 
 
+@method_decorator(login_required, name='dispatch')
 class ItemListView(ListView):
     model = Item
     template_name = 'catalog/item_list.html'
     context_object_name = 'items'
-
-    def dispatch(self, request, *args, **kwargs):
-        if not request.user.is_authenticated:
-            return redirect('users:login')
-
-        return super().dispatch(request, *args, **kwargs)
 
     def get_queryset(self):
 
