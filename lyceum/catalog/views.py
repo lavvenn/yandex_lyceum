@@ -2,9 +2,11 @@ __all__ = ()
 
 from datetime import timedelta
 
+from django.contrib.auth.decorators import login_required
 from django.db import models
 from django.shortcuts import redirect
 from django.utils import timezone
+from django.utils.decorators import method_decorator
 from django.views.generic import DetailView, ListView
 
 from catalog.models import Item
@@ -120,6 +122,7 @@ class ItemDetailView(DetailView):
         )
         return context
 
+    @method_decorator(login_required)
     def post(self, request, *args, **kwargs):
         self.object = self.get_object()
         user = request.user
