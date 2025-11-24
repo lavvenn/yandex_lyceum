@@ -15,13 +15,16 @@ class ItemDetailViewTestCase(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.category = Category.objects.create(
-            name='category', slug='test-category',
+            name='category',
+            slug='test-category',
         )
         cls.test1 = User.objects.create_user(
-            username='test1', password='1234qwer0',
+            username='test1',
+            password='1234qwer0',
         )
         cls.user2 = User.objects.create_user(
-            username='user2', password='1234qwer0',
+            username='user2',
+            password='1234qwer0',
         )
         cls.item1 = Item.objects.create(name='first', category=cls.category)
         cls.item2 = Item.objects.create(name='second', category=cls.category)
