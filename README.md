@@ -154,7 +154,7 @@ for mac/linux you can get it by yor package manager
 
 ```bash
 
-python django-admin compilemessages
+django-admin compilemessages
 
 ```
 
@@ -167,7 +167,7 @@ for specific language
 
 ```bash
 
-python django-admin makemessage -l <language_code>
+django-admin makemessage -l <language_code>
 
 ```
 
@@ -175,7 +175,7 @@ for all languages from settings
 
 ```bash
 
-python django-admin makemessages -a
+django-admin makemessages -a
 
 ```
 
