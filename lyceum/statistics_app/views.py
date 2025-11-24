@@ -32,12 +32,13 @@ class ItemDetailView(DetailView):
                 min_val=models.Min('value'),
             )['min_val']
 
-        rating = (
+        self.rating = (
             Rating.objects.select_related('item')
-            .filter(value=result_value)
+            .filter(value=result_value, user=self.user)
             .latest('created_at')
         )
-        return rating.item
+
+        return self.rating.item
 
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -51,13 +52,13 @@ class ItemDetailView(DetailView):
         )
         max_user = (
             Rating.objects.select_related('user')
-            .filter(value=ratings_stats['max'])
+            .filter(item=item, value=ratings_stats['max'])
             .latest('created_at')
         )
 
         min_user = (
             Rating.objects.select_related('user')
-            .filter(value=ratings_stats['min'])
+            .filter(item=item, value=ratings_stats['min'])
             .latest('created_at')
         )
 

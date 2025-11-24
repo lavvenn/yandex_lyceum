@@ -8,7 +8,7 @@
                 <div id="productCarousel" class="carousel slide w-50 mx-auto" data-bs-ride="carousel">
                     <div class="carousel-inner">
                         <div class="carousel-item active">
-                            <img src="{% if item.main_image %}{{ item.main_image.image.url }}{% else %}{% static 'img/sad_cat.jpg' %}{% endif %}" class="card-img-top img-fluid" style="object-fit: cover; height: 300px; width: 100%;" alt="{{ item.name }}">
+                            <img src="{% if item.main_image %}{{ item.main_image.image.url }}{% else %}{% static 'img/default.jpg' %}{% endif %}" class="card-img-top img-fluid" style="object-fit: cover; height: 300px; width: 100%;" alt="{{ item.name }}">
                             {% if item.main_image.image.url %}
                                 <a href="{% url 'download:download_media' path=item.main_image.image.url|slice:'7:' %}" class="btn btn-primary mt-2">Скачать</a>
                             {% endif %}

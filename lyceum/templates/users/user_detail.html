@@ -9,7 +9,7 @@
     <img src="{{ user.profile.image.url }}" alt="Фото {{ user.username }}"
          class="img-thumbnail" style="max-width: 200px;">
     {% else %}
-    <img src="{% static 'img/sad_cat.jpg' %}" alt="Фото по умолчанию"
+    <img src="{% static 'img/default.jpg' %}" alt="Фото по умолчанию"
          class="img-thumbnail" style="max-width: 200px;">
     {% endif %}
 
@@ -23,17 +23,10 @@
       {% endif %}
     </p>
 
-    <p><strong>Фамилия:</strong>
-      {% if user.last_name %}
-      {{ user.last_name }}
-      {% else %}
-      <span style="font-style: italic; color: gray;">не указано</span>
-      {% endif %}
-    </p>
 
     <p><strong>Дата рождения:</strong>
-      {% if user.profile.birth_date %}
-      {{ user.profile.birth_date|date:"d F" }}
+      {% if user.profile.birthday %}
+      {{ user.profile.birthday|date:"j E" }}
       {% else %}
       <span style="font-style: italic; color: gray;">не указано</span>
       {% endif %}
@@ -57,7 +50,7 @@
     </div>
     {% endif %}
     <p><strong>Попыток выпить кофе:</strong>
-     {{ user.profile.coffee_attempts|default:"0" }}</p>
+     {{ user.profile.coffee_count|default:"0" }}</p>
   </div>
 </div>
 {% endblock %}
