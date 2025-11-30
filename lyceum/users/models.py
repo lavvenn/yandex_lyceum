@@ -5,7 +5,19 @@ from sys import argv
 
 
 import django.contrib.auth.models
+from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils.timezone import now
+
+
+def validate_birthday(value):
+    today = now().date()
+    hundred_years_ago = today.replace(year=today.year - 100)
+    if value > today:
+        raise ValidationError('Дата не может быть в будущем.')
+
+    if value < hundred_years_ago:
+        raise ValidationError('Дата не может быть старше чем 100 лет назад.')
 
 
 class UserManager(django.contrib.auth.models.BaseUserManager):
@@ -72,6 +84,7 @@ class Profile(models.Model):
         blank=True,
         null=True,
         verbose_name='дата рождения',
+        validators=[validate_birthday],
     )
     image = models.ImageField(
         upload_to=image_path,
