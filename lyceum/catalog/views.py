@@ -21,7 +21,9 @@ class NewItemsView(ListView):
     template_name = 'catalog/item_list.html'
     context_object_name = 'items'
 
-    queryset = Item.objects.filter(
+    base_qs = Item.objects.published_with_all_related()
+
+    queryset = base_qs.filter(
         created_at__gte=timezone.now() - timedelta(days=7),
     ).order_by('?')[:5]
 
@@ -36,7 +38,9 @@ class FridayItemsView(ListView):
     template_name = 'catalog/item_list.html'
     context_object_name = 'items'
 
-    queryset = Item.objects.filter(updated_at__week_day=6).order_by(
+    base_qs = Item.objects.published_with_all_related()
+
+    queryset = base_qs.filter(updated_at__week_day=6).order_by(
         '-updated_at',
     )[:NUMBER_OF_FRIDAY_ITEMS]
 
@@ -51,7 +55,9 @@ class UnverifiedItemsView(ListView):
     template_name = 'catalog/item_list.html'
     context_object_name = 'items'
 
-    queryset = Item.objects.annotate(
+    base_qs = Item.objects.published_with_all_related()
+
+    queryset = base_qs.annotate(
         created_sec=models.functions.TruncSecond('created_at'),
         updated_sec=models.functions.TruncSecond('updated_at'),
     ).filter(created_sec=models.F('updated_sec'))
