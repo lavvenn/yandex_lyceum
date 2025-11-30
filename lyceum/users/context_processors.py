@@ -1,7 +1,11 @@
-__all__ = []
+__all__ = ()
+
+import calendar
 
 from django.contrib.auth import get_user_model
+from django.db.models import Q
 from django.utils import timezone
+
 
 User = get_user_model()
 
@@ -9,14 +13,29 @@ User = get_user_model()
 def birthday_context(request):
     try:
         current_date = timezone.now().date()
+        current_month = current_date.month
+        current_day = current_date.day
+        current_year = current_date.year
 
-        birthday_users = (
-            User.objects.filter(
+        is_leap_year = calendar.isleap(current_year)
+
+        birthday_query = Q(
+            is_active=True,
+            profile__birthday__isnull=False,
+            profile__birthday__month=current_month,
+            profile__birthday__day=current_day,
+        )
+
+        if current_month == 2 and current_day == 28 and not is_leap_year:
+            birthday_query |= Q(
                 is_active=True,
                 profile__birthday__isnull=False,
-                profile__birthday__month=current_date.month,
-                profile__birthday__day=current_date.day,
+                profile__birthday__month=2,
+                profile__birthday__day=29,
             )
+
+        birthday_users = (
+            User.objects.filter(birthday_query)
             .select_related('profile')
             .values('first_name', 'last_name', 'email', 'profile__birthday')
         )
