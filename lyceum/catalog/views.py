@@ -81,13 +81,9 @@ class ItemDetailView(DetailView):
     context_object_name = 'item'
 
     def get_queryset(self):
-        return (
-            super()
-            .get_queryset()
-            .filter(
-                is_published=True,
-                category__is_published=True,
-            )
+        return Item.objects.item_detail().filter(
+            is_published=True,
+            category__is_published=True,
         )
 
     def get_context_data(self, **kwargs):

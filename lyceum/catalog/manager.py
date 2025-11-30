@@ -31,15 +31,28 @@ class ItemManager(models.Manager):
         )
 
     def item_detail(self):
-        from catalog.models import Tag, Item
+        from catalog.models import Category, Item, Tag
 
-        qs = self._base_with_related()
-
-        return qs.prefetch_related(
+        base_qs = Item.objects.filter(is_published=True)
+        selected_qs = base_qs.select_related(
+            Item.category.field.name,
+            Item.main_image.field.name,
+        )
+        prefetch_qs = selected_qs.prefetch_related(
             models.Prefetch(
                 Item.tags.field.name,
-                queryset=Tag.objects.filter(is_published=True),
+                queryset=Tag.objects.filter(is_published=True).only(
+                    Tag.name.field.name,
+                ),
             ),
+        )
+
+        return prefetch_qs.only(
+            Item.name.field.name,
+            f'{Item.category.field.name}__{Category.name.field.name}',
+            Item.text.field.name,
+            Item.main_image.field.name,
+            Item.tags.field.name,
         )
 
     def published_with_all_related(self):
