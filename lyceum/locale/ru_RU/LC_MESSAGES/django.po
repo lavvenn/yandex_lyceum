@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2025-11-09 16:09+0300\n"
+"POT-Creation-Date: 2025-12-01 11:53+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,13 +17,37 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: .\lyceum\settings.py:129
+#: .\lyceum\settings.py:142
 msgid "Русский"
 msgstr "Русский"
 
-#: .\lyceum\settings.py:130
+#: .\lyceum\settings.py:143
 msgid "English"
 msgstr "Английский"
+
+#: .\rating\models.py:12
+msgid "Ненависть"
+msgstr ""
+
+#: .\rating\models.py:13
+msgid "Неприязнь"
+msgstr "Неприязнь"
+
+#: .\rating\models.py:14
+msgid "Нейтрально"
+msgstr "Нейтрально"
+
+#: .\rating\models.py:15
+msgid "Обожание"
+msgstr "Обожание"
+
+#: .\rating\models.py:16
+msgid "Любовь"
+msgstr "Любовь"
+
+#: .\rating\models.py:35
+msgid "создано"
+msgstr "создано"
 
 #: .\templates\about\about.html:9
 msgid "about_us"
@@ -31,11 +55,16 @@ msgstr "О нас"
 
 #: .\templates\about\about.html:11
 msgid "about_us_wellcome"
-msgstr "Добро пожаловать в наш интернет-магазин! Мы рады предложить вам широкий ассортимент качественных товаров по доступным ценам."
+msgstr ""
+"Добро пожаловать в наш интернет-магазин! Мы рады предложить вам широкий "
+"ассортимент качественных товаров по доступным ценам."
 
 #: .\templates\about\about.html:14
 msgid "about_us_our_company"
-msgstr "Наша команда профессионалов работает, чтобы обеспечить высокий уровень сервиса и помочь каждому клиенту сделать правильный выбор. Мы постоянно обновляем наш каталог, добавляя новинки и лучшие предложения."
+msgstr ""
+"Наша команда профессионалов работает, чтобы обеспечить высокий уровень "
+"сервиса и помочь каждому клиенту сделать правильный выбор. Мы постоянно "
+"обновляем наш каталог, добавляя новинки и лучшие предложения."
 
 #: .\templates\about\about.html:16
 msgid "about_us_advantages"
@@ -63,43 +92,49 @@ msgstr "Контактная информация"
 
 #: .\templates\about\about.html:24
 msgid "about_us_contact_information"
-msgstr "Вы можете связаться с нами по телефону, электронной почте или через форму обратной связи на сайте."
+msgstr ""
+"Вы можете связаться с нами по телефону, электронной почте или через форму "
+"обратной связи на сайте."
 
-#: .\templates\homepage\home.html:6
-msgid "main_page_wellcome"
-msgstr "Добро пожаловать в наш магазин!"
+#: .\templates\catalog\item.html:14 .\templates\catalog\item.html:21
+msgid "Скачать"
+msgstr ""
 
-#: .\templates\homepage\home.html:7
-msgid "main_page"
-msgstr "Главная страница"
+#: .\templates\catalog\item.html:51
+msgid "Средняя оценка"
+msgstr ""
 
-#: .\templates\homepage\home.html:8
-msgid "main_page_about_us"
-msgstr "У нас вы найдете лучшие товары по доступным ценам. Мы предлагаем качественный ассортимент и отличный сервис для каждого клиента."
+#: .\templates\catalog\item.html:52
+msgid "Количество оценок"
+msgstr ""
 
-#: .\templates\homepage\home.html:9
-msgid "main_page_choose_item"
-msgstr "Выберите один из наших товаров ниже:"
+#: .\templates\catalog\item.html:54
+msgid "поставил больше остальных"
+msgstr ""
 
-#: .\templates\includes\header.html:11
-msgid "Main"
-msgstr "Главная"
+#: .\templates\catalog\item.html:55
+msgid "поставил меньше остальных"
+msgstr ""
 
-#: .\templates\includes\header.html:14
-msgid "Catalog"
-msgstr "Список товаров"
+#: .\templates\catalog\item.html:59
+msgid "Ваша оценка"
+msgstr ""
 
-#: .\templates\includes\header.html:17
-msgid "about us"
-msgstr "О проекте"
+#: .\templates\catalog\item.html:66
+msgid "Сохранить"
+msgstr ""
 
-#: .\templates\includes\header.html:20
-msgid "feedback"
-msgstr "Обратная связь"
+#: .\templates\catalog\item.html:70
+msgid "Войдите"
+msgstr ""
 
-#: .\templates\includes\header.html:24
-msgid "admin panel"
-msgstr "Админка"
+#: .\templates\catalog\item.html:70
+msgid "чтобы оставить оценку"
+msgstr ""
+
+#: .\templates\catalog\item.html:73
+msgid "Вернуться к списку товаров"
+msgstr ""
 
 #: .\templates\catalog\item_list_categories.html:8
 msgid "new"
@@ -113,5 +148,60 @@ msgstr "пятница"
 msgid "unverified"
 msgstr "не проверено"
 
+#: .\templates\homepage\home.html:6
+msgid "main_page_wellcome"
+msgstr "Добро пожаловать в наш магазин!"
+
+#: .\templates\homepage\home.html:7
+msgid "main_page"
+msgstr "Главная страница"
+
+#: .\templates\homepage\home.html:8
+msgid "main_page_about_us"
+msgstr ""
+"У нас вы найдете лучшие товары по доступным ценам. Мы предлагаем "
+"качественный ассортимент и отличный сервис для каждого клиента."
+
+#: .\templates\homepage\home.html:9
+msgid "main_page_choose_item"
+msgstr "Выберите один из наших товаров ниже:"
+
+#: .\templates\includes\footer.html:14 .\templates\includes\header.html:11
+msgid "Main"
+msgstr "Главная"
+
+#: .\templates\includes\footer.html:15 .\templates\includes\header.html:14
+msgid "Catalog"
+msgstr "Список товаров"
+
+#: .\templates\includes\footer.html:16 .\templates\includes\header.html:20
+msgid "about us"
+msgstr "О проекте"
+
+#: .\templates\includes\footer.html:17 .\templates\includes\header.html:23
+msgid "feedback"
+msgstr "Обратная связь"
+
+#: .\templates\includes\header.html:17
 msgid "Статистика пользователей"
 msgstr "Статистика пользователей"
+
+#: .\templates\includes\header.html:27
+msgid "Профиль"
+msgstr "Профиль"
+
+#: .\templates\includes\header.html:31
+msgid "войти"
+msgstr "войти"
+
+#: .\templates\includes\header.html:34
+msgid "регистрация"
+msgstr "регистрация"
+
+#: .\templates\includes\header.html:39
+msgid "admin panel"
+msgstr "Админка"
+
+#: .\templates\includes\item_card.html:18
+msgid "Подробнее"
+msgstr "Подробнее"
