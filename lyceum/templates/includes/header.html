@@ -24,7 +24,7 @@
     </li>
     {% if request.user.is_authenticated %}
       <li class="nav-item">
-        <a href="{% url 'users:profile' %}" class="nav-link{% if view_name == 'users:profile' %}active{% endif %} ">{% trans "Профиль" %}</a>
+        <a href="{% url 'users:profile' %}" class="nav-link {% if view_name == 'users:profile' %}active{% endif %} ">{% trans "Профиль" %}</a>
       </li>
     {% else %}
       <li class="nav-item">
