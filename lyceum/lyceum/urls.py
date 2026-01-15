@@ -3,7 +3,14 @@ from django.conf.urls.i18n import i18n_patterns
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+from rest_framework import routers
 
+
+from api.views import ItemViewSet
+
+router = routers.DefaultRouter()
+
+router.register(r'items', ItemViewSet)
 
 urlpatterns = [] + i18n_patterns(
     path('', include('homepage.urls')),
@@ -16,6 +23,7 @@ urlpatterns = [] + i18n_patterns(
     path('download/', include('download.urls')),
     path('feedback/', include('feedback.urls')),
     path('statistics/', include('statistics_app.urls')),
+    path('api/', include(router.urls)),
     path('i18n/', include('django.conf.urls.i18n')),
     prefix_default_language=False,
 )

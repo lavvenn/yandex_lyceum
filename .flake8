@@ -4,7 +4,7 @@ max-line-length = 79
 per-file-ignores = manage.py: DALL000
 
 import-order-style = google
-application-import-names = about, core, catalog, feedback, homepage, lyceum, download, users, rating, statistics_app
+application-import-names = about, api, core, catalog, feedback, homepage, lyceum, download, users, rating, statistics_app
 
 exclude =
     */migrations/
